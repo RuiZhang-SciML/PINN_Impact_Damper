@@ -55,7 +55,25 @@ Default parameters, and the option that changes each:
 
 Use a new `--tag` for each parameter set. Add `--mat` to also save MATLAB files.
 
-## 2. PINN versions (need TensorFlow)
+## 2. How strong is the impact nonlinearity?
+
+```bash
+python Case_Comparison/impact_nonlinearity.py --stability    # under 1 minute
+```
+
+Runs the impact case at 12 initial speeds (three nearly equal speeds each, to show
+the scatter) and compares it with the theory of periodic impact waves, which is
+explained at the top of the script. Output in `Results_Case_Comparison/nonlinearity/`:
+
+| File | Content |
+|---|---|
+| `1_branches.png`, `branches.csv` | Theoretical branches over the simulated dispersion at 1, 2 and 10 m/s |
+| `2_amplitude.png`, `sweep.csv` | Frequency shift, equivalent spring and blur against speed |
+| `3_equivalent_spring.png`, `containers.csv` | Equivalent spring of every container against its impulse |
+| `4_frequency_shift.png` | Frequency shift for every wavenumber and speed |
+| `5_stability.png`, `stability.csv` | Growth of a small disturbance of each wave (`--stability`) |
+
+## 3. PINN versions (need TensorFlow)
 
 | Case | Response | Dispersion |
 |---|---|---|
@@ -81,7 +99,7 @@ python PINN/pinn_impact_chain_simulation_cli_revised.py --case low
 python PINN/dispersion_pinn_impact_fields_transmission.py --case low
 ```
 
-## 3. Run the impact PINN on ETH Euler
+## 4. Run the impact PINN on ETH Euler
 
 ### 1) Upload the project to Euler
 
