@@ -10,8 +10,7 @@ Run from the repository root:
 
 Solvers (free masses, no damping, no energy loss):
   Newmark   solve_cases.py: small time steps, impact located inside the step
-  exact     between impacts the chain moves in its exact vibration modes and the
-            masses fly at constant speed, so there is no time-step error
+  exact     exact_solution.py: exact motion between impacts, no time-step error
 
 Impacts are matched container by container, in order. The solvers "agree" until the
 first impact, in any container, on another wall or more than --tol apart in time.
@@ -33,79 +32,18 @@ from concurrent.futures import ProcessPoolExecutor
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 
 import numpy as np
-from scipy.optimize import brentq
 
 import compare_cases as cc
+import exact_solution as es
 import solve_cases as sc
 from compare_cases import INK, Line2D, plt
 
 ORANGE, BLUE = '#f47230', '#257de0'
 
 
-def exact_impacts(p, v0, h=0.01):
-    """
-    Event-driven solution. Returns rows [time, container, wall, impulse] and the
-    largest relative energy error. h is only the interval searched for impacts.
-    """
-    n, m, mu, D = p['ndof'], p['m'], p['mu'], p['D']
-    j = np.arange(n)
-    w = 2 * np.sqrt(p['k'] / m) * np.sin(j * np.pi / (2 * n))
-    modes = np.sqrt(2 / n) * np.cos(np.outer(np.arange(n) + 0.5, j) * np.pi / n)
-    modes[:, 0] = 1 / np.sqrt(n)
-    w_safe = np.where(w > 0, w, 1.0)
-
-    def advance(a, b, t):
-        c, s = np.cos(w * t), np.sin(w * t)
-        return a * c + b * np.where(w > 0, s / w_safe, t), b * c - a * w * s
-
-    def energy():
-        return 0.5 * m * np.sum(b**2 + (w * a)**2) + 0.5 * mu * np.sum(vy**2)
-
-    a, b = np.zeros(n), modes[0] * v0                # modal displacement and velocity
-    y, vy = np.zeros(n), np.zeros(n)
-    t, impacts, E0, worst = 0.0, [], 0.5 * m * v0**2, 0.0
-    while t < p['t_end'] - 1e-12:
-        step, hit = min(h, p['t_end'] - t), -1
-        a1, b1 = advance(a, b, step)
-        z0, d0 = modes @ a - y, modes @ b - vy
-        z1, d1 = modes @ a1 - y - vy * step, modes @ b1 - vy
-        turns = d0 * d1 < 0                          # may touch the wall and return
-        near = np.maximum(np.abs(z0), np.abs(z1)) > 0.8 * D
-        end = step
-        for i in np.flatnonzero((np.abs(z1) > D) | (turns & near)):
-            def z(s):
-                return modes[i] @ advance(a, b, s)[0] - y[i] - vy[i] * s
-
-            def dz(s):
-                return modes[i] @ advance(a, b, s)[1] - vy[i]
-
-            points = [0.0, brentq(dz, 0.0, step, xtol=1e-15), step] if turns[i] else [0.0, step]
-            for lo, hi in zip(points[:-1], points[1:]):
-                z_hi = z(hi)
-                if abs(z_hi) <= D:
-                    continue
-                wall = np.sign(z_hi)
-                if wall * z(lo) >= D:                # at the wall at the start
-                    if wall * dz(lo) <= 0:
-                        continue
-                    s = lo
-                else:
-                    s = brentq(lambda q: wall * z(q) - D, lo, hi, xtol=1e-15)
-                if s < end:
-                    end, hit = s, i
-                break
-        a, b = advance(a, b, end)
-        y, t = y + vy * end, t + end
-        if hit >= 0:
-            x = modes[hit] @ a
-            wall = np.sign(x - y[hit])
-            J = -2 * (modes[hit] @ b - vy[hit]) * m * mu / (m + mu)
-            b = b + modes[hit] * J / m
-            vy[hit] -= J / mu
-            y[hit] = x - wall * D
-            impacts.append([t, hit + 1, wall, J])
-            worst = max(worst, abs(energy() / E0 - 1))
-    return np.array(impacts).reshape(-1, 4), worst
+def exact_impacts(p, v0):
+    r = es.solve(v0, p)
+    return r['impacts'][:, [0, 1, 2, 7]], r['energy_error']
 
 
 def newmark_impacts(p, v0, dt):

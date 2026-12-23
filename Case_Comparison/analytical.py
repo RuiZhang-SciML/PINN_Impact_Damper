@@ -2,7 +2,7 @@
 analytical.py
 -------------
 Closed-form results for the impact chain, each tested against the exact wave
-equation or against a Newmark simulation. The derivations are in ANALYSIS.md.
+equation or against a simulation (exact_solution.py). The derivations are in ANALYSIS.md.
 
 Run from the repository root:
     python Case_Comparison/analytical.py
@@ -18,6 +18,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 import compare_cases as cc
+import exact_solution as es
 import impact_nonlinearity as im
 import solve_cases as sc
 from compare_cases import INK, plt
@@ -45,9 +46,8 @@ def gap_impulse():
     return 8 * M_R * P['D'] / np.pi * np.sqrt(P['k'] / (P['m'] + P['mu']))
 
 
-def simulate(n, v0, t_end, dt=0.004):
-    return sc.solve('impact', -v0, dict(P, ndof=n, c=0.0, k_in=1.0, c_in=0.0, r=1.0,
-                                        t_end=t_end, dt=dt, stride=5))
+def simulate(n, v0, t_end):
+    return es.solve(-v0, dict(P, ndof=n, t_end=t_end))
 
 
 def main():
@@ -104,7 +104,7 @@ def main():
                      / (0.5 * P['m'] * s**2))
         hit = r['impacts'][:, 1] == 1
         k1.append(np.abs(r['impacts'][hit, 7]).sum() * P['D']
-                  / np.sum((r['x'][:, 0] - r['y'][:, 0])**2 * 5 * 0.004))
+                  / np.sum((r['x'][:, 0] - r['y'][:, 0])**2 * 0.02))
     ax.plot(v, np.array(share), 'o', color=im.BLUE, label='Simulation, N = 20')
     ax.axhline(M_R / P['m'], color=INK, ls='--', lw=1.3, label='Theory: μ / (m + μ)')
     im.plain_log_ticks(ax)

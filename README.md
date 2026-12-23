@@ -76,12 +76,16 @@ explained at the top of the script. Output in `Results_Case_Comparison/nonlinear
 ## 3. Chain length and analytical results
 
 ```bash
-python Case_Comparison/chain_length.py    # 1, 5, 10, 20, 50 and 100 containers, 2-5 minutes
-python Case_Comparison/analytical.py      # formulas against simulation, about 10 s
+python Case_Comparison/exact_solution.py  # analytical expression of the motion, tested
+python Case_Comparison/analytical.py      # formulas for branches and limits, tested
+python Case_Comparison/chain_length.py    # 1, 5, 10, 20, 50 and 100 containers
 ```
 
 The derivations are in [`Case_Comparison/ANALYSIS.md`](Case_Comparison/ANALYSIS.md).
-Results go to `Results_Case_Comparison/chain_length/` and `Results_Case_Comparison/analytical/`.
+Results go to `exact_solution/`, `analytical/` and `chain_length/` in `Results_Case_Comparison/`.
+
+Sections 2 to 4 use `exact_solution.py` for the impact chain (free masses, no damping, no
+energy loss). Section 1 uses Newmark-beta, which also handles springs, damping and restitution.
 
 ## 4. Impact times of every container
 

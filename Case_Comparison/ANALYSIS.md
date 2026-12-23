@@ -8,7 +8,7 @@ $$\omega_0=\sqrt{k/m},\qquad m_r=\frac{m\mu}{m+\mu},\qquad \Omega(\kappa)=2\omeg
 
 With fixed `μ/m` and `N`, scaling length by `D` and time by `1/ω0` leaves one
 parameter: `v0 / (D ω0)`. Numbers below use `m = 1, μ = 0.3, k = 1, D = 1`.
-`analytical.py` tests every formula marked **[tested]**.
+`analytical.py` and `exact_solution.py` test every formula marked **[tested]**.
 
 ## 1. One container (N = 1): exact
 
@@ -100,3 +100,50 @@ from the masses at rest.
 The blurred regime between the two limits is irregular, and the lower wave branches are
 unstable (`impact_nonlinearity.py --stability`). It needs simulation and statistics.
 Waves with other impact patterns, damping and energy loss are not covered.
+
+## 6. Full solution of the finite chain
+
+**Equations.** With impulse `J_q` on container `c_q` at time `t_q`:
+
+$$m\ddot x_i=k(x_{i+1}-2x_i+x_{i-1})+\sum_q J_q\,\delta_{i c_q}\,\delta(t-t_q),\qquad
+\mu\ddot y_i=-\sum_q J_q\,\delta_{i c_q}\,\delta(t-t_q),$$
+
+with free ends, `x = y = 0` and only container 1 moving, at `v0`, for `t = 0`.
+
+**Response to one unit velocity kick.** The free-free modes give
+
+$$G_{ic}(t)=\frac{t}{N}+\sum_{j=1}^{N-1}\phi_j(i)\,\phi_j(c)\,\frac{\sin\omega_j t}{\omega_j},\quad
+\omega_j=2\omega_0\sin\frac{j\pi}{2N},\quad
+\phi_j(i)=\sqrt{\tfrac{2}{N}}\cos\frac{j\pi(i-\frac12)}{N}.$$
+
+**Motion.** The equations are linear between impacts, so the kicks add up **[tested]**:
+
+$$x_i(t)=v_0G_{i1}(t)+\sum_{t_q<t}\frac{J_q}{m}G_{ic_q}(t-t_q),\qquad
+y_i(t)=-\sum_{\substack{t_q<t\\ c_q=i}}\frac{J_q}{\mu}(t-t_q).$$
+
+**Impacts.** `t_q` is the first time after `t_{q-1}` at which some `|x_i − y_i| = D` with the
+mass moving into the wall, and
+
+$$J_q=-2m_r\left[\dot x_{c_q}-\dot y_{c_q}\right]_{t_q^-}.$$
+
+Each impact is thus given by the earlier ones. The motion and the impulses are explicit; the
+impact times are roots of an equation that mixes `t` with sines.
+
+**Where the times are explicit.** For `N = 1`, `t_q = (2q − 1)D/|v0|`. Already for `N = 2` the
+first impact solves
+
+$$\frac{t}{2}+\frac{\sin(\sqrt2\,\omega_0t)}{2\sqrt2\,\omega_0}=\frac{D}{|v_0|},$$
+
+which has the form of Kepler's equation and no solution in elementary functions.
+
+**First impact in a long chain.** Before anything returns from the far end **[tested]**
+
+$$x_i(t)=v_0\int_0^t\left[J_{2i-2}(2\omega_0s)+J_{2i}(2\omega_0s)\right]ds$$
+
+(Bessel functions), so the first impact of container 1 is the root of `|x_1| = D`. For large `v0`
+
+$$t_1\simeq\frac{D}{|v_0|}\left[1+\frac16\left(\frac{D\omega_0}{v_0}\right)^2\right].$$
+
+**Limits.** The formula needs elastic impacts and no damping as written. Restitution `r` replaces
+the factor 2 in `J_q` by `1 + r`. The formula is exact, but late impact times remain
+unpredictable, because errors in early times grow from impact to impact.

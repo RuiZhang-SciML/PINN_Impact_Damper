@@ -13,7 +13,7 @@ Two comparisons, because the energy of one struck container is shared by all N:
   same energy   v0 is multiplied by sqrt(N/20): same energy per container as a
                 chain of 20
 The time is max(100 s, 5 N s), so that waves cross every chain several times.
-N = 1 is a single container and its mass: it has no dispersion curve.
+The impacts are solved with exact_solution.py. N = 1 is a single container and its mass: it has no dispersion curve.
 
 Output (Results_Case_Comparison/<tag>/, default tag: chain_length):
   1_length_effect.png, 2_dispersion_maps.png, chain_length.csv
@@ -28,6 +28,7 @@ os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import numpy as np
 
 import compare_cases as cc
+import exact_solution as es
 import impact_nonlinearity as im
 import solve_cases as sc
 from compare_cases import INK, MUTED, Line2D, plt
@@ -38,10 +39,10 @@ COMPARISONS = ('same speed', 'same energy per container')
 
 
 def run(job):
-    kind, N, v_ref, v0, dt = job
+    kind, N, v_ref, v0 = job
     p = dict(ndof=N, m=M, mu=MU, k=K, c=0.0, k_in=K, c_in=0.0, D=D, r=1.0,
-             t_end=max(100.0, 5.0 * N), dt=dt, stride=int(round(0.02 / dt)))
-    r = sc.solve('impact', -v0, p)
+             t_end=max(100.0, 5.0 * N), dt=0.004, stride=5)
+    r = es.solve(-v0, p)
     late = slice(len(r['t']) // 2, None)
     J, cell = np.abs(r['impacts'][:, 7]), r['impacts'][:, 1].astype(int) - 1
     z2 = np.sum((r['x'] - r['y'])**2, axis=0) * (r['t'][1] - r['t'][0])
@@ -135,7 +136,6 @@ def main():
     ap.add_argument('--ndof', nargs='+', type=int, default=[1, 5, 10, 20, 50, 100])
     ap.add_argument('--v0', nargs='+', type=float, default=[1, 2, 10],
                     help='Up to three speeds [m/s]')
-    ap.add_argument('--dt', type=float, default=0.004, help='Newmark time step [s]')
     ap.add_argument('--tag', default='chain_length')
     ap.add_argument('--jobs', type=int, default=min(4, os.cpu_count() or 1))
     a = ap.parse_args()
@@ -151,7 +151,7 @@ def main():
             for v in speeds:
                 scale = np.sqrt(N / N_REF) if kind != COMPARISONS[0] else 1.0
                 for e in (0, -0.005, 0.005) if N <= 20 else (0,):    # short chains scatter
-                    jobs.append((kind, N, v, v * scale * (1 + e), a.dt))
+                    jobs.append((kind, N, v, v * scale * (1 + e)))
     print(f'{len(jobs)} runs', flush=True)
     rows, maps = [], {}
     with ProcessPoolExecutor(a.jobs) as pool:

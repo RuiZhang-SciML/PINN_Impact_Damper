@@ -2,10 +2,11 @@
 impact_nonlinearity.py
 ----------------------
 How do impacts change the dispersion of the chain, and how strong is the effect?
-Free internal masses with rigid walls and no energy loss (restitution 1).
+Free internal masses with rigid walls and no energy loss (restitution 1), solved
+with exact_solution.py.
 
 Run from the repository root:
-    python Case_Comparison/impact_nonlinearity.py               # about 1 minute
+    python Case_Comparison/impact_nonlinearity.py               # under 1 minute
     python Case_Comparison/impact_nonlinearity.py --stability   # adds figure 5
 
 Output (Results_Case_Comparison/<tag>/, default tag: nonlinearity):
@@ -42,6 +43,7 @@ from matplotlib.ticker import FuncFormatter, LogLocator, NullLocator
 from scipy.optimize import brentq
 
 import compare_cases as cc
+import exact_solution as es
 import solve_cases as sc
 from compare_cases import INK, MUTED, Line2D, plt
 
@@ -201,7 +203,7 @@ def fit_spring(kappa, peaks, p):
 
 def measure(job):
     case, v0, p = job
-    r = sc.solve(case, v0, p)
+    r = es.solve(v0, p) if case == 'impact' else sc.solve(case, v0, p)
     kappa, omega, power = cc.dispersion_map(r)
     top = 1.35 * 2 * np.sqrt(p['k'] / p['m'])
     out = {'v0': abs(v0), 'kappa': kappa, 'omega': omega, 'power': power,
@@ -399,7 +401,6 @@ def main():
     ap.add_argument('--k', type=float, default=1.0, help='Chain spring [N/m]')
     ap.add_argument('--gap', type=float, default=1.0, help='Clearance D on each side [m]')
     ap.add_argument('--t-end', type=float, default=100.0, help='Simulated time [s]')
-    ap.add_argument('--dt', type=float, default=0.002, help='Newmark time step [s]')
     ap.add_argument('--stability', action='store_true', help='Also compute wave stability')
     ap.add_argument('--stability-j', nargs='+', type=float,
                     default=[0.14, 0.26, 0.5, 0.8, 1.2, 2, 4], help='Impulses J [N s]')
@@ -407,13 +408,12 @@ def main():
     ap.add_argument('--jobs', type=int, default=min(4, os.cpu_count() or 1))
     a = ap.parse_args()
     speeds = sorted({abs(v) for v in a.v0})
-    stride = max(1, int(round(0.01 / a.dt)))
-    if a.ndof < 4 or a.repeats < 1 or min(a.m, a.mu, a.k, a.gap, a.dt, a.t_end) <= 0:
+    if a.ndof < 4 or a.repeats < 1 or min(a.m, a.mu, a.k, a.gap, a.t_end) <= 0:
         ap.error('--ndof must be >= 4, --repeats >= 1; other parameters must be positive')
     if min(speeds) <= 0 or min(a.stability_j) <= 0:
         ap.error('--v0 and --stability-j must be nonzero')
     p = dict(ndof=a.ndof, m=a.m, mu=a.mu, k=a.k, c=0.0, k_in=a.k, c_in=0.0, D=a.gap,
-             r=1.0, t_end=a.t_end, dt=a.dt, stride=stride)
+             r=1.0, t_end=a.t_end, dt=0.004, stride=5)     # dt: linear reference run only
     out = sc.result_dir(a.tag)
     os.makedirs(out, exist_ok=True)
     w0 = np.sqrt(a.k / a.m)
