@@ -110,11 +110,12 @@ python Case_Comparison/two_containers.py        # two containers: who hits first
 python Case_Comparison/long_chains.py           # 3 to 100 containers: regular or irregular, energy
 python Case_Comparison/impact_dispersion.py     # dispersion curve with impacts: formula against simulation
 python Case_Comparison/nonlinear_law.py         # the nonlinearity as an effective mass (after impact_dispersion.py)
+python Case_Comparison/realistic.py             # practical case: energy loss, damping, forcing (needs numba)
 python Case_Comparison/impact_distribution.py   # impacts per container, 100 containers
 ```
 
 Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
-`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains) 11 (dispersion with impacts), 12 (the nonlinear law) and 13 (literature) of `ANALYSIS.md`.
+`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature) and 14 (the practical system) of `ANALYSIS.md`.
 
 ## 6. PINN versions (need TensorFlow)
 
@@ -243,6 +244,7 @@ module load stack/2024-06 gcc/12.2.0 python_cuda/3.11.6 eth_proxy
 python -m venv ~/venvs/pinn_impact_gpu
 source ~/venvs/pinn_impact_gpu/bin/activate
 pip install numpy==1.26.4 scipy matplotlib h5py tensorflow
+pip install numba   # only for Case_Comparison/realistic.py
 ```
 
 #### 3.2) Edit a job file

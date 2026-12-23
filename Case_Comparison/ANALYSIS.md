@@ -432,3 +432,58 @@ search summaries.
 No source was found with the closed form of `M(ν)` for a chain with free internal masses. That is not
 proof that it is new: the ingredients (linear response, kinetic theory of a gas in a box) are standard,
 and subscription journals were not read in full.
+
+## 14. The practical system: energy loss, damping, continuous forcing
+
+`realistic.py`. Restitution `r = 0.7` (a usual value for steel on steel), 1 % damping in every mode,
+`ε = 0.3`, force on container 1, last container held to a wall. All statements are simulation results.
+
+**Does the motion repeat under a harmonic force?** "Repeats" means the same state within 2 % after 1 to
+8 forcing periods, once the start has died out. Runs with impacts only.
+
+| Containers | Runs that repeat | with exactly two impacts per period |
+|---|---|---|
+| 1, no loss (`r = 1`) | 0 of 181 | 0 |
+| 1 | 77 of 181 | 12 |
+| 2 | 4 of 25 | 0 |
+| 5 | 3 of 25 | 0 |
+| 20 | 1 of 24 | 0 |
+| 20, clearances differ by ±5 % | 0 of 25 | 0 |
+
+In the runs that do not repeat, the time between impacts of container 1 has a standard deviation of about
+40 % of its mean, and only 11 to 22 % of the forcing periods contain two impacts. The assumption of two
+impacts per period (section 2 and the notes in `References/`) therefore describes special waves, not the usual
+motion of a chain. For a single damper it does occur, in part of the range, in agreement with experiments in
+the literature. The percentages depend on the grid of forces and frequencies.
+
+**Random force: does the law of section 12 survive?** The mass felt by a container is measured as the ratio
+`y/x` at the forced frequencies, which equals `(M/m − 1)/ε`. With the measured `σ` of each container:
+
+| rms force / (kD), N = 10 | Median error of the law (part of `μ`) | Same for a locked mass |
+|---|---|---|
+| 0.1 to 0.2 | 0.07 to 0.08 | 1.0 |
+| 0.4 to 1.2 | 0.22 to 0.28 | 1.1 to 1.2 |
+| 2 to 4 | 0.10 to 0.11 | 0.4 to 0.7 |
+| 8 to 32 | 0.11 to 0.13 | 0.09 to 0.26 |
+
+The law was derived without loss, and is a fair approximation with loss. For strong forces the masses stay
+near the walls for part of the time, the speeds are no longer Gaussian (kurtosis 3.5 to 4.6), and the law
+overestimates the loss part; at the strongest force the locked mass is as good.
+
+**Energy lost in impacts.** With Gaussian speeds a mass meets a wall `σ/(√(2π) D)` times per unit time, so
+
+$$P=(1-r^2)\,\frac{m_r\,\sigma^3}{\sqrt{2\pi}\,D}.$$
+
+The simulated loss is 0.9 to 1.4 times this for forces up to `1.2 kD` in the chain, and up to about 2 to 3
+times for strong forces, so the formula is only good for weak and moderate forcing.
+
+**Vibration reduction.** Compared with the same chain without internal masses:
+
+| | Best case tested | Strong force (32 kD) |
+|---|---|---|
+| One container | −63 %, when the rms vibration without damper is 0.8 `D` | −12 % |
+| Ten containers (mean) | −54 %, at 0.5 `D` (weakest force tested) | −2 % |
+
+The device works best when the clearance is about 1 to 2 times the rms vibration without it. One container
+gets no impacts if the clearance is about 5 times the rms vibration. For strong forces it only adds mass.
+Statistical uncertainty of these ratios is roughly 10 % for one container (a locked mass gives 0.91, theory 1).
