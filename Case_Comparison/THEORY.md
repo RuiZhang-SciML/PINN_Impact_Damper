@@ -136,3 +136,132 @@ $$\frac\omega{\omega_0}=\frac1{\sqrt{1+\varepsilon}}\left[1+\frac{\varepsilon}{6
 - Two containers at medium speed do not follow it (peak 8 to 10 % off).
 - The individual steps (response of a mean value, equivalent spring) are standard methods of statistical physics and random
   vibration. No source with this formula for the impact chain was found, but the search was not exhaustive.
+
+---
+
+# Further closed equations
+
+Tests: `theory_equations.py` (`N = 50`, nothing fitted). Units `m = k = D = 1`, so `ω0 = 1` and `σ = s`.
+
+## 9. Time between impacts
+
+Every wall is hit by a mass of speed `|w|` at a rate proportional to `|w|`. With Gaussian speeds and equally likely positions, the number of impacts
+of one internal mass per unit time is
+
+$$\nu=\frac{\sigma}{\sqrt{2\pi}\,D}.\tag{8}$$
+
+**Exact** for equal sharing. If the speed also stays constant from wall to wall, `t = 2D/|w|`, and the times between impacts have the density
+
+$$p(t)=\frac{4D^2}{\sigma^2t^3}\,e^{-2D^2/(\sigma t)^2},\qquad \bar t=\sqrt{2\pi}\,\frac D\sigma,\qquad t_{1/2}=\sqrt{\frac2{\ln2}}\,\frac D\sigma=1.70\,\frac D\sigma.\tag{9}$$
+
+**Approximate.** For long times `p ∝ t⁻³`: the variance is infinite. This is the irregularity in one formula: the impacts have a mean time but
+no typical spread around it, so no period exists.
+
+| `s` | Rate / (8) | Median `σt/D` (theory 1.70) | Largest gap between the distributions |
+|---|---|---|---|
+| 0.15 | 0.99 | 1.77 | 0.09 |
+| 0.52 | 1.01 | 1.73 | 0.05 |
+| 1.5 | 1.06 | 1.61 | 0.07 |
+
+Not in (9): short times after two quick impacts at the same wall, seen at low speed, where the containers push the mass back.
+
+## 10. Wavenumber as a function of frequency: how fast a wave decays
+
+Solve (4) for `Ω`. For a wave driven at a real frequency `ω`
+
+$$\boxed{4\sin^2\frac\kappa2=\frac{(1+\varepsilon)\,\omega^2}{1-\varepsilon\,\omega^2G(\omega)}}\tag{10}$$
+
+This is one explicit equation. `κ` is complex: `Re κ` is the dispersion curve, and the amplitude falls as `e^{−Im κ}` from one container to the next.
+Equivalently the container has the effective mass `m(1+ε)/(1 − εω²G)`. Limits:
+
+$$\mathrm{Im}\,\kappa\simeq\frac{\varepsilon}{1+\varepsilon}\sqrt{\frac2\pi}\,\frac{s}{\cos(\kappa/2)}\ \ (\omega\gg s),\qquad
+\mathrm{Im}\,\kappa\simeq0.132\,\varepsilon\sqrt{1+\varepsilon}\;\frac{\omega^4}{s^3}\ \ (\omega\ll s).\tag{11}$$
+
+So with fast masses long waves travel almost freely (`ω⁴`), and the decay is strongest between the two limits. No energy is lost here: the
+wave turns into irregular motion. (The second factor is for (7); the dashpot gives 0.089.)
+
+Test: the response to a small harmonic force on container 1, obtained from the undisturbed irregular motion (standard for equal sharing).
+Median error over the frequencies 0.3 to 1.9 for `ε = 0.3`:
+
+| `s` | `Im κ`: dashpot (4) | rational (13) | kinetic (7) | `Re κ`, kinetic |
+|---|---|---|---|---|
+| 0.15 | 14 % | 17 % | 17 % | 0.1 % |
+| 0.52 | 29 % | 28 % | **13 %** | 1.1 % |
+| 1.5 | 17 % | 9 % | **9 %** | 0.2 % |
+
+At `s = 1.5` the formula follows `Im κ` from 0.004 to 1. Smaller values disappear in the noise, so the `ω⁴` law is tested only down to
+`ω ≈ 0.65`. At `s = 0.15` kinetic theory is up to about 35 % too low between `ω` = 0.7 and 1.1.
+
+## 11. Group velocity
+
+From (5), without the dashpot, for both branches:
+
+$$v_g=\frac{d\omega}{d\kappa}=\frac{\Omega\cos(\kappa/2)\left[\omega^2-3s^2/(1+\varepsilon)\right]}{\omega\left(2\omega^2-\Omega^2-3s^2\right)}.\tag{12}$$
+
+Lower branch, long waves: `v_g = 1/√(1+ε)` for every speed. Flat parts have `v_g → 0`: energy stays in the bouncing masses.
+
+## 12. Dispersion relation as a polynomial
+
+The kinetic formula (7) needs special functions. Give the dashpot a memory instead,
+
+$$G=\frac1{3s^2-\omega^2-i\omega s\,M(\omega/s)},\qquad M(u)=\Gamma+\frac{m_0}{a-iu}+\frac{m_1}{(a-iu)^2}.\tag{13}$$
+
+Three properties of free flights with Gaussian speeds fix the constants. Their correlation has no `t²` and no `t³` term at `t = 0`, and `Im G → 0.2633 ω/s³` for
+`ω → 0`:
+
+$$\Gamma=\sqrt{8/\pi}=1.596,\quad m_0=\Gamma^2-3=-0.454,\quad m_1=\Gamma^3+a\,m_0=3.257,\quad a=1.779,$$
+
+with `a` the positive root of `0.774a² − 2m₀a − Γ³ = 0`. With `ω = i s p` the dispersion relation is a real polynomial of degree six:
+
+$$\boxed{(1+\varepsilon)s^2p^2\left[P(p)+\beta\frac{\Omega^2}{s^2}(a+p)^2\right]+\Omega^2P(p)=0}\tag{14}$$
+
+$$P(p)=(3+\Gamma p+p^2)(a+p)^2+m_0\,p\,(a+p)+m_1\,p .$$
+
+`Im p` gives the frequency and `−Re p` the decay in time. In the three cases checked it has two oscillating solutions (the two branches), all decaying.
+Example `ε = 0.3`, `s = 0.52`, `Ω = 1.2`: `ω = 0.83 − 0.17i` and `1.26 − 0.19i`.
+
+Median error of the picked curves, lower / upper, and misplaced share of the relative spectrum:
+
+| `ε`, `s` | Dashpot (4) | Polynomial (13) | Kinetic (7) |
+|---|---|---|---|
+| 0.3, 0.15 | 7 / 0 %, 5 % | 6 / 0 %, 4 % | 6 / 0 %, 4 % |
+| 0.3, 0.52 | 16 / 3 %, 12 % | 7 / 3 %, 11 % | 7 / 3 %, 6 % |
+| 0.3, 1.5 | 0 / 2 %, 11 % | 0 / 12 %, 10 % | 0 / 29 %, 5 % |
+| 1, 0.15 | 0 / 0 %, 2 % | 8 / 0 %, 2 % | 8 / 1 %, 5 % |
+| 1, 0.52 | 3 / 3 %, 7 % | 3 / 2 %, 6 % | 3 / 8 %, 9 % |
+| 1, 1.5 | 1 / 6 %, 10 % | 0 / 3 %, 8 % | 0 / 19 %, 7 % |
+
+(13) has the smallest worst error of a curve (12 %; dashpot 16 %, kinetic 29 %). It shares the limits of (7) but is not close to it in between: `G` differs by
+up to 37 % of its maximum. It is a separate approximation, not an expansion of (7).
+
+## 13. Energy loss: the curves move in time
+
+With restitution `r` an impact removes `m_r w²(1−r²)/2`. With (8) and equal sharing (`ANALYSIS.md`, section 20)
+
+$$s(t)=\frac{s_0}{1+t/\tau},\qquad \tau=\frac{3\sqrt{2\pi}}{(1-r^2)\,s_0}.\tag{15}$$
+
+Put `s(t)` into (5): the branches slide down with the energy. The wave `κ` is first carried by the container with its locked mass (`Ω/√(1+ε)`) and
+finally by the container alone (`Ω`). They exchange at `√3 s = Ω`:
+
+$$t^*(\kappa)=\tau\left[\frac{\sqrt3\,s_0}{\Omega(\kappa)}-1\right].\tag{16}$$
+
+Short waves lose their masses first, long waves last. Test with `r = 0.98`, `ε = 1`, `s₀ = 1.2` (`τ = 158`):
+
+- `s(t)`: within 5 % up to `t ≈ 2τ`, then too low, by 14 % at `t = 5.3τ`. The internal masses lose energy more slowly than (15) says.
+- Branches with `s(t)` from (15), median error lower / upper: 3 / 10 % at `t = 40`, 6 / 3 % at 280, 18 / 1 % at 840. With `s` taken from the simulation the
+  last one is 6 / 1 %, so most of that error comes from (15) and not from the dispersion relation.
+- The highest container peak does switch, short waves first, but later than (16): at `t` = 80, 240, 400 against `t*` = 45, 149, 288. It happens at
+  `√3 s/Ω = 0.83` to `0.90` instead of 1. (16) gives the order and the scale, not the exact time.
+
+Only this weak loss was tested; `r = 0.7` is not covered.
+
+## 14. What can and cannot be written in closed form
+
+| Quantity | Status |
+|---|---|
+| Motion between impacts, sum over kicks (`ANALYSIS.md`, section 6) | exact, once the impact times are known |
+| Impact times of a chain | no closed form: each is a root that depends on all earlier ones |
+| Relation (1), locked line, `⟨z²⟩`, `⟨ż²⟩`, rate (8), starting rate (3) | exact (averages: for equal sharing) |
+| `n₊ + n₋ = 1/2` | exact within the spring model (5) |
+| Response `G(ω)` | approximate: (4), (7) or (13) |
+| `κ(ω)`, widths, decay, group velocity | follow from the chosen `G` |

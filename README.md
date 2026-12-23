@@ -118,6 +118,7 @@ python Case_Comparison/spring_and_energy.py     # equivalent stiffness against t
 python Case_Comparison/picked_curve.py          # dispersion curve picked from the simulation, then compared (needs numba)
 python Case_Comparison/picked_springs.py        # picked curves for linear, cubic, z^19 springs and impact (needs numba)
 python Case_Comparison/theory.py                # analytical dispersion relation against simulation, see THEORY.md (needs numba)
+python Case_Comparison/theory_equations.py      # further closed equations: impact times, decay, polynomial, loss (needs numba)
 python Case_Comparison/quantity_and_spring.py   # displacement, velocity or acceleration; linear or nonlinear spring (needs numba)
 python Case_Comparison/power_spring.py          # smooth spring z^19 in place of the impact (needs numba)
 python Case_Comparison/realistic.py             # practical case: energy loss, damping, forcing (needs numba)
@@ -254,7 +255,7 @@ module load stack/2024-06 gcc/12.2.0 python_cuda/3.11.6 eth_proxy
 python -m venv ~/venvs/pinn_impact_gpu
 source ~/venvs/pinn_impact_gpu/bin/activate
 pip install numpy==1.26.4 scipy matplotlib h5py tensorflow
-pip install numba   # only for realistic.py, branches.py, branch_width.py, power_spring.py, strike_branches.py, quantity_and_spring.py, impact_effect.py, spring_and_energy.py, picked_curve.py, picked_springs.py, theory.py
+pip install numba   # only for realistic.py, branches.py, branch_width.py, power_spring.py, strike_branches.py, quantity_and_spring.py, impact_effect.py, spring_and_energy.py, picked_curve.py, picked_springs.py, theory.py, theory_equations.py
 ```
 
 #### 3.2) Edit a job file
