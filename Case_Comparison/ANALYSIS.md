@@ -672,3 +672,42 @@ section 16 were not derived for this spring.
 - **Widths are 6 to 30 % below the theory** for medium and strong strikes at `ε = 0.3`; at `ε = 1` up to 43 % below.
 - **Two containers** follow the theory at low and high speed, but not at medium speed (peak off by 8 to 10 %, width 0.3 to 0.4
   of the theory).
+
+## 19. Which quantity to plot, and whether a nonlinear spring adds branches
+
+`quantity_and_spring.py`.
+
+**Displacement, velocity or acceleration.** At one frequency they differ by the factors `1 : ω : ω²` (in power
+`1 : ω² : ω⁴`). A sharp branch stays where it is; only the brightness of the branches changes. For wide branches
+the brightest point moves too: displacement favours low, acceleration high frequencies.
+All maps in sections 11 and 15 to 18 use **velocity**, whose spectrum shows how the kinetic energy is distributed.
+
+Main peak of the *container* from displacement or acceleration against velocity (median over wavenumbers):
+
+| | `s` = 0.15 | 0.52 | 1.5 |
+|---|---|---|---|
+| `ε = 0.3` | 0 / 0 % | 0 / 0.8 % | 0 / 0 % |
+| `ε = 1` | 0 / 0 % | 96 / 5 % | 4 / 280 % |
+
+The large values are not shifts of a branch: another part of the spectrum becomes the highest one (slow wandering in the
+displacement, the high-frequency cloud in the acceleration). Single wavenumbers can show this for `ε = 0.3` as well.
+
+**Container or internal mass.** Both obey the same system, so they have the same branches with different strength. The
+container shows the wave that travels through the springs. The relative motion shows both branches most clearly. The internal
+mass alone is exactly zero at `ω = Ω`, and the relative motion at `ω = Ω/√(1+ε)` (section 15); these gaps
+are not band gaps of the chain.
+
+**Nonlinear spring.** Same energy, `ε = 0.3`, relative motion, 50 dB range:
+
+| Contact | What is seen |
+|---|---|
+| Linear spring | two sharp branches, on the formula |
+| Cubic spring | the same two, wider; a weak band above the lower branch at `s = 0.15`, near three times its frequency |
+| `z¹⁹` | the same two, wide, with a smooth background |
+| Impact | nearly the same as `z¹⁹` |
+
+No further branch that depends on the wavenumber appears down to 40 dB. The flat lines at `s = 1.5` (4.8 `ω0` cubic, 7.4 `ω0`
+impact) are single fast masses, as in section 18. The reason: a linear system of two masses per cell has two branches, and
+nonlinearity adds multiples and combinations of their frequencies. With irregular motion these are spread
+over all frequencies and form the background. In a *periodic* wave they stay sharp, which is where the further
+branches of section 2 come from.
