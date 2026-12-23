@@ -45,20 +45,24 @@ def _advance(w, a, b, t):
     return a * c + b * np.where(w > 0, s / np.where(w > 0, w, 1.0), t), b * c - a * w * s
 
 
-def solve(v0, p, dt_out=0.02):
+def solve(v0, p, dt_out=0.02, start=None):
     """
     March from impact to impact. dt_out is the output interval and the interval
     searched for impacts; it causes no integration error.
+    start: optional (x, x', y, y') at t = 0 for every container, instead of v0.
     Returns the same arrays as solve_cases.solve plus energy_error.
     """
     n, m, mu, D = p['ndof'], p['m'], p['mu'], p['D']
     w, modes = chain_modes(p)
-    a, b = np.zeros(n), modes[0] * v0
-    y, vy = np.zeros(n), np.zeros(n)
+    if start is None:
+        start = np.zeros(n), np.r_[v0, np.zeros(n - 1)], np.zeros(n), np.zeros(n)
+    a, b = modes.T @ start[0], modes.T @ start[1]
+    y, vy = np.array(start[2], float), np.array(start[3], float)
     n_out = int(round(p['t_end'] / dt_out)) + 1
     X, VX, Y, VY = (np.zeros((n_out, n)) for _ in range(4))
-    VX[0] = modes @ b
-    t, impacts, E0, worst = 0.0, [], 0.5 * m * v0**2, 0.0
+    X[0], VX[0], Y[0], VY[0] = modes @ a, modes @ b, y, vy
+    t, impacts, worst = 0.0, [], 0.0
+    E0 = 0.5 * m * np.sum(b**2 + (w * a)**2) + 0.5 * mu * np.sum(vy**2)
 
     for row in range(1, n_out):
         while True:

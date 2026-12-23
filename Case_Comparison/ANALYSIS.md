@@ -189,3 +189,43 @@ impacts per natural period tends to `πα`.
 **Regular or irregular.** The growth rate of a small disturbance is computed along each run. The
 motion is irregular just above first contact (`α` up to about 1.03) and in a narrow band between
 `α` = 1.4 and 2 that depends on `ε`. Elsewhere it is regular.
+
+## 8. One container: all impact times, and the dispersion curve it predicts
+
+`single_container_analytical.py` compares these with simulations **[tested]**. They are the first
+correction to the limit of strong impacts, not exact results.
+
+**Motion.** With `ω` from section 7 and `T(·)` the triangle wave between `−1` and `1`,
+
+$$X=\frac{v_0}{(1+\varepsilon)\,\omega}\sin\omega t,\qquad z=D\,T(\text{bounce phase}),\qquad
+x=X+\frac{\varepsilon z}{1+\varepsilon},\qquad y=X-\frac{z}{1+\varepsilon}.$$
+
+**Impact times.** Between impacts `z'' = −ω0²(X + βz)`. Three small effects of order `1/α²` change
+the time between impacts:
+
+| Effect | Relative change of the bounce rate |
+|---|---|
+| The spring force grows while the mass makes its first crossing; mean speed rises | $+\dfrac{1}{2(1+\varepsilon)\alpha^2}$ |
+| The part `βz` of the spring force slows the mass near the walls | $-\dfrac{\varepsilon}{6(1+\varepsilon)\alpha^2}$ |
+| The slowly changing force `ω0²X` slows the bounce when `X` is large | $-\dfrac{\sin^2\omega_l t}{3(1+\varepsilon)\alpha^2}$ |
+
+with `ω_l = ω0/√(1+ε)`. Integrating the sum in time gives a clock that advances by the same amount
+`2D/v0` between impacts:
+
+$$S(t)=t+\frac{1}{6(1+\varepsilon)\alpha^2}\left[(2-\varepsilon)\,t+\frac{\sin2\omega_lt}{2\omega_l}\right],
+\qquad S(t_q)=S(t_1)+\frac{2(q-1)D}{v_0},\qquad t_1=\frac{1}{\omega_0}\arcsin\frac1\alpha .$$
+
+Terms of order `1/α⁴` are left out; their effect adds up with time, so the formula is best for the
+first periods.
+
+**Dispersion.** One container has a frequency but no wavenumber. In a chain in which every internal
+mass bounces with relative speed `u`, each cell feels the slow force `β k (2X_i − X_{i+1} − X_{i−1})`,
+so the derivation of section 7 holds with `ω0` replaced by `Ω(κ)`:
+
+$$\omega(\kappa)=\frac{\Omega(\kappa)}{\sqrt{1+\varepsilon}}
+\sqrt{1+\frac{\varepsilon}{3(1+\varepsilon)}\left(\frac{\Omega(\kappa)D}{u}\right)^2},\qquad
+\Omega(\kappa)=2\omega_0\sin\frac{\kappa}{2}.$$
+
+Short waves are changed most, and the effect fades as `1/u²`. The formula is for small waves in a
+chain that already bounces everywhere. In the chain struck at one end, `u` differs from container to
+container, so it does not apply directly.

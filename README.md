@@ -105,11 +105,12 @@ impact log. Output in `Results_Case_Comparison/impact_times_N<ndof>/`: `impacts_
 ```bash
 python Case_Comparison/linear_check.py          # linear chain against the exact solution
 python Case_Comparison/single_container.py      # one container: formulas and 936 simulations
+python Case_Comparison/single_container_analytical.py   # figures: formulas against simulation
 python Case_Comparison/impact_distribution.py   # impacts per container, 100 containers
 ```
 
 Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
-`Results_Case_Comparison/`. The formulas for one container are in section 7 of `ANALYSIS.md`.
+`Results_Case_Comparison/`. The formulas for one container are in sections 7 and 8 of `ANALYSIS.md`.
 
 ## 6. PINN versions (need TensorFlow)
 
