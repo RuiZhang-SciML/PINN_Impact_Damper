@@ -111,12 +111,14 @@ python Case_Comparison/long_chains.py           # 3 to 100 containers: regular o
 python Case_Comparison/impact_dispersion.py     # dispersion curve with impacts: formula against simulation
 python Case_Comparison/nonlinear_law.py         # the nonlinearity as an effective mass (after impact_dispersion.py)
 python Case_Comparison/branches.py              # number of branches, equivalent and polynomial spring (needs numba)
+python Case_Comparison/branch_width.py          # width of the branches, formulas and simulation (needs numba)
+python Case_Comparison/power_spring.py          # smooth spring z^19 in place of the impact (needs numba)
 python Case_Comparison/realistic.py             # practical case: energy loss, damping, forcing (needs numba)
 python Case_Comparison/impact_distribution.py   # impacts per container, 100 containers
 ```
 
 Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
-`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature), 14 (the practical system) and 15 (number of branches) of `ANALYSIS.md`.
+`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature), 14 (the practical system), 15 (number of branches), 16 (branch width) and 17 (spring z^19) of `ANALYSIS.md`.
 
 ## 6. PINN versions (need TensorFlow)
 
@@ -245,7 +247,7 @@ module load stack/2024-06 gcc/12.2.0 python_cuda/3.11.6 eth_proxy
 python -m venv ~/venvs/pinn_impact_gpu
 source ~/venvs/pinn_impact_gpu/bin/activate
 pip install numpy==1.26.4 scipy matplotlib h5py tensorflow
-pip install numba   # only for Case_Comparison/realistic.py and branches.py
+pip install numba   # only for realistic.py, branches.py, branch_width.py, power_spring.py
 ```
 
 #### 3.2) Edit a job file

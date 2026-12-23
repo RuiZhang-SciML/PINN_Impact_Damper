@@ -571,3 +571,84 @@ additional error when the energy changes.
 **Limits.** Equal sharing of energy is assumed for the starts. After a strike this holds approximately for
 `α/√N ≤ 1` (sections 10 and 11), where `s ≃ 1.2 α/√N` for `ε = 0.3`. The numerical energy error was below 3 % in the
 runs checked.
+
+## 16. Width of the main branch
+
+`branch_width.py`. The width `Γ` is the full width at half maximum of the averaged container spectrum at one
+wavenumber. A wave of width `Γ` loses its amplitude as `e^{−Γt/2}`: with no loss in the system, its energy goes into
+irregular bouncing.
+
+**Formula.** From `mΩ² = ω²M(ν)` (section 12) with a small imaginary part,
+
+$$\Gamma\simeq\omega\,\frac{\operatorname{Im}M(\nu)}{\operatorname{Re}M(\nu)},\qquad\nu=\frac{\omega D}{\sigma}.$$
+
+The limits follow from the sums in `G`:
+
+| Limit | Width | Reason |
+|---|---|---|
+| Slow masses, `Ω ≫ sω0` | `√(8/π) · ε/(1+ε) · s ω0` | random kicks; four times `ε/(1+ε)` times the impact rate `σ/(√(2π)D)`. Same for all wavenumbers |
+| Fast masses, `Ω ≪ sω0` | `0.263 · ε/(1+ε)² · (Ω/ω0)⁴/s³ · ω0` | only the few slow masses are in step with the wave |
+
+In this theory `Γ/(sω0)` depends only on `Ω/(sω0)` and `ε`, so all speeds and wavenumbers fall on one curve.
+The simulations do so too, apart from very narrow peaks, where the resolution (0.007 `ω0`) is reached.
+
+**Check** (nothing fitted; ratio simulation / formula, median and 10 to 90 % range):
+
+| | `ε = 0.1` | `ε = 0.3` | `ε = 1` |
+|---|---|---|---|
+| Full theoretical spectrum | 0.99 (0.83 to 1.19) | 0.97 (0.72 to 1.29) | 0.97 (0.62 to 1.53) |
+| `ω Im M / Re M` | 1.13 (0.79 to 1.45) | 1.01 (0.70 to 1.42) | 0.97 (0.63 to 1.59) |
+| Slow limit, `Ω/s > 6` | 1.07 | 1.00 | 1.02 |
+| Fast limit, `Ω/s < 1.3` | 0.87 | 0.68 | 0.80 |
+
+The first row passes through the same window as the simulation; the others use only widths above 0.03 `ω0`.
+The dip of the formula near `Ω/s = 6` does not appear in the simulation: it assumes that a mass keeps its speed
+from one impact to the next.
+
+**Widest point.** At `Ω ≈ 2 to 2.7 sω0`, where the mass changes from locked to not felt, the width is 0.17, 0.5
+and 1.1 of `Ω` for `ε` = 0.1, 0.3 and 1 (formula: 0.11, 0.31, 1.0). For `ε = 0.3` the wave then lives for less than one
+period, so there is no propagating wave and "branch" loses its meaning there. For `ε = 1` single widths near this
+point are uncertain, because two peaks merge.
+
+**Internal mass.** Its second band has width of about 1 to 2.6 times `sω0`, as large as its frequency.
+
+## 17. The spring `z¹⁹` in place of the impact
+
+`power_spring.py`, `ε = 0.3`. With `z` = container minus internal mass,
+
+$$F=K\,kD\left(\frac zD\right)^{19},\qquad K=0.82 .$$
+
+`K` is chosen once (rms `z` equal to that of a mass between walls at `s = 0.52`) and then **kept for all energies**. For
+other masses, the same rule gives `K = 3.5 m_r/m`.
+
+| Fixed spring: container / internal-mass spectrum at the wrong frequency, % | `s` = 0.05 | 0.15 | 0.52 | 0.9 | 1.5 | 2.5 |
+|---|---|---|---|---|---|---|
+| `z³` | 10 / 41 | 20 / 41 | 36 / 46 | 49 / 64 | 54 / 74 | 52 / 71 |
+| `z⁹` | 7 / 13 | 10 / 16 | 15 / 18 | 19 / 25 | 22 / 27 | 19 / 12 |
+| `z¹⁹` | 6 / 7 | 6 / 8 | 8 / 10 | 9 / 11 | 11 / 13 | 8 / 6 |
+| `z³⁹` | 3 / 5 | 3 / 4 | 4 / 4 | 6 / 7 | 5 / 6 | 5 / 4 |
+| Impact against itself (noise) | 1 / 2 | 2 / 3 | 4 / 5 | 4 / 7 | 4 / 6 | 4 / 5 |
+
+With `z¹⁹` the main branch lies within 2.4 % (median) of that of the impact at every speed. `s` from 0.05 to 2.5 is a
+factor 2500 in energy.
+
+**What it does not reproduce: single impact times.** After a strike of one container the mass turns later than at
+a wall, because it goes beyond `D` (to 1.15 and 1.26 `D` for `α` = 1.5 and 5): the mean time between turns is 21 and
+31 % longer. The spring is a model for the dispersion curve, not for impact times.
+
+**Analytical solution.**
+
+| Question | Answer |
+|---|---|
+| One mass on this spring, nothing else | Exact. Period `T = 4(Z/u)·√π Γ(1.05)/Γ(0.55) = 1.068 · 4Z/u`, with amplitude `Z` and speed `u` at `z = 0`; for walls `4D/u`. Frequency `∝ E^{0.45}` |
+| Spring coupled to the container or chain | No closed form known to us; the motion is irregular as with the impact |
+| Dispersion curve | Approximate closed form, below |
+
+As in section 15, the linear spring with the same `⟨zF⟩` and `⟨z²⟩` (exact means) gives the two branches:
+
+$$k_c=T\left(\frac{A}{T}\right)^{1/10}\frac{\Gamma(1/20)}{\Gamma(3/20)},\quad T=m_r\sigma^2,\ A=\frac{K\,kD^{2}}{20\,D^{20}};\qquad
+\omega^4-\omega^2\left[\Omega^2+\frac{k_c}{m}\frac{1+\varepsilon}{\varepsilon}\right]+\frac{\Omega^2k_c}{\varepsilon m}=0 .$$
+
+`k_c` grows as `E^{0.9}` (impact: `E`). The branches are as wide as with the impact, so the smooth spring does **not**
+make them sharper: the width comes from the spread of speeds, not from the sudden contact. The widths of
+section 16 were not derived for this spring.
