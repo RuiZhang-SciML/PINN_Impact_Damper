@@ -108,11 +108,12 @@ python Case_Comparison/single_container.py      # one container: formulas and 93
 python Case_Comparison/single_container_analytical.py   # figures: formulas against simulation
 python Case_Comparison/two_containers.py        # two containers: who hits first, energy, irregularity
 python Case_Comparison/long_chains.py           # 3 to 100 containers: regular or irregular, energy
+python Case_Comparison/impact_dispersion.py     # dispersion curve with impacts: formula against simulation
 python Case_Comparison/impact_distribution.py   # impacts per container, 100 containers
 ```
 
 Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
-`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers) and 10 (longer chains) of `ANALYSIS.md`.
+`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains) and 11 (dispersion with impacts) of `ANALYSIS.md`.
 
 ## 6. PINN versions (need TensorFlow)
 

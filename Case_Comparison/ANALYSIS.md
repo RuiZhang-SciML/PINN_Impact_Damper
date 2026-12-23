@@ -81,7 +81,8 @@ $$\omega_{slow}(\kappa)\simeq 2\sqrt{\frac{k}{m+\mu}}\sin\frac{\kappa}{2},\qquad
 
 The bouncing energy of a cell is then nearly constant. Container 1 receives the share
 `μ/(m+μ)` at `t = 0` and keeps it **[tested]**. This is leading order only: the simulated
-shift is −13 to −15 %, and this difference is not explained by the formula.
+shift is −13 to −15 %, slightly lower because the bouncing speeds are
+spread (section 11).
 
 ## 4. When does the first wave cause impacts?
 
@@ -311,3 +312,55 @@ This agrees within 20 % for `α/√N ≤ 1`. At `α/√N = 1.5` the masses bounc
 energy slowly and fall below it (0.50 to 0.96 of the formula). With all masses
 sharing (section 9) the formula can be up to 90 % off for `N` = 10 and 20, struck with `α = √N`,
 when mass 1 is still trapped.
+
+## 11. Dispersion curve of the struck chain with impacts
+
+`impact_dispersion.py`. In the struck chain the masses bounce irregularly (sections 9 and 10), so the
+formula of section 8, for masses that all have the same speed, does not apply. Treat them instead as a
+gas in a box: relative speeds with a Gaussian spread of rms value `s D ω0`, `s` the only parameter.
+
+**Equations.** With `X = (x+εy)/(1+ε)`, `z = x−y`, `β = ε/(1+ε)` and `Ω(κ) = 2ω0 sin(κ/2)`,
+
+$$(1+\varepsilon)\,\ddot X=-\Omega^2x,\qquad \ddot z=-\Omega^2x+\text{(impacts)},\qquad x=X+\beta z .$$
+
+**Response of the bouncing masses.** Between walls at `±D` a free mass moves as a triangle wave, a sum
+of odd harmonics `q` with amplitude `8D/(π²q²)` and frequency `qπu/(2D)`. Averaging over the Gaussian
+speeds and using the fluctuation-response theorem, a small acceleration `g e^{−iωt}` moves the mean
+position by `⟨z⟩ = G(ω) g`, in units `D = ω0 = 1`:
+
+$$G(\omega)=\frac1{s^2}\sum_{q\ \mathrm{odd}}\frac{32}{\pi^4q^4}\left[1+i\sqrt\pi\,\zeta_q\,w(\zeta_q)\right],
+\qquad \zeta_q=\frac{\sqrt2\,\omega}{q\pi s},$$
+
+with `w` the Faddeeva function (`scipy.special.wofz`).
+
+**Dispersion relation.** Inserting `z = −G Ω² x`:
+
+$$(1+\varepsilon)\,\omega^2\left[1+\beta\,\Omega(\kappa)^2G(\omega)\right]=\Omega(\kappa)^2 .$$
+
+`G` is complex, so the curve has a width. The script compares the spectrum that follows from it.
+
+| Limit | `G` | Result |
+|---|---|---|
+| Slow masses, `s → 0` | `−1/ω²` | `ω = Ω(κ)`: the chain without internal masses |
+| Fast masses, `s → ∞` | `1/(3s²)` | `ω ≃ Ω/√(1+ε) · [1 − εΩ²D²/(6(1+ε)σ²)]`, `σ = sDω0`: locked mass, slightly **lower** |
+
+The second row explains why the simulated shift is −13 to −15 % and not the −12.3 % of the locked mass.
+In section 8, where all masses have the same speed, the correction has the opposite sign.
+
+**What the curve looks like.** There is one curve that changes from the locked line (long waves) to the
+line without masses (short waves). A wave sees the mass as locked if the mass crosses its container
+quickly compared with the period. The change is near
+
+$$\Omega(\kappa)\simeq c\,s\,\omega_0,\qquad c=2.6,\ 2.5,\ 2.1\ \text{for}\ \varepsilon=0.1,\ 0.3,\ 1,$$
+
+and the peak is broad there. For `s > 2/c` (0.8 for `ε = 0.3`) the change lies above the band and all
+waves see locked masses. `c` is read off the computed spectra, not derived in closed form.
+
+**Value of `s`.** Equal sharing (section 10) gives, for a long chain with little energy left in mass 1,
+`s ≃ (α/√N) √((1+ε)/(3ε))`, or `1.2 α/√N` for `ε = 0.3`. It fits for `α/√N ≤ 1`; above that the masses
+have not reached equal sharing in these runs and `s` is smaller (1.33 instead of 1.58, 1.80 instead of 2.63).
+
+**Accuracy** (`κ > 0.1π`, `s` measured in the simulation, nothing fitted): median error of the peak
+frequency 0.3 to 2.2 % for `ε` = 0.1 and 0.3, and 2 to 6 % for `ε = 1`. It is largest near the change,
+where the peak is broad. The response is that of independent masses with small waves; the push of the
+irregular chain motion on each mass during a crossing is left out.
