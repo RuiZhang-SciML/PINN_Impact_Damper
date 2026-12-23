@@ -117,6 +117,7 @@ python Case_Comparison/impact_effect.py         # energy transfer and loss, nonl
 python Case_Comparison/spring_and_energy.py     # equivalent stiffness against time and energy, four contacts (needs numba)
 python Case_Comparison/picked_curve.py          # dispersion curve picked from the simulation, then compared (needs numba)
 python Case_Comparison/picked_springs.py        # picked curves for linear, cubic, z^19 springs and impact (needs numba)
+python Case_Comparison/theory.py                # analytical dispersion relation against simulation, see THEORY.md (needs numba)
 python Case_Comparison/quantity_and_spring.py   # displacement, velocity or acceleration; linear or nonlinear spring (needs numba)
 python Case_Comparison/power_spring.py          # smooth spring z^19 in place of the impact (needs numba)
 python Case_Comparison/realistic.py             # practical case: energy loss, damping, forcing (needs numba)
@@ -124,7 +125,7 @@ python Case_Comparison/impact_distribution.py   # impacts per container, 100 con
 ```
 
 Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
-`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature), 14 (the practical system), 15 (number of branches), 16 (branch width), 17 (spring z^19) 18 (branches after a strike), 19 (choice of quantity, nonlinear springs) 20 (energy and other measures) 21 (stiffness and energy) 22 (picked curve) and 23 (picked curves for springs) of `ANALYSIS.md`.
+`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature), 14 (the practical system), 15 (number of branches), 16 (branch width), 17 (spring z^19) 18 (branches after a strike), 19 (choice of quantity, nonlinear springs) 20 (energy and other measures) 21 (stiffness and energy) 22 (picked curve) and 23 (picked curves for springs) of `ANALYSIS.md`. The analytical derivation in one piece is in `THEORY.md`.
 
 ## 6. PINN versions (need TensorFlow)
 
@@ -253,7 +254,7 @@ module load stack/2024-06 gcc/12.2.0 python_cuda/3.11.6 eth_proxy
 python -m venv ~/venvs/pinn_impact_gpu
 source ~/venvs/pinn_impact_gpu/bin/activate
 pip install numpy==1.26.4 scipy matplotlib h5py tensorflow
-pip install numba   # only for realistic.py, branches.py, branch_width.py, power_spring.py, strike_branches.py, quantity_and_spring.py, impact_effect.py, spring_and_energy.py, picked_curve.py, picked_springs.py
+pip install numba   # only for realistic.py, branches.py, branch_width.py, power_spring.py, strike_branches.py, quantity_and_spring.py, impact_effect.py, spring_and_energy.py, picked_curve.py, picked_springs.py, theory.py
 ```
 
 #### 3.2) Edit a job file
