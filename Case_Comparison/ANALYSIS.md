@@ -147,3 +147,45 @@ $$t_1\simeq\frac{D}{|v_0|}\left[1+\frac16\left(\frac{D\omega_0}{v_0}\right)^2\ri
 **Limits.** The formula needs elastic impacts and no damping as written. Restitution `r` replaces
 the factor 2 in `J_q` by `1 + r`. The formula is exact, but late impact times remain
 unpredictable, because errors in early times grow from impact to impact.
+
+## 7. One container held by a spring
+
+The simplest model of a container that feels its neighbours: mass `m` on a spring `k` to the
+ground, a free mass `μ` inside, start at `x = 0` with speed `v0`. Only two numbers matter:
+
+$$\alpha=\frac{v_0}{D\omega_0}\ \text{(impact strength)},\qquad \varepsilon=\frac{\mu}{m}\ \text{(mass ratio)}.$$
+
+`single_container.py` tests the results below over 936 simulations **[tested]**.
+
+**First impact.** Until then `x = (v0/ω0) sin ω0t` and `y = 0`, so impacts need `α > 1` and
+
+$$t_1=\frac{1}{\omega_0}\arcsin\frac1\alpha,\qquad
+J_1=-2m_r v_0\sqrt{1-\frac1{\alpha^2}},\qquad
+\frac{E_\mu}{E_0}=\frac{4\varepsilon}{(1+\varepsilon)^2}\left(1-\frac1{\alpha^2}\right).$$
+
+The last one is the share of the energy given to the internal mass. Without the spring
+(`N = 1` in the chain) `t_1 = D/v0`, and with restitution `r` the later impacts are at
+
+$$t_q=\frac{D}{v_0}\left[1+2\,\frac{r^{1-q}-1}{1-r}\right]\quad\left(r=1:\ t_q=\frac{(2q-1)D}{v_0}\right).$$
+
+**Later impacts** follow from section 6 with one mode, `G(t) = sin(ω0t)/ω0`. Their times are
+roots of `|x − y| = D` and have no elementary formula.
+
+**Frequency for strong impacts.** Write `x = X + βz` with the centre of mass `X`,
+`β = μ/(m+μ)`, and let `z` bounce fast between the walls with energy `E_b = m_r v0²/2`. The
+spring pulls on the bouncing mass with the slowly changing force `f = kβX`. For a particle in a
+box the action `∮ p dz` stays constant under slow changes, which to second order in `f` gives
+
+$$E_b(X)\simeq E_b+\frac{f^2D^2}{12E_b}.$$
+
+This extra energy grows with `X²`, so it acts as a small extra spring:
+
+$$k_{eff}=k\left[1+\frac{k\beta^2D^2}{6E_b}\right]\quad\Rightarrow\quad
+\frac{\omega}{\omega_0}=\frac{1}{\sqrt{1+\varepsilon}}\left[1+\frac{\varepsilon}{6(1+\varepsilon)}\,\frac{1}{\alpha^2}\right].$$
+
+The first factor is the locked mass; the nonlinearity fades as `1/α²`. The number of
+impacts per natural period tends to `πα`.
+
+**Regular or irregular.** The growth rate of a small disturbance is computed along each run. The
+motion is irregular just above first contact (`α` up to about 1.03) and in a narrow band between
+`α` = 1.4 and 2 that depends on `ε`. Elsewhere it is regular.

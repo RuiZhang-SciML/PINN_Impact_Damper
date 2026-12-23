@@ -100,7 +100,18 @@ tiny errors grow exponentially; use averages there. `--log <file.csv>` also chec
 impact log. Output in `Results_Case_Comparison/impact_times_N<ndof>/`: `impacts_v<speed>.csv`
 (every impact), `containers_v<speed>.csv` (first impact and count per container), two figures.
 
-## 5. PINN versions (need TensorFlow)
+## 5. Step by step: linear chain, one container, impact counts
+
+```bash
+python Case_Comparison/linear_check.py          # linear chain against the exact solution
+python Case_Comparison/single_container.py      # one container: formulas and 936 simulations
+python Case_Comparison/impact_distribution.py   # impacts per container, 100 containers
+```
+
+Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
+`Results_Case_Comparison/`. The formulas for one container are in section 7 of `ANALYSIS.md`.
+
+## 6. PINN versions (need TensorFlow)
 
 | Case | Response | Dispersion |
 |---|---|---|
@@ -126,7 +137,7 @@ python PINN/pinn_impact_chain_simulation_cli_revised.py --case low
 python PINN/dispersion_pinn_impact_fields_transmission.py --case low
 ```
 
-## 6. Run the impact PINN on ETH Euler
+## 7. Run the impact PINN on ETH Euler
 
 ### 1) Upload the project to Euler
 
