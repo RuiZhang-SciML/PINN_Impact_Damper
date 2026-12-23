@@ -348,8 +348,8 @@ $$(1+\varepsilon)\,\omega^2\left[1+\beta\,\Omega(\kappa)^2G(\omega)\right]=\Omeg
 The second row explains why the simulated shift is −13 to −15 % and not the −12.3 % of the locked mass.
 In section 8, where all masses have the same speed, the correction has the opposite sign.
 
-**What the curve looks like.** In the spectrum of the irregular struck chain there is one curve (the
-separate acoustic, optical and subharmonic branches of section 2 belong to periodic waves) that changes from the locked line (long waves) to the
+**What the curve looks like.** In the container spectrum of the irregular struck chain with `ε ≤ 0.3` there is one
+main curve (section 15 counts the branches, also for the internal mass and heavier masses) that changes from the locked line (long waves) to the
 line without masses (short waves). A wave sees the mass as locked if the mass crosses its container
 quickly compared with the period. The change is near
 
@@ -487,3 +487,87 @@ times for strong forces, so the formula is only good for weak and moderate forci
 The device works best when the clearance is about 1 to 2 times the rms vibration without it. One container
 gets no impacts if the clearance is about 5 times the rms vibration. For strong forces it only adds mass.
 Statistical uncertainty of these ratios is roughly 10 % for one container (a locked mass gives 0.91, theory 1).
+
+## 15. How many branches, without assuming periodic impacts
+
+`branches.py`. No loss, no forcing. A *branch* is defined here as a peak, at fixed wavenumber, of the spectrum
+averaged over many random starts with the same mean energy. This needs no periodic motion.
+
+**An exact relation.** The contact force acts on container and mass with opposite signs, so it drops out of the
+sum of their equations: `x'' + ε y'' = −Ω²x` for each wavenumber. Hence, for **any** contact force and any
+irregular motion, at each frequency
+
+$$\frac{y}{x}=\frac{\Omega^2-\omega^2}{\varepsilon\,\omega^2},\qquad
+\frac{z}{x}=\frac{(1+\varepsilon)\,\omega^2-\Omega^2}{\varepsilon\,\omega^2}\qquad(z=x-y).$$
+
+The relative motion vanishes on the locked line `ω = Ω/√(1+ε)`. This line always separates the motion into
+
+| Range | Internal mass |
+|---|---|
+| Lower band, `ω < Ω/√(1+ε)` | in phase with the container and larger (acoustic type) |
+| Upper band, `Ω/√(1+ε) < ω < Ω` | in phase, smaller |
+| Upper band, `ω > Ω` | in opposite phase (optical type) |
+
+**The impact as a spring that depends on energy.** When the parts share the energy equally, the mean of
+`z` times the contact force is `m_r σ²` (virial theorem) and the mean of `z²` between walls is `D²/3`. The
+linear spring with the same two values is
+
+$$k_c=\frac{\langle zF\rangle}{\langle z^2\rangle}=\frac{3\,m_r\,\sigma^2}{D^2}.$$
+
+The means are exact; replacing the impact by this spring is an approximation. It gives two branches,
+
+$$\omega^4-\omega^2\left[\Omega^2+\frac{k_c}{m}\,\frac{1+\varepsilon}{\varepsilon}\right]+\frac{\Omega^2k_c}{\varepsilon m}=0,$$
+
+with these limits:
+
+| | Long waves, `κ → 0` | Short waves, if `s` is small |
+|---|---|---|
+| Lower branch | `Ω/√(1+ε)` (locked) | flat, `√(3/(1+ε)) s ω0` |
+| Upper branch | `√3 s ω0 = √3 σ/D` | `Ω` (no internal mass) |
+
+So the chain with impacts is like the chain with an internal spring, but the spring stiffness is
+proportional to the energy. The lower branch rises with energy to the locked line, the upper one moves up
+without limit.
+
+**How many branches are seen** (`N = 16`, peaks within 15 dB of the highest and separated by a 2 dB dip).
+
+| | `ε = 0.1` | `ε = 0.3` | `ε = 1` | `ε = 3` |
+|---|---|---|---|---|
+| Container | one, all speeds | one, all speeds | one for `s ≤ 0.2`, two for most waves from `s ≈ 0.9` | two for most waves from `s ≈ 0.5` |
+| Internal mass | two for most waves; many small peaks for `s ≈ 1` | two for most waves | two for most waves | two for most waves |
+
+The second branch is also present for a light mass, but weak in the container motion. The counts depend on
+the 15 dB and 2 dB limits.
+
+**Difference from a real spring: the branches are wide.** Each impact speed has its own bouncing frequency,
+and the speeds are spread. A periodic wave has many sharp lines (section 2); the irregular motion smears
+them into two bands. At high speed the upper "branch" is a wide cloud rather than a curve.
+For the internal mass the equivalent spring predicts the peaks for `ε ≥ 0.3` to 0 to 18 % (lower) and 0 to 16 %
+(upper), worst near `s = 0.5` and `0.9`. For `ε = 0.1` it is off by 13 to 21 % on the lower branch, and above `s = 0.7` the peaks
+are too ragged to compare. The formula of section 11 also gives the width, and is better for the main branch.
+
+**One container and more.** One container (held by a spring `ω0`) has the same two bands. A single start
+shows its own lines, and only the average over starts gives the bands, so one container is *less* clear than a
+chain. At `s = 0.52`, `ε = 0.3` the main peaks for `N` = 1, 2, 3, 5, 10 and 50 lie on one curve
+`ω(Ω)`: `N` only sets which points of the curve exist.
+
+**Can a polynomial spring replace the impact?** Force `∝ z^n` between container and mass, with the same
+energy and the same rms `z`; `ε = 0.3`. Difference = share of the spectrum that lies at the wrong frequency.
+
+| Force | Container, `s` = 0.2 / 0.52 / 1.2 | Internal mass | Frequency of the bouncing mass |
+|---|---|---|---|
+| `z` (linear) | 26 / 54 / 52 % | 50 / 73 / 87 % | `E^0` |
+| `z³` | 23 / 39 / 27 % | 35 / 48 / 41 % | `E^0.25` |
+| `z⁵` | 19 / 26 / 19 % | 28 / 31 / 26 % | `E^0.33` |
+| `z⁹` | 13 / 17 / 11 % | 19 / 20 / 15 % | `E^0.40` |
+| `z¹⁹` | 7 / 8 / 6 % | 9 / 9 / 8 % | `E^0.45` |
+| Impact against itself (noise) | 2 / 2 / 4 % | 4 / 2 / 9 % | `E^0.50` |
+
+A cubic (Duffing) spring is a poor model: too narrow, and its frequency grows too slowly with energy.
+The error falls roughly as `1/n`. A single high odd power, about `z¹⁹`, is close to the impact.
+The coefficient was matched at each energy; with one fixed coefficient the exponent in the last column gives the
+additional error when the energy changes.
+
+**Limits.** Equal sharing of energy is assumed for the starts. After a strike this holds approximately for
+`α/√N ≤ 1` (sections 10 and 11), where `s ≃ 1.2 α/√N` for `ε = 0.3`. The numerical energy error was below 3 % in the
+runs checked.
