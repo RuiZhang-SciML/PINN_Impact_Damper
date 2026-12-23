@@ -28,7 +28,8 @@ and two impacts in each period `4D/v0`.
 
 Assume period `2π/ω`, one impact on each wall per period, and the same motion in every
 container with delay `κ/ω`. The impulses `+J, −J` contain only odd harmonics `n`, each of
-amplitude `2J/T`. Harmonic `n` has frequency `nω` **and wavenumber `nκ`**. Solving the linear
+amplitude `2J/T`. This is the same relation as (A9) of the Word note in `References/`, which came first.
+Harmonic `n` has frequency `nω` **and wavenumber `nκ`**. Solving the linear
 equations for each harmonic and requiring `|z| = D` at impact gives **[tested]**
 
 $$\frac{D}{J}=\frac{\pi}{4\mu\omega}+\frac{2\omega}{\pi m}\sum_{n=1,3,5\ldots}\frac{1}{n^2\omega^2-\Omega^2(n\kappa)} .$$
@@ -347,7 +348,8 @@ $$(1+\varepsilon)\,\omega^2\left[1+\beta\,\Omega(\kappa)^2G(\omega)\right]=\Omeg
 The second row explains why the simulated shift is −13 to −15 % and not the −12.3 % of the locked mass.
 In section 8, where all masses have the same speed, the correction has the opposite sign.
 
-**What the curve looks like.** There is one curve that changes from the locked line (long waves) to the
+**What the curve looks like.** In the spectrum of the irregular struck chain there is one curve (the
+separate acoustic, optical and subharmonic branches of section 2 belong to periodic waves) that changes from the locked line (long waves) to the
 line without masses (short waves). A wave sees the mass as locked if the mass crosses its container
 quickly compared with the period. The change is near
 
@@ -364,3 +366,69 @@ have not reached equal sharing in these runs and `s` is smaller (1.33 instead of
 frequency 0.3 to 2.2 % for `ε` = 0.1 and 0.3, and 2 to 6 % for `ε = 1`. It is largest near the change,
 where the peak is broad. The response is that of independent masses with small waves; the push of the
 irregular chain motion on each mass during a crossing is left out.
+
+## 12. The nonlinearity written as a law
+
+**Where it comes from.** Between impacts everything is linear, and an impact with `r = 1` only reverses
+the relative speed. The one nonlinear element is *when* the wall is reached, and that depends on the
+speed. A mass bouncing alone has
+
+$$\omega_b=\frac{\pi u}{2D}=\frac{\pi}{2D}\sqrt{\frac{2E_b}{m_r}}\ \propto E_b^{1/2}.$$
+
+A spring `F ∝ |z|^n` gives `ω ∝ E^{(n−1)/(2(n+1))}`: exponent 0 for a linear spring, 1/4 for a cubic
+one, and 1/2 for `n → ∞`. The impact is the hardest member of this family. It has no linear part,
+so expansions for small nonlinearity do not apply.
+
+**Two exact laws for two kinds of motion.**
+
+| Motion | Law | Status |
+|---|---|---|
+| Periodic wave, one impact per wall and period | `D/J` as a function of `ω, κ` (section 2) | Exact; many branches, not all of them stable |
+| Irregular motion of the struck chain | Effective mass below | Approximate (section 11) |
+
+**Effective mass.** With `h = ω²G`, the relation of section 11 reads
+
+$$m\,\Omega(\kappa)^2=\omega^2M(\nu),\qquad \frac{M}{m}=\frac{1+\varepsilon}{1-\varepsilon\,h(\nu)},
+\qquad \nu=\frac{\omega D}{\sigma},$$
+
+$$h(\nu)=\nu^2\sum_{q\ \mathrm{odd}}\frac{32}{\pi^4q^4}\left[1+i\sqrt\pi\,\zeta_q\,w(\zeta_q)\right],
+\qquad\zeta_q=\frac{\sqrt2\,\nu}{q\pi}.$$
+
+The springs stay linear; the impacts act as a mass that depends on frequency and, through the rms
+relative speed `σ`, on energy. Only the ratio `ν` matters.
+
+| `ν` | Mass felt by the wave |
+|---|---|
+| `≪ 1` | `(1+ε)m [1 + εν²/3]`: all of `μ`, and slightly more |
+| about 2 (1.6 to 2.5 for `ε` = 1 to 0.1) | half of `μ`; the masses take most energy from the wave (`Im M`) |
+| 3 to 5 | slightly less than `m`: `μ` moves against the container |
+| `≫ 1` | `m`: `μ` is not felt |
+
+`Im M > 0` without any loss at impact: the wave energy goes into irregular bouncing (compare Landau
+damping in a plasma).
+
+**Checks** (`nonlinear_law.py`). The relative speeds follow the assumed Gaussian: kurtosis 2.99 and 3.00
+(Gaussian 3) at `s` = 0.18 and 0.52. At `s` = 0.99 and 1.43 it is 2.84 and 2.52, with too few fast masses,
+so the assumption is only rough for the strongest impacts. Peak frequencies for all strengths and
+`ε` = 0.1, 0.3, 1 follow the law; the median error of the felt mass is 0.07 to 0.09 `μ`. The relation of
+section 2 gives `D/J = 5.0000` for the acoustic and optical frequencies in the Word note, whose value is 5.
+
+## 13. Relation to the literature
+
+Search of open web sources, not a full review. Papers marked * were known only from abstracts or
+search summaries.
+
+| Topic | Source | Relation |
+|---|---|---|
+| Exact periodic wave in this chain | Word note and `metaimpactor_02.pdf` in `References/` | Same as section 2; earlier than this repository's version |
+| Exact breathers with rigid impacts | Gendelman and Manevitch 2008*; Grinberg and Gendelman, arXiv 1705.06248 | Same idea: periodic impacts as a series of pulses. On-site walls, not internal masses |
+| One container with a bouncing mass | Youssef and Leine 2021*; arXiv 2110.05833 | Slow invariant manifold, two impacts per period, with loss |
+| Impacting mass-in-mass chains | Banerjee, Calius and Das 2018* | Wider attenuation bands, effective mass of impacting units. Internal spring, forced |
+| Chain of containers with light particles | Pilipchuk, arXiv 2008.06114 | Closest physics: waves lose energy to irregular particles, with a "temperature". Soft 3D wells, simulation |
+| Felt mass above `m+μ` and below `m` | Sánchez and Pugnaloni, arXiv 1105.0304 | Seen for a granular damper; the law above shows the same two effects |
+| Frequency-dependent effective mass | Valenza et al., arXiv 0905.1251 | Same quantity `M(ω)`, for a filled cavity |
+| Dispersion set by the energy | Gershgorin, Lvov and Cai, arXiv nlin/0703051* | Same approach for a smooth nonlinear chain |
+
+No source was found with the closed form of `M(ν)` for a chain with free internal masses. That is not
+proof that it is new: the ingredients (linear response, kinetic theory of a gas in a box) are standard,
+and subscription journals were not read in full.
