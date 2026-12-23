@@ -806,3 +806,36 @@ simulation without any formula, mass ratio or speed, and compared afterwards. Fo
   for the upper branch at long waves. No single linear spring fits all points there.
 - A picked point marks the top of a band. At high speed the upper band is so wide that its top is uncertain by about
   `0.2 ω0`.
+
+## 23. Picked curves for linear and nonlinear springs
+
+`picked_springs.py`: the picking of section 22 for four contacts, `N = 50`, `ε = 0.3`. Each has one fixed coefficient,
+matched to the impact at `s = 0.52`.
+
+Median difference of the picked curves from those of the **real impact**, container / lower branch / upper branch, %:
+
+| Contact | `s = 0.15` | `s = 0.52` (matched) | `s = 1.5` |
+|---|---|---|---|
+| Linear spring | 5 / 191 / 5 | 1 / 13 / 5 | 22 / 45 / 38 |
+| Cubic spring | 2 / 75 / 1 | 1 / 13 / 4 | 11 / 16 / 27 |
+| `z¹⁹` | 1 / 19 / 1 | 2 / 4 / 1 | 1 / 2 / 6 |
+
+(191 % at `s = 0.15` is 0.77 instead of about 0.25 `ω0`: a small frequency, so small absolute differences give large percentages.)
+
+Median difference between each contact and the **formula** with its own `k_c`, lower / upper branch, %, and `k_c/k` from the formula → fitted to the points:
+
+| Contact | `s = 0.15` | `s = 0.52` | `s = 1.5` |
+|---|---|---|---|
+| Linear spring | 0.7 / 0.2, 0.187 → 0.188 | 0.7 / 0.2, 0.187 → 0.188 | 0.7 / 0.2, 0.187 → 0.188 |
+| Cubic spring | 5 / 0.6, 0.054 → 0.061 | 4 / 1.5, 0.187 → 0.211 | 0.9 / 3, 0.54 → 0.57 |
+| `z¹⁹` | 10 / 0.8, 0.020 → 0.027 | 11 / 4, 0.187 → 0.28 | 0.7 / 2, 1.26 → 1.33 |
+| Impact | 10 / 0.4, 0.016 → 0.019 | 14 / 5, 0.187 → 0.33 | 0.8 / 1.6, 1.56 → 1.54 |
+
+- The linear spring checks the method: the picked points give its true stiffness within 1 %.
+- All four contacts have two branches. The nonlinear ones move with energy; the linear ones do not.
+- The formula is exact for the linear spring and loses accuracy as the power grows, mostly at medium speed.
+- The highest container peak switches from the lower to the upper branch. At `s = 1.5` this happens for the linear
+  (`κ ≈ 0.24π`) and cubic (`0.56π`) springs, but not for `z¹⁹` and the impact, which stay near the locked-mass line.
+
+Random starts change the fitted `k_c` of the impact at `s = 0.52` between 0.30 (section 22) and 0.33. For the longest waves at
+`s = 1.5` the dip is hardly visible, and one point each for `z¹⁹` and the impact is picked wrongly (a "lower" point near 2.5 `ω0`).
