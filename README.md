@@ -112,13 +112,14 @@ python Case_Comparison/impact_dispersion.py     # dispersion curve with impacts:
 python Case_Comparison/nonlinear_law.py         # the nonlinearity as an effective mass (after impact_dispersion.py)
 python Case_Comparison/branches.py              # number of branches, equivalent and polynomial spring (needs numba)
 python Case_Comparison/branch_width.py          # width of the branches, formulas and simulation (needs numba)
+python Case_Comparison/strike_branches.py       # branches and widths after a strike on container 1 (needs numba)
 python Case_Comparison/power_spring.py          # smooth spring z^19 in place of the impact (needs numba)
 python Case_Comparison/realistic.py             # practical case: energy loss, damping, forcing (needs numba)
 python Case_Comparison/impact_distribution.py   # impacts per container, 100 containers
 ```
 
 Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
-`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature), 14 (the practical system), 15 (number of branches), 16 (branch width) and 17 (spring z^19) of `ANALYSIS.md`.
+`Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature), 14 (the practical system), 15 (number of branches), 16 (branch width), 17 (spring z^19) and 18 (branches after a strike) of `ANALYSIS.md`.
 
 ## 6. PINN versions (need TensorFlow)
 
@@ -247,7 +248,7 @@ module load stack/2024-06 gcc/12.2.0 python_cuda/3.11.6 eth_proxy
 python -m venv ~/venvs/pinn_impact_gpu
 source ~/venvs/pinn_impact_gpu/bin/activate
 pip install numpy==1.26.4 scipy matplotlib h5py tensorflow
-pip install numba   # only for realistic.py, branches.py, branch_width.py, power_spring.py
+pip install numba   # only for realistic.py, branches.py, branch_width.py, power_spring.py, strike_branches.py
 ```
 
 #### 3.2) Edit a job file

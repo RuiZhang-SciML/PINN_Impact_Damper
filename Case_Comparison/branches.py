@@ -50,8 +50,34 @@ BLUE, ORANGE, DARK, GREEN = '#257de0', '#f47230', '#0c2f5e', '#00b894'
 # =============================================================================
 
 @njit(cache=False)
+def next_hit(x, vx, y, vy, a, b, left):
+    """First impact within `left` on the parabola of the step: time, container (-1: none)."""
+    best, who = left, -1
+    for i in range(len(x)):
+        z, w, g = x[i] - y[i], vx[i] - vy[i], 0.5 * (a[i] - b[i])
+        for wall in (-1.0, 1.0):                                    # g t^2 + v t = d
+            d, v, c = max(1.0 - wall * z, 0.0), wall * w, wall * g
+            if d > max(v, 0.0) * best + max(c, 0.0) * best * best:
+                continue
+            if d < 1e-13:
+                t = 0.0 if v > 0 else (-v / c if c > 0 and v < 0 else best)
+            else:
+                q = v * v + 4 * c * d
+                if q < 0 or v + np.sqrt(q) <= 0:
+                    continue
+                t = 2 * d / (v + np.sqrt(q))
+            if t < best:
+                best, who = t, i
+    return best, who
+
+
+@njit(cache=False)
 def run(x, vx, y, vy, mu, p, A, ground, dt, every, rows):
-    """p = 0: rigid walls at |x - y| = 1. Otherwise a spring with energy A |x - y|^p."""
+    """
+    p = 0: rigid walls at |x - y| = 1. Otherwise a spring with energy A |x - y|^p.
+    Velocity Verlet; a step with an impact is split at the impact time, so the energy error
+    stays of second order.
+    """
     n = len(x)
     out, a, b = np.zeros((rows, 2, n)), np.zeros(n), np.zeros(n)
 
@@ -72,26 +98,24 @@ def run(x, vx, y, vy, mu, p, A, ground, dt, every, rows):
     for row in range(rows):
         out[row, 0], out[row, 1] = vx, vx - vy
         for _ in range(every):
-            vx += 0.5 * dt * a
-            vy += 0.5 * dt * b
-            for i in range(n):
-                left = dt
-                if p == 0:
-                    while True:
-                        z, w = x[i] - y[i], vx[i] - vy[i]
-                        if abs(z + left * w) <= 1.0:
-                            break
-                        t = max(((1.0 if w > 0 else -1.0) - z) / w, 0.0)
-                        x[i] += t * vx[i]
-                        y[i] += t * vy[i]
-                        vx[i] -= 2 * w * mu / (1 + mu)
-                        vy[i] += 2 * w / (1 + mu)
-                        left -= t
-                x[i] += left * vx[i]
-                y[i] += left * vy[i]
-            forces()
-            vx += 0.5 * dt * a
-            vy += 0.5 * dt * b
+            left = dt
+            while True:
+                t, hit = (left, -1) if p > 0 else next_hit(x, vx, y, vy, a, b, left)
+                for i in range(n):
+                    vx[i] += 0.5 * t * a[i]
+                    vy[i] += 0.5 * t * b[i]
+                    x[i] += t * vx[i]
+                    y[i] += t * vy[i]
+                forces()
+                for i in range(n):
+                    vx[i] += 0.5 * t * a[i]
+                    vy[i] += 0.5 * t * b[i]
+                if hit < 0:
+                    break
+                w = vx[hit] - vy[hit]
+                vx[hit] -= 2 * w * mu / (1 + mu)
+                vy[hit] += 2 * w / (1 + mu)
+                left -= t
     return out
 
 

@@ -534,7 +534,7 @@ without limit.
 | | `ε = 0.1` | `ε = 0.3` | `ε = 1` | `ε = 3` |
 |---|---|---|---|---|
 | Container | one, all speeds | one, all speeds | one for `s ≤ 0.2`, two for most waves from `s ≈ 0.9` | two for most waves from `s ≈ 0.5` |
-| Internal mass | two for most waves; many small peaks for `s ≈ 1` | two for most waves | two for most waves | two for most waves |
+| Internal mass | two for most waves; extra small peaks for `s ≈ 0.5 to 0.9` | two for most waves; extra small peaks for `s ≈ 0.7 to 0.9` | two for most waves | two for most waves |
 
 The second branch is also present for a light mass, but weak in the container motion. The counts depend on
 the 15 dB and 2 dB limits.
@@ -542,9 +542,9 @@ the 15 dB and 2 dB limits.
 **Difference from a real spring: the branches are wide.** Each impact speed has its own bouncing frequency,
 and the speeds are spread. A periodic wave has many sharp lines (section 2); the irregular motion smears
 them into two bands. At high speed the upper "branch" is a wide cloud rather than a curve.
-For the internal mass the equivalent spring predicts the peaks for `ε ≥ 0.3` to 0 to 18 % (lower) and 0 to 16 %
-(upper), worst near `s = 0.5` and `0.9`. For `ε = 0.1` it is off by 13 to 21 % on the lower branch, and above `s = 0.7` the peaks
-are too ragged to compare. The formula of section 11 also gives the width, and is better for the main branch.
+For the internal mass the equivalent spring predicts the peaks for `ε ≥ 0.3` to 0 to 14 % (lower) and 0 to 11 %
+(upper; 25 % for `ε = 0.3`, `s = 0.9`, where the peaks are ragged). For `ε = 0.1` it is off by up to 27 % on the lower branch and
+up to 36 % on the upper one. The formula of section 11 also gives the width, and is better for the main branch.
 
 **One container and more.** One container (held by a spring `ω0`) has the same two bands. A single start
 shows its own lines, and only the average over starts gives the bands, so one container is *less* clear than a
@@ -556,12 +556,12 @@ energy and the same rms `z`; `ε = 0.3`. Difference = share of the spectrum that
 
 | Force | Container, `s` = 0.2 / 0.52 / 1.2 | Internal mass | Frequency of the bouncing mass |
 |---|---|---|---|
-| `z` (linear) | 26 / 54 / 52 % | 50 / 73 / 87 % | `E^0` |
-| `z³` | 23 / 39 / 27 % | 35 / 48 / 41 % | `E^0.25` |
-| `z⁵` | 19 / 26 / 19 % | 28 / 31 / 26 % | `E^0.33` |
-| `z⁹` | 13 / 17 / 11 % | 19 / 20 / 15 % | `E^0.40` |
-| `z¹⁹` | 7 / 8 / 6 % | 9 / 9 / 8 % | `E^0.45` |
-| Impact against itself (noise) | 2 / 2 / 4 % | 4 / 2 / 9 % | `E^0.50` |
+| `z` (linear) | 26 / 53 / 51 % | 50 / 73 / 86 % | `E^0` |
+| `z³` | 24 / 39 / 26 % | 35 / 48 / 40 % | `E^0.25` |
+| `z⁵` | 20 / 26 / 18 % | 28 / 31 / 24 % | `E^0.33` |
+| `z⁹` | 14 / 17 / 11 % | 19 / 20 / 13 % | `E^0.40` |
+| `z¹⁹` | 7 / 8 / 6 % | 10 / 9 / 6 % | `E^0.45` |
+| Impact against itself (noise) | 2 / 2 / 4 % | 4 / 2 / 10 % | `E^0.50` |
 
 A cubic (Duffing) spring is a poor model: too narrow, and its frequency grows too slowly with energy.
 The error falls roughly as `1/n`. A single high odd power, about `z¹⁹`, is close to the impact.
@@ -569,8 +569,8 @@ The coefficient was matched at each energy; with one fixed coefficient the expon
 additional error when the energy changes.
 
 **Limits.** Equal sharing of energy is assumed for the starts. After a strike this holds approximately for
-`α/√N ≤ 1` (sections 10 and 11), where `s ≃ 1.2 α/√N` for `ε = 0.3`. The numerical energy error was below 3 % in the
-runs checked.
+`α/√N ≤ 1` (sections 10 and 11), where `s ≃ 1.2 α/√N` for `ε = 0.3`. Section 18 tests it. Each step with an
+impact is split at the impact time; the energy error is of the order of 0.01 %.
 
 ## 16. Width of the main branch
 
@@ -596,16 +596,16 @@ The simulations do so too, apart from very narrow peaks, where the resolution (0
 
 | | `ε = 0.1` | `ε = 0.3` | `ε = 1` |
 |---|---|---|---|
-| Full theoretical spectrum | 0.99 (0.83 to 1.19) | 0.97 (0.72 to 1.29) | 0.97 (0.62 to 1.53) |
-| `ω Im M / Re M` | 1.13 (0.79 to 1.45) | 1.01 (0.70 to 1.42) | 0.97 (0.63 to 1.59) |
-| Slow limit, `Ω/s > 6` | 1.07 | 1.00 | 1.02 |
-| Fast limit, `Ω/s < 1.3` | 0.87 | 0.68 | 0.80 |
+| Full theoretical spectrum | 0.99 (0.76 to 1.21) | 0.97 (0.69 to 1.24) | 0.97 (0.65 to 1.60) |
+| `ω Im M / Re M` | 1.11 (0.77 to 1.34) | 1.03 (0.68 to 1.37) | 0.98 (0.62 to 1.58) |
+| Slow limit, `Ω/s > 6` | 1.04 | 1.00 | 1.06 |
+| Fast limit, `Ω/s < 1.3` | 0.91 | 0.66 | 0.82 |
 
 The first row passes through the same window as the simulation; the others use only widths above 0.03 `ω0`.
 The dip of the formula near `Ω/s = 6` does not appear in the simulation: it assumes that a mass keeps its speed
 from one impact to the next.
 
-**Widest point.** At `Ω ≈ 2 to 2.7 sω0`, where the mass changes from locked to not felt, the width is 0.17, 0.5
+**Widest point.** At `Ω ≈ 2 to 2.7 sω0`, where the mass changes from locked to not felt, the width is 0.18, 0.5
 and 1.1 of `Ω` for `ε` = 0.1, 0.3 and 1 (formula: 0.11, 0.31, 1.0). For `ε = 0.3` the wave then lives for less than one
 period, so there is no propagating wave and "branch" loses its meaning there. For `ε = 1` single widths near this
 point are uncertain, because two peaks merge.
@@ -623,13 +623,13 @@ other masses, the same rule gives `K = 3.5 m_r/m`.
 
 | Fixed spring: container / internal-mass spectrum at the wrong frequency, % | `s` = 0.05 | 0.15 | 0.52 | 0.9 | 1.5 | 2.5 |
 |---|---|---|---|---|---|---|
-| `z³` | 10 / 41 | 20 / 41 | 36 / 46 | 49 / 64 | 54 / 74 | 52 / 71 |
-| `z⁹` | 7 / 13 | 10 / 16 | 15 / 18 | 19 / 25 | 22 / 27 | 19 / 12 |
-| `z¹⁹` | 6 / 7 | 6 / 8 | 8 / 10 | 9 / 11 | 11 / 13 | 8 / 6 |
-| `z³⁹` | 3 / 5 | 3 / 4 | 4 / 4 | 6 / 7 | 5 / 6 | 5 / 4 |
-| Impact against itself (noise) | 1 / 2 | 2 / 3 | 4 / 5 | 4 / 7 | 4 / 6 | 4 / 5 |
+| `z³` | 10 / 41 | 20 / 42 | 36 / 45 | 50 / 65 | 54 / 74 | 52 / 72 |
+| `z⁹` | 7 / 12 | 11 / 17 | 15 / 18 | 19 / 26 | 22 / 27 | 18 / 13 |
+| `z¹⁹` | 6 / 7 | 6 / 8 | 8 / 10 | 10 / 13 | 11 / 12 | 8 / 5 |
+| `z³⁹` | 4 / 4 | 3 / 4 | 5 / 4 | 6 / 9 | 5 / 5 | 5 / 5 |
+| Impact against itself (noise) | 1 / 3 | 2 / 3 | 3 / 5 | 4 / 7 | 2 / 4 | 4 / 4 |
 
-With `z¹⁹` the main branch lies within 2.4 % (median) of that of the impact at every speed. `s` from 0.05 to 2.5 is a
+With `z¹⁹` the main branch lies within 1.9 % (median) of that of the impact at every speed. `s` from 0.05 to 2.5 is a
 factor 2500 in energy.
 
 **What it does not reproduce: single impact times.** After a strike of one container the mass turns later than at
@@ -652,3 +652,23 @@ $$k_c=T\left(\frac{A}{T}\right)^{1/10}\frac{\Gamma(1/20)}{\Gamma(3/20)},\quad T=
 `k_c` grows as `E^{0.9}` (impact: `E`). The branches are as wide as with the impact, so the smooth spring does **not**
 make them sharper: the width comes from the spread of speeds, not from the sudden contact. The widths of
 section 16 were not derived for this spring.
+
+## 18. The branches after a strike
+
+`strike_branches.py`. Sections 15 and 16 start with the energy shared equally. Here all is at rest except container 1
+(speed `α`), as in a test. The first `1000/ω0` are left out. The theory gets only the measured `s` of masses 2 to `N`.
+
+| `ε = 0.3` | Strike `α` | `s` of mass 1 | `s` of the others | Equal sharing predicts | Main peak: median error | Width / theory |
+|---|---|---|---|---|---|---|
+| `N = 5` | 0.34 / 1.0 / 2.7 | 0.18 / 0.53 / 1.68 | 0.18 / 0.54 / 1.39 | 0.18 / 0.53 / 1.43 | 0.2 / 1.1 / 0.1 % | 1.10 / 0.94 / 0.91 |
+| `N = 16` | 0.6 / 1.8 / 4.8 | 0.18 / 0.54 / 4.64 | 0.18 / 0.54 / 1.22 | 0.18 / 0.54 / 1.44 | 0.5 / 0.4 / 0.3 % | 1.06 / 0.70 / 0.84 |
+| `N = 50` | 1.1 / 3.2 / 8.5 | 0.18 / 2.44 / 8.47 | 0.18 / 0.49 / 1.20 | 0.18 / 0.54 / 1.44 | 0.3 / 1.7 / 0.3 % | 0.99 / 0.74 / 0.78 |
+
+- **The branches are those of section 15.** For `ε = 0.3` one is visible in the container motion; for `ε = 1` a second one
+  appears for strong strikes. The peak error is 0.5 to 5 % for `ε = 1` and `N` = 5, 16.
+- **`α/√N` selects the branch picture**, through `s ≃ 1.2 α/√N` for `ε = 0.3`. It is the strike speed per container that counts.
+- **Strong strikes trap energy in mass 1** (section 10). It then bounces with its own frequency `≈ πs₁ω0/2`, seen as an extra,
+  nearly flat line (at 3.8 `ω0` for `N = 50`, `α = 3.2`). It belongs to one container and is not a branch of the chain.
+- **Widths are 6 to 30 % below the theory** for medium and strong strikes at `ε = 0.3`; at `ε = 1` up to 43 % below.
+- **Two containers** follow the theory at low and high speed, but not at medium speed (peak off by 8 to 10 %, width 0.3 to 0.4
+  of the theory).
