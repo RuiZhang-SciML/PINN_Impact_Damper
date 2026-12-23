@@ -780,3 +780,29 @@ the run. With loss it falls with the energy, and the branches move during the ru
 
 In general `F ∝ z^n` gives `k_c ∝ E^{(n−1)/(n+1)}`. All four have two branches. With a linear spring they are sharp and do
 not depend on energy. With a nonlinear spring they move with energy and have a width; both effects grow with the power.
+
+## 22. The curve picked from the simulation alone
+
+`picked_curve.py`, `N = 50`. Up to here the orange lines were drawn on the maps. Here the curve is first read from the
+simulation without any formula, mass ratio or speed, and compared afterwards. For every wavenumber:
+
+- container motion: the highest peak;
+- relative motion of the internal mass: the deepest dip, then the highest point below it (lower branch) and above it
+  (upper branch). For the longest waves no clear dip is found and no point is given.
+
+| `ε`, `s` | `k_c/k` formula | `k_c/k` fitted to the picked points | Formula against points, median: lower / upper branch | Container peak to the nearest line |
+|---|---|---|---|---|
+| 0.3, 0.15 | 0.0156 | 0.0191 | 9.6 / 0.4 % | 0.4 % |
+| 0.3, 0.52 | 0.187 | 0.304 | 15.8 / 3.7 % | 1.2 % |
+| 0.3, 1.5 | 1.56 | 1.51 | 0.7 / 2.0 % | 2.7 % |
+| 1, 0.15 | 0.034 | 0.036 | 3.2 / 0.3 % | 0.8 % |
+| 1, 0.52 | 0.41 | 0.47 | 3.5 / 3.3 % | 1.5 % |
+| 1, 1.5 | 3.4 | 3.9 | 0.8 / 6.5 % | 3.5 % |
+
+- The relative motion gives two curves at every speed.
+- The highest peak of the container is one curve. It follows the lower branch for long waves and the upper one for short
+  waves. At medium speed it jumps between them, near `κ = 0.43π` for `ε = 0.3` and `0.33π` for `ε = 1`.
+- The formula is weakest at medium speed and `ε = 0.3`: the picked lower branch lies about 16 % above it, and up to 20 % or more
+  for the upper branch at long waves. No single linear spring fits all points there.
+- A picked point marks the top of a band. At high speed the upper band is so wide that its top is uncertain by about
+  `0.2 ω0`.
