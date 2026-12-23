@@ -11,6 +11,8 @@ a velocity of -1, -2 or -10 m/s (`low`, `medium`, `high`).
 | `PINN/pinn_impact_chain_simulation_cli_revised.py` | Runs the multi-impact PINN simulation (`--case low/medium/high/all`) |
 | `PINN/pinn_impact_chain_solver.py` | PINN class, impact detection, velocity update, Newmark solver |
 | `PINN/dispersion_pinn_impact_fields_transmission.py` | Spectra, dispersion maps, energy and transmission from saved results |
+| `Case_Comparison/solve_cases.py` | Newmark-beta solution of five chains: no internal mass, locked, spring, impact, spring + impact |
+| `Case_Comparison/compare_cases.py` | Figures and tables comparing those cases |
 | `Linear_Chain/newmark.py`, `Linear_Chain/pinn.py` | Linear chain solved with Newmark-beta and with one PINN (`--ndof`) |
 | `Linear_Chain/dispersion.py` | FFT and dispersion analysis of the linear chain |
 | `pinn_impact.sbatch`, `dispersion_pinn_impact.sbatch` | Euler job files |
@@ -19,6 +21,24 @@ a velocity of -1, -2 or -10 m/s (`low`, `medium`, `high`).
 
 Requires `numpy scipy matplotlib tensorflow`. Run all commands from the repository root.
 A new run overwrites the results in `Results_free_free_100s/`.
+
+## Compare the internal-mass cases (Newmark only, no TensorFlow)
+
+```bash
+python Case_Comparison/solve_cases.py
+python Case_Comparison/compare_cases.py
+```
+
+Figures and tables go to `Results_Case_Comparison/baseline/Comparison/`. Use a new
+`--tag` for each parameter set, for example:
+
+```bash
+python Case_Comparison/solve_cases.py --tag soft_spring --k-in 0.1
+python Case_Comparison/compare_cases.py --tag soft_spring
+```
+
+Main options: `--v0`, `--ndof`, `--mu`, `--k-in`, `--gap`, `--restitution`, `--c`,
+`--c-in`, `--t-end`, `--mat` (also save MATLAB files). See `--help` for all.
 
 ## Run locally
 
