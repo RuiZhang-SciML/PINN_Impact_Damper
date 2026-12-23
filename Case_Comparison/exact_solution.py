@@ -45,10 +45,11 @@ def _advance(w, a, b, t):
     return a * c + b * np.where(w > 0, s / np.where(w > 0, w, 1.0), t), b * c - a * w * s
 
 
-def solve(v0, p, dt_out=0.02, start=None):
+def solve(v0, p, dt_out=0.02, start=None, search=0.1):
     """
-    March from impact to impact. dt_out is the output interval and the interval
-    searched for impacts; it causes no integration error.
+    March from impact to impact. dt_out is the output interval. Impacts are searched in
+    steps of at most `search` / w0, which must be short enough that a mass turns round
+    at most once per step. Neither causes an integration error.
     p['D'] may be one clearance or one per container (np.inf: no walls).
     start: optional (x, x', y, y') at t = 0 for every container, instead of v0.
     Returns the same arrays as solve_cases.solve plus energy_error.
@@ -64,11 +65,17 @@ def solve(v0, p, dt_out=0.02, start=None):
     X, VX, Y, VY = (np.zeros((n_out, n)) for _ in range(4))
     X[0], VX[0], Y[0], VY[0] = modes @ a, modes @ b, y, vy
     t, impacts, worst = 0.0, [], 0.0
+    longest = search * np.sqrt(m / p['k'])
     E0 = 0.5 * m * np.sum(b**2 + (w * a)**2) + 0.5 * mu * np.sum(vy**2)
 
+    drift = 0.0                                      # kept apart: large positions lose digits
     for row in range(1, n_out):
+        step = a[0] * modes[0, 0]
+        a[0], y, drift = 0.0, y - step, drift + step
         while True:
             left = row * dt_out - t
+            last = left <= longest * (1 + 1e-9)
+            left = left if last else longest
             a1, b1 = _advance(w, a, b, left)
             z0, d0 = modes @ a - y, modes @ b - vy
             z1, d1 = modes @ a1 - y - vy * left, modes @ b1 - vy
@@ -82,7 +89,7 @@ def solve(v0, p, dt_out=0.02, start=None):
                 def dz(s):
                     return modes[i] @ _advance(w, a, b, s)[1] - vy[i]
 
-                points = ([0.0, brentq(dz, 0.0, left, xtol=1e-15), left] if turns[i]
+                points = ([0.0, brentq(dz, 0.0, left, xtol=1e-14, maxiter=500), left] if dz(0.0) * dz(left) < 0
                           else [0.0, left])
                 for lo, hi in zip(points[:-1], points[1:]):
                     z_hi = z(hi)
@@ -94,14 +101,16 @@ def solve(v0, p, dt_out=0.02, start=None):
                             continue
                         s = lo
                     else:
-                        s = brentq(lambda q: wall * z(q) - D[i], lo, hi, xtol=1e-15)
+                        s = brentq(lambda q: wall * z(q) - D[i], lo, hi, xtol=1e-14, maxiter=500)
                     if s < end:
                         end, hit = s, i
                     break
             if hit < 0:
                 a, b, y = a1, b1, y + vy * left
-                t = row * dt_out
-                break
+                t = row * dt_out if last else t + left
+                if last:
+                    break
+                continue
             a, b = _advance(w, a, b, end)
             y, t = y + vy * end, t + end
             x, vx, vy_old = modes[hit] @ a, modes[hit] @ b, vy[hit]
@@ -113,7 +122,7 @@ def solve(v0, p, dt_out=0.02, start=None):
             impacts.append([t, hit + 1, wall, vx, vy_old, vx + J / m, vy[hit], J])
             energy = 0.5 * m * np.sum(b**2 + (w * a)**2) + 0.5 * mu * np.sum(vy**2)
             worst = max(worst, abs(energy / E0 - 1))
-        X[row], VX[row], Y[row], VY[row] = modes @ a, modes @ b, y, vy
+        X[row], VX[row], Y[row], VY[row] = modes @ a + drift, modes @ b, y + drift, vy
 
     return {'t': np.arange(n_out) * dt_out, 'x': X, 'vx': VX, 'y': Y, 'vy': VY,
             'impacts': np.array(impacts, dtype=float).reshape(-1, 8), 'energy_error': worst}

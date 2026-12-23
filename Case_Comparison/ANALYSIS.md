@@ -278,4 +278,36 @@ $$\frac{E_{bounce}}{E_0}=\frac{1-\frac{1}{N(1+\varepsilon)}}{3N-2}\quad\text{per
   mass 2 gets very little.
 
 The first is a statistical assumption, not a proof. The change from one to the other lies near
-`α` = 3 to 4 for the runs here (1000/ω0 long); slower exchange over longer times is not excluded.
+`α` = 3 to 4 for the runs here (1000/ω0 long). It depends on the length of the run, because the
+trapping is long-lived but not permanent (section 10).
+
+## 10. Longer chains: 3 to 100 containers
+
+`long_chains.py`, container 1 struck, `ε = 0.3`. All statements here come from simulations.
+
+**Regular or irregular.** The picture of section 9 holds for every length tested.
+
+| Masses that hit walls | Growth of a small disturbance per natural period |
+|---|---|
+| Only mass 1, `α ≥ 2`, `N` = 3 to 100 | 0.12 to 0.16 in runs of 300/ω0, about 0.05 in runs of 900/ω0 |
+| Only one pulled mass (any of them, `N` = 20) | 0.8 to 2.8 |
+| All | 1.7 to 3.9 |
+
+The first line falls as one over the run length, so the disturbance grows like a power of time and
+not exponentially: the motion is regular. One pulled mass anywhere is enough to make it irregular.
+
+**Mass 1 is trapped, but not for ever.** After the first impact it holds `ε/(1+ε)` of the input
+energy. When the other masses bounce too, their irregular motion slowly shakes it. The time until it
+has lost half of its energy varies a lot between nearly equal runs. It is tens to hundreds of
+`1/ω0` for `α` = 1.5 to 2, and beyond the end of most runs for `α ≥ 5`. For the same `α` it tends to
+be longer in a longer chain, where the energy per container is smaller.
+
+**Energy of the other masses.** While mass 1 is trapped, equal sharing must be applied to what it
+leaves. With `s_1` the measured share of mass 1,
+
+$$\frac{E_{bounce,i}}{E_0}\simeq\frac{1-\frac{1}{N(1+\varepsilon)}-s_1}{3(N-1)},\qquad i=2,\ldots,N.$$
+
+This agrees within 20 % for `α/√N ≤ 1`. At `α/√N = 1.5` the masses bounce fast, exchange
+energy slowly and fall below it (0.50 to 0.96 of the formula). With all masses
+sharing (section 9) the formula can be up to 90 % off for `N` = 10 and 20, struck with `α = √N`,
+when mass 1 is still trapped.
