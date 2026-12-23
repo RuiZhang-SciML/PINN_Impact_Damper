@@ -1,46 +1,72 @@
 # PINN Impact Damper
 
-PINN simulation of a 20-DOF free-free chain with internal impact dampers, plus a
-plain linear chain (no internal masses) for comparison. The left mass starts with
-a velocity of -1, -2 or -10 m/s (`low`, `medium`, `high`).
+Waves in a chain of 20 containers joined by springs, with free ends. What differs
+between the cases is the mass inside each container. The first container starts
+with a velocity of -1, -2 or -10 m/s.
 
-## Files
+## 1. Responses and dispersion curves (Newmark-beta, about 10 s)
 
-| Path | Purpose |
+Needs only `numpy scipy matplotlib`. Run from the repository root:
+
+```bash
+python Case_Comparison/solve_cases.py      # responses of all cases
+python Case_Comparison/compare_cases.py    # dispersion curves and all other figures
+```
+
+| Case | Inside each container | Name in the code |
+|---|---|---|
+| No internal mass | nothing | `linear` |
+| Internal mass with spring | mass on a spring, no walls | `resonator` |
+| Internal mass with impact | free mass that hits the walls, no spring | `impact` |
+| Internal mass with spring and impact | mass on a spring that also hits the walls | `resonator_impact` |
+| Reference | mass fixed to the container | `locked` |
+
+To run only some cases:
+
+```bash
+python Case_Comparison/solve_cases.py --tag my_run --cases linear impact
+python Case_Comparison/compare_cases.py --tag my_run
+```
+
+Output in `Results_Case_Comparison/<tag>/` (the default tag is `baseline`):
+
+| File | Content |
 |---|---|
-| `PINN/pinn_impact_chain_simulation_cli_revised.py` | Runs the multi-impact PINN simulation (`--case low/medium/high/all`) |
-| `PINN/pinn_impact_chain_solver.py` | PINN class, impact detection, velocity update, Newmark solver |
-| `PINN/dispersion_pinn_impact_fields_transmission.py` | Spectra, dispersion maps, energy and transmission from saved results |
-| `Case_Comparison/solve_cases.py` | Newmark-beta solution of five chains: no internal mass, locked, spring, impact, spring + impact |
-| `Case_Comparison/compare_cases.py` | Figures and tables comparing those cases |
-| `Linear_Chain/newmark.py`, `Linear_Chain/pinn.py` | Linear chain solved with Newmark-beta and with one PINN (`--ndof`) |
-| `Linear_Chain/dispersion.py` | FFT and dispersion analysis of the linear chain |
-| `pinn_impact.sbatch`, `dispersion_pinn_impact.sbatch` | Euler job files |
-| `Results/` | Earlier low/medium/high results |
-| `References/` | Papers |
+| `<case>_v<speed>.npz` | Response: time, displacements `x`, `y`, velocities `vx`, `vy`, energies, impacts |
+| `Comparison/1_displacement.png` | Displacement against time |
+| `Comparison/2_space_time.png` | Wave travelling along the chain |
+| `Comparison/3_dispersion.png` | **Dispersion curves**, measured and theoretical |
+| `Comparison/4_internal_energy.png` | Energy held by the internal masses |
+| `Comparison/5_output_spectrum.png` | Velocity spectrum at the far end |
+| `Comparison/6_summary.png`, `summary.csv` | Main numbers for all cases |
+| `Comparison/dispersion_peaks.csv` | Points of the dispersion curves |
 
-Requires `numpy scipy matplotlib tensorflow`. Run all commands from the repository root.
-A new run overwrites the results in `Results_free_free_100s/`.
+Default parameters, and the option that changes each:
 
-## Compare the internal-mass cases (Newmark only, no TensorFlow)
+| Parameter | Value | Option |
+|---|---|---|
+| Containers | 20 | `--ndof` |
+| Container mass, internal mass | 1 kg, 0.3 kg | `--m`, `--mu` |
+| Chain spring, internal spring | 1 N/m, 0.3 N/m | `--k`, `--k-in` |
+| Gap on each side | 1 m | `--gap` |
+| Restitution (1 = no energy loss) | 1 | `--restitution` |
+| Initial velocities | -1 -2 -10 m/s | `--v0` |
+| Simulated time | 100 s | `--t-end` |
 
-```bash
-python Case_Comparison/solve_cases.py
-python Case_Comparison/compare_cases.py
-```
+Use a new `--tag` for each parameter set. Add `--mat` to also save MATLAB files.
 
-Figures and tables go to `Results_Case_Comparison/baseline/Comparison/`. Use a new
-`--tag` for each parameter set, for example:
+## 2. PINN versions (need TensorFlow)
 
-```bash
-python Case_Comparison/solve_cases.py --tag soft_spring --k-in 0.1
-python Case_Comparison/compare_cases.py --tag soft_spring
-```
+| Case | Response | Dispersion |
+|---|---|---|
+| Internal mass with impact | `PINN/pinn_impact_chain_simulation_cli_revised.py` (uses `pinn_impact_chain_solver.py`) | `PINN/dispersion_pinn_impact_fields_transmission.py` |
+| No internal mass | `Linear_Chain/pinn.py` (`Linear_Chain/newmark.py` for reference) | `Linear_Chain/dispersion.py` |
 
-Main options: `--v0`, `--ndof`, `--mu`, `--k-in`, `--gap`, `--restitution`, `--c`,
-`--c-in`, `--t-end`, `--mat` (also save MATLAB files). See `--help` for all.
+There is no PINN for the spring cases yet. A new impact run overwrites
+`Results_free_free_100s/`. `Results/` holds earlier impact results and
+`References/` the papers.
 
-## Run locally
+### Run the impact PINN locally
 
 ```bash
 cd C:\Users\zharui\Documents\GitHub\PINN_Impact_Damper
@@ -55,7 +81,7 @@ python PINN/pinn_impact_chain_simulation_cli_revised.py --case low
 python PINN/dispersion_pinn_impact_fields_transmission.py --case low
 ```
 
-## Run on ETH Euler
+## 3. Run the impact PINN on ETH Euler
 
 ### 1) Upload the project to Euler
 
