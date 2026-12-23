@@ -126,12 +126,6 @@ M_total, C_total, K_total = build_free_free_chain_matrices(
 y0  = np.zeros(n_dof)
 yt0 = np.zeros(n_dof)
 
-A = np.array([[m_x, m_y],
-              [1.0, -1.0]])
-B = np.array([[m_x, m_y],
-              [-r,   r  ]])
-A_inv_B = np.linalg.inv(A) @ B
-
 print('M/K/C shape:', M_total.shape, K_total.shape, C_total.shape)
 
 
@@ -837,7 +831,7 @@ def save_single_case(case_name, res, out_dir):
         t_end_target_s=res['t_end_target_s'],
     )
 
-    impact_csv_path = save_impact_csv(case_name, res, out_dir)
+    save_impact_csv(case_name, res, out_dir)
 
     if _HAS_SAVEMAT:
         mat_path = os.path.join(out_dir, stem + '.mat')

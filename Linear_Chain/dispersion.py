@@ -44,7 +44,6 @@ M_VAL  = 1.0
 K_VAL  = 1.0
 
 INPUT_VELOCITY_CASES = ['low', 'medium', 'high']
-SELECTED_DOFS        = [0, 4, 9, 14, 19]   # 0-indexed
 LATTICE_SPACING      = 1.0                  # d (m)
 
 BASE_DIR    = 'Results_Linear_Chain'
@@ -127,7 +126,7 @@ def analytical_dispersion(d=LATTICE_SPACING, m=M_VAL, k=K_VAL, n_pts=500):
 
 def plot_fft_per_dof(datasets, case, v_in, n_dof, out_dir, use_window=False):
     """
-    One subplot per DOF in SELECTED_DOFS (auto-computed from n_dof).
+    One subplot for each of up to 5 evenly spaced DOFs.
 
     x-axis : frequency  f  (Hz)
     y-axis : energy spectrum  |FFT(x_flex_i)|²  (m²),  log scale

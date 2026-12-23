@@ -55,7 +55,6 @@ INPUT_VELOCITY_CASES = {
     'medium': -2.0,
     'high':   -10.0,
 }
-SELECTED_DOFS = [0, 4, 9, 14, 19]   # 0-indexed, for plots
 SAVE_DIR = os.path.join('Results_Linear_Chain', 'Newmark')
 
 

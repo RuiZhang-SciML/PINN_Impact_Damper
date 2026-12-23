@@ -421,10 +421,6 @@ def _extract_branch(k, omega, S, d=D, method='ridge', band_width=0.25,
 # Plotting
 # =============================================================================
 
-def _safe_name(s):
-    return str(s).replace(' ', '_').replace('=', '').replace('/', '_')
-
-
 def _redblue_cmap():
     from matplotlib.colors import LinearSegmentedColormap
     return LinearSegmentedColormap.from_list(

@@ -1,4 +1,26 @@
-# PINN Impact-Damper on local
+# PINN Impact Damper
+
+PINN simulation of a 20-DOF free-free chain with internal impact dampers, plus a
+plain linear chain (no internal masses) for comparison. The left mass starts with
+a velocity of -1, -2 or -10 m/s (`low`, `medium`, `high`).
+
+## Files
+
+| Path | Purpose |
+|---|---|
+| `PINN/pinn_impact_chain_simulation_cli_revised.py` | Runs the multi-impact PINN simulation (`--case low/medium/high/all`) |
+| `PINN/pinn_impact_chain_solver.py` | PINN class, impact detection, velocity update, Newmark solver |
+| `PINN/dispersion_pinn_impact_fields_transmission.py` | Spectra, dispersion maps, energy and transmission from saved results |
+| `Linear_Chain/newmark.py`, `Linear_Chain/pinn.py` | Linear chain solved with Newmark-beta and with one PINN (`--ndof`) |
+| `Linear_Chain/dispersion.py` | FFT and dispersion analysis of the linear chain |
+| `pinn_impact.sbatch`, `dispersion_pinn_impact.sbatch` | Euler job files |
+| `Results/` | Earlier low/medium/high results |
+| `References/` | Papers |
+
+Requires `numpy scipy matplotlib tensorflow`. Run all commands from the repository root.
+A new run overwrites the results in `Results_free_free_100s/`.
+
+## Run locally
 
 ```bash
 cd C:\Users\zharui\Documents\GitHub\PINN_Impact_Damper
@@ -9,15 +31,17 @@ conda activate tf2_env
 ```
 
 ```bash
-python PINN/dispersion_pinn_impact_fields_transmission.py
+python PINN/pinn_impact_chain_simulation_cli_revised.py --case low
+python PINN/dispersion_pinn_impact_fields_transmission.py --case low
 ```
-# PINN Impact-Damper on ETH Euler
+
+## Run on ETH Euler
 
 ### 1) Upload the project to Euler
 
 Run this from your LOCAL computer.
 
-## macOS / Linux terminal
+#### macOS / Linux terminal
 
 Upload folder:
 
@@ -33,7 +57,7 @@ scp ~/Documents/GitHub/PINN_Impact_Damper/PINN/*.py \
 zharui@euler.ethz.ch:~/PINN_Impact_Damper/PINN/
 ```
 
-## Windows PowerShell
+#### Windows PowerShell
 
 Upload folder:
 
@@ -92,97 +116,34 @@ cd ~/PINN_Impact_Damper
 ---
 
 ### 3) Prepare the code
-#### 3.1) PINN for responses
+
+The job files are in the repository root. Upload them once from your LOCAL computer:
+
+```bash
+scp *.sbatch zharui@euler.ethz.ch:~/PINN_Impact_Damper/
+```
+
+On Euler, create the log folder once, or the jobs fail to start:
+
+```bash
+mkdir -p ~/PINN_Impact_Damper/logs
+```
+
+#### 3.1) First time only: Python environment
+
+```bash
+module load stack/2024-06 gcc/12.2.0 python_cuda/3.11.6 eth_proxy
+python -m venv ~/venvs/pinn_impact_gpu
+source ~/venvs/pinn_impact_gpu/bin/activate
+pip install numpy==1.26.4 scipy matplotlib h5py tensorflow
+```
+
+#### 3.2) Edit a job file
+
 ```bash
 vim pinn_impact.sbatch
 ```
 
-```bash
-#!/bin/bash
-#SBATCH --job-name=impact_pinn
-#SBATCH --time=24:00:00
-#SBATCH --cpus-per-task=4
-#SBATCH --mem-per-cpu=16G
-#SBATCH --gpus=rtx_4090:1
-#SBATCH --output=logs/impact_pinn_%x_%j.out
-#SBATCH --error=logs/impact_pinn_%x_%j.err
-#SBATCH --mail-type=END,FAIL
-#SBATCH -A es_chatzi
-
-set -euo pipefail
-
-# Usage:
-#   sbatch run_impact_pinn_case.sh low
-#   sbatch run_impact_pinn_case.sh medium
-#   sbatch run_impact_pinn_case.sh high
-#   sbatch run_impact_pinn_case.sh all
-# Default: low
-CASE=${1:-high}
-
-module purge
-module load stack/2024-06
-module load gcc/12.2.0
-module load python_cuda/3.11.6
-
-source ~/venvs/pinn_impact_gpu/bin/activate
-
-cd ~/PINN_CFD_FSI_unsteady
-
-cd ~/PINN_Impact_Damper
-
-echo "Running impact PINN case: ${CASE}"
-echo "Start time: $(date)"
-
-python -u PINN/pinn_impact_chain_simulation_cli_revised.py --case "${CASE}"
-
-echo "End time: $(date)"
-```
-#### 3.2) For dispersion figures
-```bash
-vim dispersion_pinn_impact.sbatch
-```
-
-```bash
-#!/bin/bash
-#SBATCH --job-name=impact_pinn
-#SBATCH --time=24:00:00
-#SBATCH --cpus-per-task=4
-#SBATCH --mem-per-cpu=16G
-#SBATCH --gpus=rtx_4090:1
-#SBATCH --output=logs/dispersion_impact_pinn_%x_%j.out
-#SBATCH --error=logs/dispersion_impact_pinn_%x_%j.err
-#SBATCH --mail-type=END,FAIL
-#SBATCH -A es_chatzi
-
-set -euo pipefail
-
-# Usage:
-#   sbatch run_impact_pinn_case.sh low
-#   sbatch run_impact_pinn_case.sh medium
-#   sbatch run_impact_pinn_case.sh high
-#   sbatch run_impact_pinn_case.sh all
-# Default: low
-CASE=${1:-all}
-
-module purge
-module load stack/2024-06
-module load gcc/12.2.0
-module load python_cuda/3.11.6
-
-source ~/venvs/pinn_impact_gpu/bin/activate
-
-cd ~/PINN_CFD_FSI_unsteady
-
-cd ~/PINN_Impact_Damper
-
-echo "Running impact PINN case: ${CASE}"
-echo "Start time: $(date)"
-
-python -u PINN/dispersion_pinn_impact.py --case "${CASE}"
-
-echo "End time: $(date)"
-```
-#### 3.3) Others
 Edit:
 ```bash
 i
@@ -196,7 +157,7 @@ Exit: (Esc - :wq - Enter)
 ### 4) Run the code
 Submit:
 ```bash
-sbatch pinn_impact.sbatch
+sbatch pinn_impact.sbatch high
 ```
 See jobs:
 ```bash
@@ -215,9 +176,9 @@ Cancel
 ```bash
 scancel 912451
 ```
-Submit:
+Submit the dispersion analysis after the simulation finishes:
 ```bash
-sbatch dispersion_pinn_impact.sbatch
+sbatch dispersion_pinn_impact.sbatch all
 ```
 ### 5) Check output files on Euler
 
@@ -239,7 +200,7 @@ exit
 
 Run on your **local computer terminal**:
 
-## macOS / Linux terminal
+#### macOS / Linux terminal
 
 ```bash
 scp -r \
@@ -247,7 +208,7 @@ zharui@euler.ethz.ch:~/PINN_Impact_Damper/Results_free_free_100s \
 ~/Downloads/
 ```
 
-## Windows PowerShell
+#### Windows PowerShell
 
 Example download to your Windows Downloads folder:
 
