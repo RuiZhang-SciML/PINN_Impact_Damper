@@ -72,11 +72,12 @@ def next_hit(x, vx, y, vy, a, b, left):
 
 
 @njit(cache=False)
-def run(x, vx, y, vy, mu, p, A, ground, dt, every, rows):
+def run(x, vx, y, vy, mu, p, A, ground, dt, every, rows, r=1.0):
     """
     p = 0: rigid walls at |x - y| = 1. Otherwise a spring with energy A |x - y|^p.
     Velocity Verlet; a step with an impact is split at the impact time, so the energy error
-    stays of second order.
+    stays of second order. r: restitution (1 below a relative speed of 1e-3, so that a mass
+    coming to rest at a wall needs finitely many impacts).
     """
     n = len(x)
     out, a, b = np.zeros((rows, 2, n)), np.zeros(n), np.zeros(n)
@@ -113,8 +114,9 @@ def run(x, vx, y, vy, mu, p, A, ground, dt, every, rows):
                 if hit < 0:
                     break
                 w = vx[hit] - vy[hit]
-                vx[hit] -= 2 * w * mu / (1 + mu)
-                vy[hit] += 2 * w / (1 + mu)
+                push = (1 + r if abs(w) > 1e-3 else 2.0) * w / (1 + mu)
+                vx[hit] -= mu * push
+                vy[hit] += push
                 left -= t
     return out
 

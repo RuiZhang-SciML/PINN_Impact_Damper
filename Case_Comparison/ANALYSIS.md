@@ -711,3 +711,42 @@ impact) are single fast masses, as in section 18. The reason: a linear system of
 nonlinearity adds multiples and combinations of their frequencies. With irregular motion these are spread
 over all frequencies and form the background. In a *periodic* wave they stay sharp, which is where the further
 branches of section 2 come from.
+
+## 20. Measures of the impact effect other than the dispersion curve
+
+`impact_effect.py`. Strike on container 1, free ends, `ε = 0.3`, no damping in the springs. Energies leave out the
+steady drift of the whole chain.
+
+**Transfer without loss (`r = 1`).** The impacts dissipate nothing; they move energy from containers to internal masses.
+Equal sharing gives the masses `N/(3N−2) → 1/3` of the energy, whatever `ε` is. Simulated for `N = 16`: 35, 36 and 40 % for
+`α/√N` = 0.15, 0.45, 1.2; 42 to 44 % for `N` = 50 and 100, where mass 1 keeps an extra part (section 10).
+
+**Loss (`r < 1`).** Energy per container `(3/2) m_r σ²` and loss `(1−r²) m_r σ³/(√(2π) D)` (section 14) give
+
+$$E(t)=\frac{E_0}{(1+t/\tau)^2},\qquad \tau=\frac{3\sqrt{2\pi}\,D}{(1-r^2)\,\sigma_0},\qquad t_{1/2}=0.41\,\tau .$$
+
+This is a power law, as for a cooling granular gas (Haff's law), and not the exponential of a linear damper. Stronger motion loses energy faster.
+Simulated half times (`r = 0.7`, `N = 16`), in `1/ω0`:
+
+| `α/√N` | 0.1 | 0.15 | 0.2 | 0.3 | 0.45 | 0.6 | 0.9 | 1.2 | 1.8 |
+|---|---|---|---|---|---|---|---|---|---|
+| Simulation | 94 | 39 | 27 | 22 | 11 | 10 | 10 | 10 | 14 |
+| Formula | 51 | 34 | 26 | 17 | 11 | 8.5 | 5.7 | 4.2 | 2.8 |
+
+The formula needs equal sharing. For weak strikes the masses must first reach a wall; for strong strikes
+mass 1 keeps the energy. The loss is therefore fastest for `α/√N ≈ 0.5 to 1`: half of the energy in `10/ω0`, like a
+linear damping ratio of about 3.5 % at `ω0`.
+
+**Nonlinearity.** In a linear chain the response divided by the strike does not depend on `α`, and every wavelength keeps its energy.
+
+| Measure | Result |
+|---|---|
+| Difference of the scaled response from the linear chain, first `60/ω0`, `N = 50` | 0 up to `α = 0.4`, 26 % at 0.7, 55 % at 1, 105 to 120 % from 1.5 on (141 % = unrelated signals) |
+| Highest speed far from the strike | about 30 % of the strike speed without masses, 13 to 20 % with impacts |
+| Energy left in the starting wavelength (mode 2, `N = 16`) at `t` = 200 to 400 | 100 % without masses; about 73, lowest at medium speed, and 50 % at low, medium and high speed |
+
+The last measure is largest at medium speed, where the branch is also widest (section 16).
+
+**Number of containers.** With the same energy per container, main peaks for `N` = 5, 16 and 50 differ from `N = 100` by 0.4 to 1 %
+(median); single points near the crossover by up to 16 %. `N = 2` has one wavelength only (4 % off). `N` containers have `N − 1` wavelengths, so
+the curve is easy to read from about `N = 16`.
