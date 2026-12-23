@@ -83,7 +83,20 @@ python Case_Comparison/analytical.py      # formulas against simulation, about 1
 The derivations are in [`Case_Comparison/ANALYSIS.md`](Case_Comparison/ANALYSIS.md).
 Results go to `Results_Case_Comparison/chain_length/` and `Results_Case_Comparison/analytical/`.
 
-## 4. PINN versions (need TensorFlow)
+## 4. Impact times of every container
+
+```bash
+python Case_Comparison/impact_times.py                      # 100 containers, 1, 2 and 10 m/s
+python Case_Comparison/impact_times.py --ndof 20 --v0 10    # any number of containers
+```
+
+Compares the Newmark impact times with an independent solver without time-step error and
+reports until when they agree. After that time single impacts are not predictable, because
+tiny errors grow exponentially; use averages there. `--log <file.csv>` also checks a PINN
+impact log. Output in `Results_Case_Comparison/impact_times_N<ndof>/`: `impacts_v<speed>.csv`
+(every impact), `containers_v<speed>.csv` (first impact and count per container), two figures.
+
+## 5. PINN versions (need TensorFlow)
 
 | Case | Response | Dispersion |
 |---|---|---|
@@ -109,7 +122,7 @@ python PINN/pinn_impact_chain_simulation_cli_revised.py --case low
 python PINN/dispersion_pinn_impact_fields_transmission.py --case low
 ```
 
-## 5. Run the impact PINN on ETH Euler
+## 6. Run the impact PINN on ETH Euler
 
 ### 1) Upload the project to Euler
 
