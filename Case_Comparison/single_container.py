@@ -95,13 +95,15 @@ def next_impact(a, b, y, vy):
     return brentq(lambda q: s * z(q) - 1, 0.0, 1.01 * (2 + 2 * amp) / abs(vy) + 1e-9, xtol=1e-15)
 
 
-def simulate(alpha, eps, periods=PERIODS):
+def simulate(alpha, eps, periods=PERIODS, pulled=False):
     """
+    Start: container kicked with speed alpha, or (pulled) released at rest from x = alpha
+    with the mass at its centre. Both have the same energy.
     Returns the flight segments [t, a, b, y, vy], the impacts [t, wall, impulse], the
     end time and the growth rate of a small disturbance per natural period.
     """
     mr, t_end = eps / (1 + eps), 2 * np.pi * periods
-    a, b, y, vy, t = 0.0, alpha, 0.0, 0.0, 0.0
+    a, b, y, vy, t = (alpha, 0.0, alpha, 0.0, 0.0) if pulled else (0.0, alpha, 0.0, 0.0, 0.0)
     segments, impacts = [], []
     d, growth = np.array([0.3, 0.5, -0.2, 0.7]), 0.0       # disturbance of x, x', y, y'
     while True:

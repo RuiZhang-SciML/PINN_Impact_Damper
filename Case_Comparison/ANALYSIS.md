@@ -188,7 +188,9 @@ impacts per natural period tends to `πα`.
 
 **Regular or irregular.** The growth rate of a small disturbance is computed along each run. The
 motion is irregular just above first contact (`α` up to about 1.03) and in a narrow band between
-`α` = 1.4 and 2 that depends on `ε`. Elsewhere it is regular.
+`α` = 1.4 and 2 that depends on `ε`. Elsewhere it is regular. This holds for a container that is
+**kicked** from its rest position. If it is pulled and released instead, the motion is irregular
+(section 9).
 
 ## 8. One container: all impact times, and the dispersion curve it predicts
 
@@ -229,3 +231,51 @@ $$\omega(\kappa)=\frac{\Omega(\kappa)}{\sqrt{1+\varepsilon}}
 Short waves are changed most, and the effect fades as `1/u²`. The formula is for small waves in a
 chain that already bounces everywhere. In the chain struck at one end, `u` differs from container to
 container, so it does not apply directly.
+
+## 9. Two containers
+
+Containers 1 and 2 joined by a spring `k`, free ends, container 1 struck with `v0`.
+`two_containers.py` tests the results marked **[tested]**. The chain has a drift and one vibration,
+`κ = π/2`, with `ω = √2 ω0` without internal masses.
+
+**First impact: exact [tested].** Before any impact
+
+$$x_{1,2}=\frac{v_0}{2}\left[t\pm\frac{\sin\sqrt2\,\omega_0t}{\sqrt2\,\omega_0}\right],$$
+
+and the first impact is the smaller root of `x_1 = D` and `x_2 = D`. Because of the drift there is
+always one, even for small `v0`. The two containers are at the same place whenever
+`√2 ω0 t = nπ`, so the container that hits first changes at
+
+$$\alpha_n=\frac{2\sqrt2}{\pi n}=0.900,\ 0.450,\ 0.300,\ldots$$
+
+Container 1 is first for `α > 0.900`, container 2 between 0.450 and 0.900, and so on.
+
+**Container 2 for strong impacts: approximate [tested].** Container 1 moves at the mean speed
+`v0/(1+ε)` and pulls container 2 with a force that grows like `t`:
+
+$$t_2\simeq\frac{1}{\omega_0}\left[\frac{6(1+\varepsilon)}{\alpha}\right]^{1/3},\qquad
+u_2\simeq\frac{v_0\,(\omega_0t_2)^2}{2(1+\varepsilon)}\propto\alpha^{1/3}.$$
+
+Mass 1 bounces with speed `v0`, but mass 2 is hit with a speed that grows only as `α^{1/3}`.
+
+**Regular or irregular.** The averaging of sections 3 and 7 needs a mass that crosses its container
+much faster than the container vibrates. A struck container gives that. A container that is only
+pulled does not: its mass is hit softly while the container swings with a speed of order `v0`.
+Simulations agree: with only mass 1 between walls the motion is regular for `α > 1.2`, with only
+mass 2 it is irregular, and with both it is irregular in every run. One container on a spring that
+is pulled and released is irregular too, so neighbours matter because they pull instead of kick.
+
+**Energy.** Two limits describe the time average of the bouncing energy.
+
+- *Equal sharing* (weak and medium impacts). Suppose the irregular motion visits all states with
+  the given energy and momentum. The energy without the drift is `E0[1 − 1/(N(1+ε))]`. It is
+  quadratic in `2(N−1)` vibration variables and `N` relative velocities, which all get the same mean:
+
+$$\frac{E_{bounce}}{E_0}=\frac{1-\frac{1}{N(1+\varepsilon)}}{3N-2}\quad\text{per container}
+\qquad(N=2,\ \varepsilon=0.3:\ 0.154).$$
+
+- *Trapping* (strong impacts). Mass 1 bounces too fast to exchange energy and keeps `ε/(1+ε)`;
+  mass 2 gets very little.
+
+The first is a statistical assumption, not a proof. The change from one to the other lies near
+`α` = 3 to 4 for the runs here (1000/ω0 long); slower exchange over longer times is not excluded.

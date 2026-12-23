@@ -49,10 +49,12 @@ def solve(v0, p, dt_out=0.02, start=None):
     """
     March from impact to impact. dt_out is the output interval and the interval
     searched for impacts; it causes no integration error.
+    p['D'] may be one clearance or one per container (np.inf: no walls).
     start: optional (x, x', y, y') at t = 0 for every container, instead of v0.
     Returns the same arrays as solve_cases.solve plus energy_error.
     """
-    n, m, mu, D = p['ndof'], p['m'], p['mu'], p['D']
+    n, m, mu = p['ndof'], p['m'], p['mu']
+    D = np.broadcast_to(p['D'], n)
     w, modes = chain_modes(p)
     if start is None:
         start = np.zeros(n), np.r_[v0, np.zeros(n - 1)], np.zeros(n), np.zeros(n)
@@ -84,15 +86,15 @@ def solve(v0, p, dt_out=0.02, start=None):
                           else [0.0, left])
                 for lo, hi in zip(points[:-1], points[1:]):
                     z_hi = z(hi)
-                    if abs(z_hi) <= D:
+                    if abs(z_hi) <= D[i]:
                         continue
                     wall = np.sign(z_hi)
-                    if wall * z(lo) >= D:            # at the wall at the start
+                    if wall * z(lo) >= D[i]:          # at the wall at the start
                         if wall * dz(lo) <= 0:
                             continue
                         s = lo
                     else:
-                        s = brentq(lambda q: wall * z(q) - D, lo, hi, xtol=1e-15)
+                        s = brentq(lambda q: wall * z(q) - D[i], lo, hi, xtol=1e-15)
                     if s < end:
                         end, hit = s, i
                     break
@@ -107,7 +109,7 @@ def solve(v0, p, dt_out=0.02, start=None):
             J = -2 * (vx - vy_old) * m * mu / (m + mu)
             b = b + modes[hit] * J / m
             vy[hit] -= J / mu
-            y[hit] = x - wall * D                    # remove the rounding error
+            y[hit] = x - wall * D[hit]                  # remove the rounding error
             impacts.append([t, hit + 1, wall, vx, vy_old, vx + J / m, vy[hit], J])
             energy = 0.5 * m * np.sum(b**2 + (w * a)**2) + 0.5 * mu * np.sum(vy**2)
             worst = max(worst, abs(energy / E0 - 1))
@@ -115,6 +117,35 @@ def solve(v0, p, dt_out=0.02, start=None):
 
     return {'t': np.arange(n_out) * dt_out, 'x': X, 'vx': VX, 'y': Y, 'vy': VY,
             'impacts': np.array(impacts, dtype=float).reshape(-1, 8), 'energy_error': worst}
+
+
+def growth_rate(v0, hits, p):
+    """
+    Growth rate of a small disturbance per natural period 2 pi sqrt(m/k), for a run of
+    solve() started with v0. Near zero: regular motion. The disturbance is carried
+    exactly through every flight and impact, including the shift of the impact time.
+    """
+    n, m, mu = p['ndof'], p['m'], p['mu']
+    mr = m * mu / (m + mu)
+    w, modes = chain_modes(p)
+    a, b, t, total = np.zeros(n), modes[0] * v0, 0.0, 0.0
+    dx, dv, dy, dw = np.random.default_rng(1).normal(size=(4, n))
+    for t_hit, c, _, vx, vy, _, _, J in hits:
+        c, h, t = int(c) - 1, t_hit - t, t_hit
+        a, b = _advance(w, a, b, h)
+        da, db = _advance(w, modes.T @ dx, modes.T @ dv, h)
+        dx, dv, dy = modes @ da, modes @ db, dy + h * dw
+        shift = -(dx[c] - dy[c]) / (vx - vy)             # change of the impact time
+        dJ = -2 * mr * (dv[c] - modes[c] @ (w**2 * a) * shift - dw[c])
+        dx[c] -= J / m * shift
+        dy[c] += J / mu * shift
+        dv[c] += dJ / m
+        dw[c] -= dJ / mu
+        b = b + modes[c] * J / m
+        size = np.sqrt(dx @ dx + dv @ dv + dy @ dy + dw @ dw)
+        total += np.log(size)
+        dx, dv, dy, dw = dx / size, dv / size, dy / size, dw / size
+    return total * 2 * np.pi * np.sqrt(m / p['k']) / p['t_end']
 
 
 def evaluate(t, v0, impacts, p):
