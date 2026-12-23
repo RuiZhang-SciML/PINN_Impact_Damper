@@ -32,7 +32,7 @@ from compare_cases import INK, plt
 
 EPS = 0.3
 MR = EPS / (1 + EPS)
-N, STEP = 16, 0.2
+N, STEP = 50, 0.2
 LEVELS = (0.15, 0.45, 1.2)               # alpha / sqrt(N)
 SHADES = {0.15: '#84b9f3', 0.45: '#257de0', 1.2: '#0c2f5e'}
 LENGTHS = (2, 5, 16, 50, 100)
@@ -89,16 +89,16 @@ def half_time(E):
 
 
 def spread_job(args):
-    """Start in one standing wave (mode 2); share of the container energy left in that mode."""
-    s0, eps = args
+    """Start in one standing wave (kappa near pi / 8); share of its container energy left."""
+    s0, eps, m = args
     w, Q = br.modes(N)
     keep = []
     for phase in np.linspace(0.05, 0.45, RUNS) * np.pi:
         amp = s0 * np.sqrt(N)
-        h = history(N, (Q[:, 2] * amp * np.sin(phase) / w[2], Q[:, 2] * amp * np.cos(phase)), 400, 1.0, eps)
+        h = history(N, (Q[:, m] * amp * np.sin(phase) / w[m], Q[:, m] * amp * np.cos(phase)), 400, 1.0, eps)
         qx, qv = h[:, 0] @ Q, h[:, 1] @ Q
         E = 0.5 * (qv**2 + (w * qx)**2)[:, 1:]
-        keep.append(E[:, 1] / E[0, 1])
+        keep.append(E[:, m - 1] / E[0, m - 1])
     return np.mean(keep, 0)
 
 
@@ -110,7 +110,7 @@ def main():
     grid += [(N, a, r, 40 + 1.5 * decay_time(a, N, r)) for a in LEVELS for r in (0.5, 0.9)]
     grid += [(n, a, 0.7, 40 + 1.5 * decay_time(a, n, 0.7)) for n in LENGTHS if n != N for a in LEVELS]
     grid += [(n, 0.45, 1.0, 400) for n in LENGTHS if n != N]
-    spread = [(s, EPS) for s in LEVELS] + [(0.45, 0.0)]
+    spread = [(s, EPS, m) for m in (N // 8, 2) for s in LEVELS] + [(0.45, 0.0, 2)]
     maps = [(n, EPS, 0.52, seed) for n in LENGTHS for seed in range(4)]
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
         a = pool.map(energy_job, [(*g, seed) for g in grid for seed in range(RUNS)], chunksize=4)
@@ -175,9 +175,11 @@ def main():
     axes[1].semilogx(alphas, index, 'o-', color='#257de0')
     axes[1].axhline(0, color=INK, lw=1)
     axes[1].set(title='Difference from the linear chain, first 60/ω0', xlabel='Strike α', ylabel='% (rms, response per unit strike)')
-    for (s, eps), e in zip(spread, b):
+    for (s, eps, m), e in zip(spread, b):
+        if eps and m == 2:
+            continue
         axes[2].plot(t[:len(e)], 100 * e, color=SHADES[s] if eps else INK, ls='-' if eps else ':', label=f'Speed level {s}' if eps else 'No internal mass')
-    axes[2].set(title='Energy left in the wavelength started with (r = 1)', xlabel='ω0 t', ylabel='%', ylim=(0, 110))
+    axes[2].set(title='Energy left in the starting wave, κ ≈ π/8 (r = 1)', xlabel='ω0 t', ylabel='%', ylim=(0, 110))
     axes[0].legend()
     axes[2].legend()
     for ax in axes:
@@ -185,8 +187,8 @@ def main():
     fig.suptitle('Measures of the nonlinearity')
     cc.save(fig, out, '2_nonlinearity.png')
     print('Difference from linear chain, %:', dict(zip(alphas.tolist(), np.round(index, 1).tolist())))
-    print('Time until the first wavelength keeps half:', {s: half_time(e) for (s, eps), e in zip(spread, b) if eps},
-          'late value %:', {s: round(100 * e[1000:].mean(), 1) for (s, eps), e in zip(spread, b)})
+    print('Time until the first wavelength keeps half:', {(m, s): half_time(e) for (s, eps, m), e in zip(spread, b) if eps},
+          'late value %:', {(m, s, eps): round(100 * float(e[1000:].mean()), 1) for (s, eps, m), e in zip(spread, b)})
 
     # ---- figure 3
     fig, axes = plt.subplots(1, len(LENGTHS) + 1, figsize=(20, 4.6), layout='constrained')

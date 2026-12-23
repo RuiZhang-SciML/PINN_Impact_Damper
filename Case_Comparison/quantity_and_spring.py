@@ -28,10 +28,10 @@ import compare_cases as cc
 import solve_cases as sc
 from compare_cases import Line2D, plt
 
-N, W, L = 16, br.W, br.L
+N, W, L = 50, br.W, br.L
 SPEEDS = (0.15, 0.52, 1.5)
 SPRINGS = ((2, 'Linear spring'), (4, 'Cubic spring z^3'), (20, 'Spring z^19'), (0, 'Impact'))
-STARTS, PARTS = 80, 4
+STARTS, PARTS = 32, 4
 K = (W > 0.05) & (W < 9)
 
 
@@ -114,7 +114,7 @@ def main():
                     rows.append({'spring': name, 's': s, 'motion': part, 'kappa_over_pi': j / N,
                                  'peaks_15dB': ' '.join(f'{v:.2f}' for v in peaks(data[0.3, s, p][a][:, j], 15)),
                                  'peaks_40dB': ' '.join(f'{v:.2f}' for v in peaks(data[0.3, s, p][a][:, j], 40))})
-            q = peaks(data[0.3, s, p][1][:, 8], 40)
+            q = peaks(data[0.3, s, p][1][:, N // 2], 40)
             print(f'  {name:17s} s={s:g}: ' + '; '.join(text) + f'; example relative, kappa = pi/2: {q[:8].round(2)}')
     cc.write_csv(os.path.join(out, 'peaks.csv'), rows)
 

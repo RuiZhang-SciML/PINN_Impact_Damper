@@ -30,11 +30,11 @@ import compare_cases as cc
 import solve_cases as sc
 from compare_cases import INK, Line2D, plt
 
-EPS, N = 0.3, 16
+EPS, N = 0.3, 50
 MR = EPS / (1 + EPS)
 SPEEDS = (0.05, 0.1, 0.15, 0.3, 0.52, 0.9, 1.5, 2.5)
 POWERS = (4, 10, 20, 40)                 # of the energy; the force has one less
-STARTS, PARTS = 40, 4
+STARTS, PARTS = 16, 4
 W = br.W
 ORANGE, BLUE = '#f47230', '#257de0'
 
@@ -79,7 +79,8 @@ def job(args):
         def energy():
             return 0.5 * ((vx**2).sum() + EPS * (vy**2).sum() + (np.diff(x)**2).sum()) + (A * (np.abs(x - y)**p).sum() if p else 0)
         E = energy()
-        out = br.run(x, vx, y, vy, EPS, p, A, 0.0, 0.005, 40, 3 * L)
+        fine = 4 if p > 20 else 1                                   # z^39 needs smaller steps
+        out = br.run(x, vx, y, vy, EPS, p, A, 0.0, 0.005 / fine, 40 * fine, 3 * L)
         drift = max(drift, abs(energy() / E - 1))
         for i in range(0, 2 * L + 1, L // 2):
             P = P + np.abs(np.fft.rfft(out[i:i + L, 0] @ Q * hann, axis=0))**2

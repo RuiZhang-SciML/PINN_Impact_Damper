@@ -36,7 +36,7 @@ import solve_cases as sc
 from compare_cases import INK, Line2D, plt
 
 W, L = gas.W, gas.SEGMENT
-N = 16
+N = 50
 S_MAP = (0.1, 0.15, 0.2, 0.3, 0.4, 0.52, 0.7, 0.9, 1.2, 1.5)
 EPS = (0.1, 0.3, 1.0, 3.0)
 POWERS = (2, 4, 6, 10, 20)
@@ -251,7 +251,7 @@ def fig_count(data, out):
         for x, s in enumerate(S_MAP):
             for j in range(1, N):
                 n = len(visible(data[N, eps, s, 0][0][:, j]))
-                ax.plot(x, j / N, 's', ms=7, color='#84b9f3' if n < 2 else ORANGE if n == 2 else INK)
+                ax.plot(x, j / N, 's', ms=4, color='#84b9f3' if n < 2 else ORANGE if n == 2 else INK)
         ax.set_xticks(range(len(S_MAP)), [f'{q:g}' for q in S_MAP], fontsize=8)
         ax.set(title=f'ε = {eps:g}', xlabel='Speed s')
     axes[0].set_ylabel('κ / π')
@@ -278,9 +278,9 @@ def fig_nonlinear(data, out):
     ax = axes[1]
     k = (W > 0.03) & (W < 4)
     for p, color in ((2, ORANGE), (4, GREEN), (20, BLUE), (0, INK)):
-        S = smooth(data[N, 0.3, S_MID, p][1][:, 5])[k]
+        S = smooth(data[N, 0.3, S_MID, p][1][:, N // 3])[k]
         ax.plot(W[k], S / S.sum() / W[1], color=color, lw=1.6, label=f'Force ~ z^{p - 1}' if p else 'Impact')
-    ax.set(title=f'Internal mass, κ = {5 / N:.2f}π, same energy', xlabel='ω / ω0', ylabel='Spectral density')
+    ax.set(title=f'Internal mass, κ = {N // 3 / N:.2f}π, same energy', xlabel='ω / ω0', ylabel='Spectral density')
     ax.legend()
     ax = axes[2]
     E = np.logspace(-2, 2, 100)
@@ -298,10 +298,10 @@ def fig_nonlinear(data, out):
 def main():
     out = sc.result_dir('branches')
     os.makedirs(out, exist_ok=True)
-    cases = {(N, e, s, 0): 40 for e in EPS for s in S_MAP}
+    cases = {(N, e, s, 0): 16 for e in EPS for s in S_MAP}
     cases.update({(1, 0.3, s, 0): 160 for s in S_MAP})
-    cases.update({(n, 0.3, S_MID, 0): max(20, 160 // n) for n in CHAINS})
-    cases.update({(N, 0.3, s, p): 40 for p in (0,) + POWERS for s in (0.2, S_MID, 1.2)})
+    cases.update({(n, 0.3, S_MID, 0): max(16, 160 // n) for n in CHAINS})
+    cases.update({(N, 0.3, s, p): 16 for p in (0,) + POWERS for s in (0.2, S_MID, 1.2)})
     parts = 4
     jobs = [(*c, seed, n // parts) for c, n in cases.items() for seed in range(parts)]
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:

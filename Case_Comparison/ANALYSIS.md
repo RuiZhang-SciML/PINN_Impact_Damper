@@ -529,12 +529,12 @@ So the chain with impacts is like the chain with an internal spring, but the spr
 proportional to the energy. The lower branch rises with energy to the locked line, the upper one moves up
 without limit.
 
-**How many branches are seen** (`N = 16`, peaks within 15 dB of the highest and separated by a 2 dB dip).
+**How many branches are seen** (`N = 50`, peaks within 15 dB of the highest and separated by a 2 dB dip).
 
 | | `ε = 0.1` | `ε = 0.3` | `ε = 1` | `ε = 3` |
 |---|---|---|---|---|
-| Container | one, all speeds | one, all speeds | one for `s ≤ 0.2`, two for most waves from `s ≈ 0.9` | two for most waves from `s ≈ 0.5` |
-| Internal mass | two for most waves; extra small peaks for `s ≈ 0.5 to 0.9` | two for most waves; extra small peaks for `s ≈ 0.7 to 0.9` | two for most waves | two for most waves |
+| Container | one, all speeds | one, all speeds (single exceptions) | one for nearly all waves up to `s ≈ 0.4`, two for most waves from `s ≈ 0.9` | two for most waves from `s ≈ 0.5` |
+| Internal mass | two for most waves; extra small peaks for `s ≥ 0.7` | two for most waves | two for most waves | two for most waves |
 
 The second branch is also present for a light mass, but weak in the container motion. The counts depend on
 the 15 dB and 2 dB limits.
@@ -542,9 +542,9 @@ the 15 dB and 2 dB limits.
 **Difference from a real spring: the branches are wide.** Each impact speed has its own bouncing frequency,
 and the speeds are spread. A periodic wave has many sharp lines (section 2); the irregular motion smears
 them into two bands. At high speed the upper "branch" is a wide cloud rather than a curve.
-For the internal mass the equivalent spring predicts the peaks for `ε ≥ 0.3` to 0 to 14 % (lower) and 0 to 11 %
-(upper; 25 % for `ε = 0.3`, `s = 0.9`, where the peaks are ragged). For `ε = 0.1` it is off by up to 27 % on the lower branch and
-up to 36 % on the upper one. The formula of section 11 also gives the width, and is better for the main branch.
+For the internal mass the equivalent spring predicts the peaks for `ε ≥ 0.3` to 0 to 19 % (lower) and 0 to 13 %
+(upper). For `ε = 0.1` it is off by up to 26 % on the lower and 31 % on the upper branch, and at `s = 0.7` the peaks are too ragged to
+compare. The formula of section 11 also gives the width, and is better for the main branch.
 
 **One container and more.** One container (held by a spring `ω0`) has the same two bands. A single start
 shows its own lines, and only the average over starts gives the bands, so one container is *less* clear than a
@@ -556,12 +556,12 @@ energy and the same rms `z`; `ε = 0.3`. Difference = share of the spectrum that
 
 | Force | Container, `s` = 0.2 / 0.52 / 1.2 | Internal mass | Frequency of the bouncing mass |
 |---|---|---|---|
-| `z` (linear) | 26 / 53 / 51 % | 50 / 73 / 86 % | `E^0` |
-| `z³` | 24 / 39 / 26 % | 35 / 48 / 40 % | `E^0.25` |
-| `z⁵` | 20 / 26 / 18 % | 28 / 31 / 24 % | `E^0.33` |
-| `z⁹` | 14 / 17 / 11 % | 19 / 20 / 13 % | `E^0.40` |
-| `z¹⁹` | 7 / 8 / 6 % | 10 / 9 / 6 % | `E^0.45` |
-| Impact against itself (noise) | 2 / 2 / 4 % | 4 / 2 / 10 % | `E^0.50` |
+| `z` (linear) | 26 / 53 / 51 % | 50 / 74 / 87 % | `E^0` |
+| `z³` | 23 / 38 / 28 % | 35 / 48 / 42 % | `E^0.25` |
+| `z⁵` | 19 / 28 / 20 % | 27 / 34 / 28 % | `E^0.33` |
+| `z⁹` | 13 / 16 / 11 % | 18 / 20 / 10 % | `E^0.40` |
+| `z¹⁹` | 7 / 9 / 7 % | 9 / 11 / 6 % | `E^0.45` |
+| Impact against itself (noise) | 3 / 4 / 4 % | 4 / 4 / 5 % | `E^0.50` |
 
 A cubic (Duffing) spring is a poor model: too narrow, and its frequency grows too slowly with energy.
 The error falls roughly as `1/n`. A single high odd power, about `z¹⁹`, is close to the impact.
@@ -623,13 +623,13 @@ other masses, the same rule gives `K = 3.5 m_r/m`.
 
 | Fixed spring: container / internal-mass spectrum at the wrong frequency, % | `s` = 0.05 | 0.15 | 0.52 | 0.9 | 1.5 | 2.5 |
 |---|---|---|---|---|---|---|
-| `z³` | 10 / 41 | 20 / 42 | 36 / 45 | 50 / 65 | 54 / 74 | 52 / 72 |
-| `z⁹` | 7 / 12 | 11 / 17 | 15 / 18 | 19 / 26 | 22 / 27 | 18 / 13 |
-| `z¹⁹` | 6 / 7 | 6 / 8 | 8 / 10 | 10 / 13 | 11 / 12 | 8 / 5 |
-| `z³⁹` | 4 / 4 | 3 / 4 | 5 / 4 | 6 / 9 | 5 / 5 | 5 / 5 |
-| Impact against itself (noise) | 1 / 3 | 2 / 3 | 3 / 5 | 4 / 7 | 2 / 4 | 4 / 4 |
+| `z³` | 10 / 41 | 20 / 41 | 37 / 46 | 50 / 65 | 53 / 73 | 52 / 70 |
+| `z⁹` | 7 / 13 | 11 / 16 | 16 / 18 | 20 / 27 | 21 / 25 | 18 / 11 |
+| `z¹⁹` | 5 / 8 | 6 / 9 | 8 / 8 | 10 / 13 | 12 / 11 | 7 / 7 |
+| `z³⁹` | 3 / 5 | 3 / 4 | 4 / 4 | 6 / 8 | 6 / 4 | 5 / 4 |
+| Impact against itself (noise) | 1 / 3 | 2 / 3 | 3 / 4 | 5 / 7 | 4 / 6 | 4 / 5 |
 
-With `z¹⁹` the main branch lies within 1.9 % (median) of that of the impact at every speed. `s` from 0.05 to 2.5 is a
+With `z¹⁹` the main branch lies within 1.7 % (median) of that of the impact at every speed. `s` from 0.05 to 2.5 is a
 factor 2500 in energy.
 
 **What it does not reproduce: single impact times.** After a strike of one container the mass turns later than at
@@ -686,11 +686,11 @@ Main peak of the *container* from displacement or acceleration against velocity 
 
 | | `s` = 0.15 | 0.52 | 1.5 |
 |---|---|---|---|
-| `ε = 0.3` | 0 / 0 % | 0 / 0.8 % | 0 / 0 % |
-| `ε = 1` | 0 / 0 % | 96 / 5 % | 4 / 280 % |
+| `ε = 0.3` | 0 / 0 % | 0.8 / 0.9 % | 0 / 0 % |
+| `ε = 1` | 0 / 0 % | 96 / 3 % | 8 / 2 % |
 
 The large values are not shifts of a branch: another part of the spectrum becomes the highest one (slow wandering in the
-displacement, the high-frequency cloud in the acceleration). Single wavenumbers can show this for `ε = 0.3` as well.
+displacement). Single wavenumbers, mostly long waves, show this for all cases, and in the acceleration the high-frequency cloud can win.
 
 **Container or internal mass.** Both obey the same system, so they have the same branches with different strength. The
 container shows the wave that travels through the springs. The relative motion shows both branches most clearly. The internal
@@ -706,8 +706,8 @@ are not band gaps of the chain.
 | `z¹⁹` | the same two, wide, with a smooth background |
 | Impact | nearly the same as `z¹⁹` |
 
-No further branch that depends on the wavenumber appears down to 40 dB. The flat lines at `s = 1.5` (4.8 `ω0` cubic, 7.4 `ω0`
-impact) are single fast masses, as in section 18. The reason: a linear system of two masses per cell has two branches, and
+No further branch that depends on the wavenumber appears down to 40 dB. The flat lines at `s = 1.5` (near 3 to 5 `ω0` cubic, 7 to 9 `ω0`
+impact, different in every set of runs) are single fast masses, as in section 18. The reason: a linear system of two masses per cell has two branches, and
 nonlinearity adds multiples and combinations of their frequencies. With irregular motion these are spread
 over all frequencies and form the background. In a *periodic* wave they stay sharp, which is where the further
 branches of section 2 come from.
@@ -718,23 +718,23 @@ branches of section 2 come from.
 steady drift of the whole chain.
 
 **Transfer without loss (`r = 1`).** The impacts dissipate nothing; they move energy from containers to internal masses.
-Equal sharing gives the masses `N/(3N−2) → 1/3` of the energy, whatever `ε` is. Simulated for `N = 16`: 35, 36 and 40 % for
-`α/√N` = 0.15, 0.45, 1.2; 42 to 44 % for `N` = 50 and 100, where mass 1 keeps an extra part (section 10).
+Equal sharing gives the masses `N/(3N−2) → 1/3` of the energy, whatever `ε` is. Simulated for `N = 50`: 32, 42 and 40 % for
+`α/√N` = 0.15, 0.45, 1.2; more than a third where mass 1 keeps an extra part (section 10).
 
 **Loss (`r < 1`).** Energy per container `(3/2) m_r σ²` and loss `(1−r²) m_r σ³/(√(2π) D)` (section 14) give
 
 $$E(t)=\frac{E_0}{(1+t/\tau)^2},\qquad \tau=\frac{3\sqrt{2\pi}\,D}{(1-r^2)\,\sigma_0},\qquad t_{1/2}=0.41\,\tau .$$
 
 This is a power law, as for a cooling granular gas (Haff's law), and not the exponential of a linear damper. Stronger motion loses energy faster.
-Simulated half times (`r = 0.7`, `N = 16`), in `1/ω0`:
+Simulated half times (`r = 0.7`, `N = 50`), in `1/ω0`:
 
 | `α/√N` | 0.1 | 0.15 | 0.2 | 0.3 | 0.45 | 0.6 | 0.9 | 1.2 | 1.8 |
 |---|---|---|---|---|---|---|---|---|---|
-| Simulation | 94 | 39 | 27 | 22 | 11 | 10 | 10 | 10 | 14 |
+| Simulation | 72 | 62 | 25 | 11 | 10 | 11 | 13 | 14 | 18 |
 | Formula | 51 | 34 | 26 | 17 | 11 | 8.5 | 5.7 | 4.2 | 2.8 |
 
 The formula needs equal sharing. For weak strikes the masses must first reach a wall; for strong strikes
-mass 1 keeps the energy. The loss is therefore fastest for `α/√N ≈ 0.5 to 1`: half of the energy in `10/ω0`, like a
+mass 1 keeps the energy. The loss is therefore fastest for `α/√N ≈ 0.3 to 0.9`: half of the energy in `10/ω0`, like a
 linear damping ratio of about 3.5 % at `ω0`.
 
 **Nonlinearity.** In a linear chain the response divided by the strike does not depend on `α`, and every wavelength keeps its energy.
@@ -743,10 +743,40 @@ linear damping ratio of about 3.5 % at `ω0`.
 |---|---|
 | Difference of the scaled response from the linear chain, first `60/ω0`, `N = 50` | 0 up to `α = 0.4`, 26 % at 0.7, 55 % at 1, 105 to 120 % from 1.5 on (141 % = unrelated signals) |
 | Highest speed far from the strike | about 30 % of the strike speed without masses, 13 to 20 % with impacts |
-| Energy left in the starting wavelength (mode 2, `N = 16`) at `t` = 200 to 400 | 100 % without masses; about 73, lowest at medium speed, and 50 % at low, medium and high speed |
+| Energy left in the starting wave, `κ ≈ π/8`, at `t` = 200 to 400 | 100 % without masses; 60, 12 and 53 % at low, medium and high speed |
+| Same for a wave three times longer, `κ = π/25` | 26, 66 and 76 % |
 
-The last measure is largest at medium speed, where the branch is also widest (section 16).
+A wave loses its energy to other wavelengths fastest at one speed, and that speed is lower for longer waves, as
+the widest point `Ω ≈ 2 to 2.7 sω0` of section 16 suggests.
 
 **Number of containers.** With the same energy per container, main peaks for `N` = 5, 16 and 50 differ from `N = 100` by 0.4 to 1 %
 (median); single points near the crossover by up to 16 %. `N = 2` has one wavelength only (4 % off). `N` containers have `N − 1` wavelengths, so
 the curve is easy to read from about `N = 16`.
+
+## 21. What "the stiffness depends on energy" means
+
+`spring_and_energy.py`, `N = 50`, `ε = 0.3`. The spring `k_c` is not in the simulated system. It is one number that
+describes the impacts of a run through their mean energy, `k_c = 3m_rσ²/D²`.
+
+**Within one run.** Mean `k_c/k` after a strike:
+
+| `α/√N` | `r = 1`, `ω0t` = 100 to 200 / 900 to 1000 | `r = 0.7`, same times |
+|---|---|---|
+| 0.15 | 0.022 / 0.022 | 0.0031 / 0.0002 |
+| 0.45 | 0.149 / 0.148 | 0.0068 / 0.0004 |
+| 1.2 | 0.89 / 0.93 | 0.024 / 0.002 |
+
+Without loss, `k_c` stays constant once the energy is shared (after about `100/ω0`), and one pair of orange lines describes
+the run. With loss it falls with the energy, and the branches move during the run toward the chain without masses.
+
+**Between runs.** Four contacts, each with its own fixed coefficient, matched at `s = 0.52`:
+
+| Contact | `k_c ∝` | `k_c/k` at `s` = 0.15 / 0.52 / 1.5 |
+|---|---|---|
+| Linear spring | `E⁰` | 0.19 / 0.19 / 0.19 |
+| Cubic spring | `E^0.5` | 0.054 / 0.19 / 0.54 |
+| `z¹⁹` | `E^0.9` | 0.020 / 0.19 / 1.26 |
+| Impact | `E¹` | 0.016 / 0.19 / 1.56 |
+
+In general `F ∝ z^n` gives `k_c ∝ E^{(n−1)/(n+1)}`. All four have two branches. With a linear spring they are sharp and do
+not depend on energy. With a nonlinear spring they move with energy and have a width; both effects grow with the power.
