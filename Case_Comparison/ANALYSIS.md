@@ -1,0 +1,102 @@
+# Analytical results for the impact chain
+
+Containers `m` joined by springs `k`; a free mass `μ` in each container with clearance
+`D` on both sides; elastic impacts and no damping. `z = x − y` is the relative
+displacement, and
+
+$$\omega_0=\sqrt{k/m},\qquad m_r=\frac{m\mu}{m+\mu},\qquad \Omega(\kappa)=2\omega_0\left|\sin\frac{\kappa}{2}\right| .$$
+
+With fixed `μ/m` and `N`, scaling length by `D` and time by `1/ω0` leaves one
+parameter: `v0 / (D ω0)`. Numbers below use `m = 1, μ = 0.3, k = 1, D = 1`.
+`analytical.py` tests every formula marked **[tested]**.
+
+## 1. One container (N = 1): exact
+
+No spring acts, so the relative speed stays `v0` between impacts and only changes sign.
+
+| Quantity | Result |
+|---|---|
+| Impulse per impact | $J = 2 m_r v_0$ |
+| Bouncing frequency | $\omega_f = \dfrac{\pi v_0}{2D} = \dfrac{\pi J}{4 m_r D}$ |
+| Share of the energy in bouncing | $\dfrac{m_r}{m} = \dfrac{\mu}{m+\mu} = 23.1\%$ |
+| Equivalent spring | $k_{eq} = \dfrac{\sum J D}{\int z^2dt} = \dfrac{3J^2}{4 m_r D^2} = \dfrac{3 m_r v_0^2}{D^2}$ |
+
+The last line uses the mean of `z²` for a triangle wave of height `D`, which is `D²/3`,
+and two impacts in each period `4D/v0`.
+
+## 2. Travelling wave in an infinite chain
+
+Assume period `2π/ω`, one impact on each wall per period, and the same motion in every
+container with delay `κ/ω`. The impulses `+J, −J` contain only odd harmonics `n`, each of
+amplitude `2J/T`. Harmonic `n` has frequency `nω` **and wavenumber `nκ`**. Solving the linear
+equations for each harmonic and requiring `|z| = D` at impact gives **[tested]**
+
+$$\frac{D}{J}=\frac{\pi}{4\mu\omega}+\frac{2\omega}{\pi m}\sum_{n=1,3,5\ldots}\frac{1}{n^2\omega^2-\Omega^2(n\kappa)} .$$
+
+A root is a wave only if `|z| ≤ D` during the whole period. If every `Ω(nκ)` is
+replaced by `Ω(κ)`, the sum becomes `(π / 4ωΩ) tan(πΩ / 2ω)`. That shorter formula is
+exact only at `κ = π/2` and `κ = π`.
+
+### Number of branches
+
+Each harmonic gives a pole at `ω = Ω(nκ)/n`, so the equation has infinitely many roots.
+The condition `|z| ≤ D` leaves a few of them, and fewer as `J` grows.
+
+### Weak impacts (small J)
+
+Near the pole of harmonic `n` only that term matters **[tested for n = 1]**:
+
+$$\omega \simeq \frac{\Omega(n\kappa)}{n}+\frac{J}{\pi m n^2 D} .$$
+
+`n = 1` is the plain chain, slightly stiffened. `n = 3, 5, …` are the subharmonic branches.
+
+### Strong impacts (large J): top branch
+
+Write the sum as `Σ 1/(n²ω²)` plus a remainder of order `ω⁻⁴`. With
+`Σ (1 − cos nκ)/n⁴ = π²κ²/16 − πκ³/24` for odd `n` and `0 ≤ κ ≤ π` **[tested]**:
+
+$$\omega = \omega_f+\frac{J k\,\kappa^2(3\pi-2\kappa)}{12\,D m^2\omega^2},\qquad \omega_f=\frac{\pi J}{4 m_r D} .$$
+
+The branch starts at `ω_f` for long waves and becomes flat as `J` grows.
+
+### Crossover
+
+`ω_f` passes the highest frequency of the locked chain, `2√(k/(m+μ))`, at
+
+$$J^*=\frac{8 m_r D}{\pi}\sqrt{\frac{k}{m+\mu}}=0.52\ \mathrm{N\,s} .$$
+
+This is an estimate of where the regime changes, not an exact threshold.
+
+## 3. Why fast impacts look like a locked mass
+
+Let `X = (m x + μ y)/(m+μ)` be the centre of mass of one cell. Impacts are internal, so
+
+$$(m+\mu)\ddot X_i = k(x_{i+1}-2x_i+x_{i-1}),\qquad x_i = X_i+\frac{\mu}{m+\mu}z_i .$$
+
+If `z` bounces much faster than the chain moves, its average is zero and `x` can be
+replaced by `X`. The slow waves then follow a chain of mass `m + μ`:
+
+$$\omega_{slow}(\kappa)\simeq 2\sqrt{\frac{k}{m+\mu}}\sin\frac{\kappa}{2},\qquad
+\text{shift}=\frac{1}{\sqrt{1+\mu/m}}-1=-12.3\% .$$
+
+The bouncing energy of a cell is then nearly constant. Container 1 receives the share
+`μ/(m+μ)` at `t = 0` and keeps it **[tested]**. This is leading order only: the simulated
+shift is −13 to −15 %, and this difference is not explained by the formula.
+
+## 4. When does the first wave cause impacts?
+
+Before any impact the chain is linear and `y = 0`. The front moves each inner container
+by `v0/ω0`, with an Airy overshoot of 1.274 (largest value of the integral of `Ai`).
+Impacts on the first pass therefore need **[tested]**
+
+$$v_0 > \frac{D\omega_0}{1.274}=0.785\ \mathrm{m/s} .$$
+
+The free end moves about twice as far, so impacts start there at about half this speed.
+Below these speeds, impacts still happen later because the whole chain drifts away
+from the masses at rest.
+
+## 5. What has no formula here
+
+The blurred regime between the two limits is irregular, and the lower wave branches are
+unstable (`impact_nonlinearity.py --stability`). It needs simulation and statistics.
+Waves with other impact patterns, damping and energy loss are not covered.

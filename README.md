@@ -73,7 +73,17 @@ explained at the top of the script. Output in `Results_Case_Comparison/nonlinear
 | `4_frequency_shift.png` | Frequency shift for every wavenumber and speed |
 | `5_stability.png`, `stability.csv` | Growth of a small disturbance of each wave (`--stability`) |
 
-## 3. PINN versions (need TensorFlow)
+## 3. Chain length and analytical results
+
+```bash
+python Case_Comparison/chain_length.py    # 1, 5, 10, 20, 50 and 100 containers, 2-5 minutes
+python Case_Comparison/analytical.py      # formulas against simulation, about 10 s
+```
+
+The derivations are in [`Case_Comparison/ANALYSIS.md`](Case_Comparison/ANALYSIS.md).
+Results go to `Results_Case_Comparison/chain_length/` and `Results_Case_Comparison/analytical/`.
+
+## 4. PINN versions (need TensorFlow)
 
 | Case | Response | Dispersion |
 |---|---|---|
@@ -99,7 +109,7 @@ python PINN/pinn_impact_chain_simulation_cli_revised.py --case low
 python PINN/dispersion_pinn_impact_fields_transmission.py --case low
 ```
 
-## 4. Run the impact PINN on ETH Euler
+## 5. Run the impact PINN on ETH Euler
 
 ### 1) Upload the project to Euler
 
