@@ -860,3 +860,8 @@ memory of the impacts is left out. The sharp line follows it within about 6 % fo
 
 `nonlinearity_law.py`; derivation in `THEORY.md`, part 4. The impact enters the equation of motion as a force proportional to the square of the relative speed.
 On average it is a hardening spring whose coefficients are all proportional to the energy. Small differences between two motions grow exponentially.
+
+## 28. Impact, nonlinearity and dispersion curve in one relation
+
+`three_links.py`; derivation and tests in `THEORY.md`, part 5. The slope of the dispersion curve gives the nonlinearity of each wave: flat parts carry the full nonlinearity of the
+impact, parts proportional to `sin(κ/2)` none.

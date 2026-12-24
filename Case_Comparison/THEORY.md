@@ -539,3 +539,74 @@ $$\delta z^+=-\delta z,\qquad \delta\dot z^+=-\delta\dot z+\frac{2g}{\dot z}\,\d
 | Growth rate of small differences, `s` = 0.05 to 3.2 | impact 0.10 to 0.55 `ω0`, `z³` 0.03 to 0.17 `ω0`, linear 0.002 `ω0` (slow drift, not exponential) |
 
 The runs for (30) start with equal sharing and test that it lasts. The growth rate is measured; there is no formula for it here.
+
+# Part 5: one relation between impact, nonlinearity and dispersion curve
+
+Tested by `three_links.py`, nothing fitted. No loss, equal sharing of energy, units `k = m = D = 1`, `Ω = 2 sin(κ/2)`.
+
+## 29. The relation
+
+Three quantities:
+- **Impact:** the contact stiffness grows as `k_c ∝ E^p`. From (28) and (30): `p = 1` for the impact, `1/2` for `z³`, `0` for a linear spring.
+- **Nonlinearity:** `n(κ) = ∂ln ω/∂ln E` at a fixed wave.
+- **Dispersion curve:** its slope, the group velocity `v_g = dω/dκ`.
+
+Without loss the chain has two frequencies only: `Ω` from the linear springs and `√(k_c/m_r)` from the contact (`√3 s` for the impact). If both grow by the same factor,
+every frequency of the chain grows by this factor:
+
+$$\omega(\lambda\,\Omega,\ \lambda^2k_c)=\lambda\,\omega(\Omega,\ k_c).\tag{34}$$
+
+The derivative with respect to `λ` gives `∂ln ω/∂ln Ω + 2 ∂ln ω/∂ln k_c = 1`. With `n = p ∂ln ω/∂ln k_c` and `dΩ/dκ = cos(κ/2)`:
+
+$$\boxed{\;n(\kappa)=\frac p2\left[1-2\tan\!\frac\kappa2\;\frac{v_g}{\omega}\right]\;}\tag{35}$$
+
+**What is assumed.** That the contact acts locally, so that `κ` enters only through `Ω`. The average spring is not needed: for the impact, (35) also holds for the kinetic formula
+(7), for the complex frequency, so for the width of a branch as well (checked to 6 decimals).
+
+**Meaning.**
+
+| Shape of the curve at `κ` | `n` | Physics |
+|---|---|---|
+| Flat, `v_g = 0` for `κ < π` | `p/2`, the full nonlinearity | the wave lives in the contact |
+| `ω ∝ Ω` | 0 | the wave lives in the linear springs |
+| Between | between | both |
+| Steeper than `ω ∝ Ω` | negative | frequency falls with energy |
+
+For the average spring of section 3 the bracket is also an energy share. With `z/x` from (1):
+
+$$1-2\tan\frac\kappa2\,\frac{v_g}\omega=\frac{k_c|z|^2}{k_c|z|^2+\Omega^2|x|^2}.\tag{36}$$
+
+So the nonlinearity of a wave is `p/2` times the **share of its elastic energy that sits in the contact**. The shares of the two branches add up to 1, which is the
+sum rule (6).
+
+**Chain of causes.** Force ∝ speed² (28) → contact stiffness ∝ energy, `p = 1` (29) → the contact frequency moves, the spring frequency does not → a flat branch moves as `√E`,
+a sloping branch stays, and where they meet they exchange roles.
+
+**Consequence.** For weak loss the slope at one time tells how the curve will move: `d ln ω/dt = n d ln E/dt`.
+
+## 30. Tests
+
+(34) without any slope: `s` raised by 1.32, the curve compared at `1.32 Ω`. The control raises `Ω` but not the energy.
+
+| | Median difference | 90 % of the waves within | Control, median |
+|---|---|---|---|
+| Impact, broad band | 5.3 % | 17.9 % | 22.1 % |
+| Impact, sharp line | 0.5 % | 3.7 % | 1.4 % |
+| `z³`, broad band | 1.1 % | 4.4 % | 11.8 % |
+| `z³`, sharp line | 0.2 % | 1.0 % | 2.2 % |
+
+(35), `n` from three energies against `n` from the slope at one energy:
+- Sharp line on one branch: rms difference 0.024 (impact) and 0.008 (`z³`), with `n` up to 0.15 and 0.10. For the impact the correlation is only 0.68: `n` is small there
+  and the noise is of similar size.
+- Broad band of the impact: median difference 0.06 to 0.34 in ten cases. The slope of a broad hump is too uncertain for a sharp test; (34) is the better one.
+- Where the container line jumps from one branch to the other (`√3 s ≈ 0.6` to `0.9 Ω`) there is no slope to take. The line seen there falls with energy although `n > 0` on each branch.
+
+**Reading the impact from the curve.** (5) can be solved for the stiffness,
+
+$$k_c/m_r=3s^2=\frac{\omega^2(\Omega^2-\omega^2)}{\Omega^2/(1+\varepsilon)-\omega^2}.\tag{37}$$
+
+From the simulated sharp line this gives 0.79 to 1.63 times the true `s`, with the kinetic formula 0.73 to 1.23 times. Good for the order of magnitude, not a precise measurement: the sharp
+line depends only weakly on `s`.
+
+**Known and new.** Renormalised frequencies from energy averages are known for Fermi-Pasta-Ulam chains (arXiv nlin/0703051, 2512.00929). There one factor multiplies the whole
+curve. Here the contact is inside the container and `n` changes along the curve. Four short searches found no source for (35); that is not proof that it is new.
