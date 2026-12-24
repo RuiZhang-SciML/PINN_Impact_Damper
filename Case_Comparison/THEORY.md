@@ -265,3 +265,87 @@ Only this weak loss was tested; `r = 0.7` is not covered.
 | `n₊ + n₋ = 1/2` | exact within the spring model (5) |
 | Response `G(ω)` | approximate: (4), (7) or (13) |
 | `κ(ω)`, widths, decay, group velocity | follow from the chosen `G` |
+
+# Part 2: laws of the impact itself
+
+Tested by `impact_laws.py`, nothing fitted. `T = m_r σ²` is the energy scale of the relative motion, `β = ε/(1+ε)`, `w` a relative speed.
+
+## 15. Restoring force: a one-particle gas
+
+The walls store no energy. A constant force `f` on `z` only changes how likely each position is, `p(z) ∝ exp(f z/T)` for `|z| < D` (equal sharing):
+
+$$\frac{\langle z\rangle}{D}=\coth u-\frac1u,\qquad u=\frac{fD}{T}.\tag{17}$$
+
+- Small force: `⟨z⟩ = fD²/(3T)`, so `k_c = 3 m_r σ²/D²`, the stiffness of section 5.
+- The other way round, `fD/T = 3q + (9/5) q³ + …` with `q = ⟨z⟩/D`: a hardening spring whose every coefficient grows with the energy.
+- Large force: `⟨z⟩ → D − T/f`. The mean never reaches the wall.
+- With no load the mean force on each wall is `T/(2D)`: pressure times volume equals energy, as in a gas.
+
+The stiffness is entropic: it comes from the motion, like gas pressure, and vanishes with it. (17) is the Langevin function known from magnets and
+polymer chains; the mathematics is not new.
+
+Test (`ε = 0.3`, `s = 0.3` and `0.8`, `u` up to 3.9): `⟨z⟩` within 3 %, force on the loaded wall within 0.4 %. The force has to be applied slowly.
+After a sudden load the chain had not settled within the averaging time.
+
+## 16. One speed gives a negative stiffness
+
+Let all masses have the same speed `w`. Then the response is elementary, with `a = ωD/w`:
+
+$$G_w(\omega)=-\frac{1}{\omega^2}\left[1+\sec^2a-\frac{2\tan a}{a}\right],\qquad G_w(0)=-\frac{D^2}{3w^2}.\tag{18}$$
+
+The sign is **negative**: pushed slowly to the right, the mass is on average further left, because the push slows it there and it stays longer. Averaging (18)
+over Gaussian speeds gives (7) (equal to 4 digits at three frequencies) with `G(0) = +D²/(3σ²)`. The positive stiffness therefore comes from the spread of
+speeds: at each frequency some masses are slow enough (`w ≲ ωD`) to follow. An impact spring is a property of the irregular motion, not of a single
+bouncing mass. This is also why results for periodic impacts cannot simply be carried over.
+
+## 17. An impact radiates waves
+
+A mass bouncing at speed `w` has the frequency `πw/(2D)` and pushes its container with the odd multiples of it. The chain carries only frequencies below `2ω0`.
+For small `ε` the power sent into the infinite chain gives (units `k = m = D = 1`)
+
+$$\frac{dw}{dt}=-\beta\,w^3S(w),\qquad S(w)=\sum_{q\ \mathrm{odd},\ q<4/(\pi w)}\frac{1}{\sqrt{1-(q\pi w/4)^2}}.\tag{19}$$
+
+- Slow mass: `S → 1/w`, so `dw/dt = −βw²` and `w` falls as `1/t`. A perfectly elastic impact then loses energy like one with restitution `1 − 2β`:
+  the energy is not destroyed, it leaves as waves.
+- `w > (4/π) D ω0 = 1.27 D ω0`: no multiple lies in the band, `S = 0`. The mass cannot radiate.
+
+Test, one mass in a chain at rest: for `ε = 0.01` within 10 % (up to `t = 190`). For `ε = 0.05` within 36 %, for `ε = 0.3` only the scale is right.
+
+## 18. Trapped masses
+
+Above the band there is an exact state of the infinite chain: the mass strikes the walls in turn with frequency `ω > 2ω0` and the containers move only near it.
+
+$$v=\left[\frac{\pi}{2\omega}+\frac{4\varepsilon\omega}{\pi}\sum_{q\ \mathrm{odd}}\frac{1}{\sqrt{q^2\omega^2(q^2\omega^2-4)}}\right]^{-1}.\tag{20}$$
+
+Such localized breathers are known for chains with fixed barriers. Here the struck object is a free internal mass. The energy of (20) has a **minimum**:
+
+| `ε` | Least energy as a start speed | At frequency | Observed: decays / stays trapped |
+|---|---|---|---|
+| 0.05 | 1.56 `Dω0` | 2.29 `ω0` | 1.75 / 1.8 |
+| 0.3 | 1.61 `Dω0` | 2.47 `ω0` | 2.2 / 2.3 |
+
+- Below the least energy no trapped state exists. It is necessary, not sufficient: a mass started in a chain at rest first radiates a part.
+- Started on (20), the state kept its speed to 4 digits up to `t = 1000` at `ω = 2.6` and `3.5`. At `ω = 2.2`, on the other side of the minimum, it broke up
+  (`ε = 0.05`) or moved to a stable state (`ε = 0.3`). So the minimum separates unstable from stable states in these six runs; this is not a proof.
+- Masses that stayed trapped agree with (20) within 1 %.
+
+## 19. Exchange in an irregular chain, and where the law fails
+
+The waves of an irregular chain change the speed at random. The same calculation gives a diffusion constant `D(w) = β s² w² S(w)`, against `β s² w` for
+independent kicks.
+
+- Very weak coupling, `ε = 0.0003`: agrees in size below `w ≈ 0.9`, with errors up to about 60 %. No exchange (0.00 ± 0.01) from `w = 1.6` on.
+- The predicted peak just below `w = 1.27` is **not** seen (0.8 instead of 5.9). The law assumes that the speed hardly changes while the kicks stay in
+  step. That fails there. A better theory of this region is missing.
+- Realistic coupling, `ε = 0.05`: (19) type laws do not hold. Fast masses still exchange energy, about 5 times less than independent kicks would give.
+  Trapping is then only partial.
+
+## 20. The picture in one table
+
+| Law | Holds for |
+|---|---|
+| (17) gas law and nonlinear restoring force | any `ε`; irregular motion with equal sharing |
+| (18) negative stiffness of one speed | exact for a given small motion of the container |
+| (19) radiation | small `ε`, chain at rest |
+| (20) trapped state, least energy | any `ε`, exact for the infinite chain at rest |
+| `D(w)` | only very small `ε`, not near `w = 1.27` |

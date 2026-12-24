@@ -839,3 +839,8 @@ Median difference between each contact and the **formula** with its own `k_c`, l
 
 Random starts change the fitted `k_c` of the impact at `s = 0.52` between 0.30 (section 22) and 0.33. For the longest waves at
 `s = 1.5` the dip is hardly visible, and one point each for `z¹⁹` and the impact is picked wrongly (a "lower" point near 2.5 `ω0`).
+
+## 24. Laws of the impact
+
+`impact_laws.py` tests the laws derived in part 2 of `THEORY.md` (sections 15 to 20): the bouncing mass as a one-particle gas, the negative stiffness of a
+single speed, the waves sent out by impacts, trapped masses with a least energy, and the limits of the exchange law.
