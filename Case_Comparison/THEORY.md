@@ -253,7 +253,7 @@ Short waves lose their masses first, long waves last. Test with `r = 0.98`, `ε 
 - The highest container peak does switch, short waves first, but later than (16): at `t` = 80, 240, 400 against `t*` = 45, 149, 288. It happens at
   `√3 s/Ω = 0.83` to `0.90` instead of 1. (16) gives the order and the scale, not the exact time.
 
-Only this weak loss was tested; `r = 0.7` is not covered.
+This is the weak-loss case. For strong loss equal sharing fails and (15) is far too low at late times, see section 21.
 
 ## 14. What can and cannot be written in closed form
 
@@ -349,3 +349,50 @@ independent kicks.
 | (19) radiation | small `ε`, chain at rest |
 | (20) trapped state, least energy | any `ε`, exact for the infinite chain at rest |
 | `D(w)` | only very small `ε`, not near `w = 1.27` |
+
+## 21. Strong loss: every wave cools at its own rate
+
+Tested by `strong_loss.py` for `r = 0.98` to `0.5`, nothing fitted. Units `k = m = D = 1`.
+
+**Why (15) fails.** It assumes that all parts share the energy equally while the chain cools. A long wave carries its masses along, hardly any impact
+opposes it, and it keeps its energy. Short waves and the internal masses cool quickly.
+
+**Rate of one wave.** From the dispersion relation with the kinetic response (7), the energy `e` of the wave `κ` falls at the rate
+
+$$\gamma_\kappa=\beta\,\Omega^2\,\omega\,\mathrm{Im}\,G(\omega),\qquad
+\gamma_\kappa\simeq\sqrt{\tfrac{8}{\pi}}\,\beta s\ \ (\Omega\gg s),\qquad
+\gamma_\kappa\simeq 0.263\,\varepsilon\,\frac{\omega^4}{s^3}\ \ (\Omega\ll s).\tag{22}$$
+
+Short waves lose energy at a rate proportional to `s`. For long waves the rate is far smaller and grows as the masses slow down.
+
+**Balance.** The waves heat the masses, the masses shake the waves, and only the impacts remove energy:
+
+$$\frac{de_\kappa}{dt}=-\gamma_\kappa\left(e_\kappa-\frac{1+r}{2}\beta s^2\right),\qquad
+\frac{dE}{dt}=-(1-r^2)\,\frac{\beta s^3}{\sqrt{2\pi}}.\tag{23}$$
+
+`E` is the total energy per container. It fixes `s` once the wave energies are known. The factor `(1+r)/2` is exact for short waves only. The link between
+`E`, `e` and `s` interpolates between carried and free masses and is an approximation.
+
+**One long wave.** Heating by the wave then balances the loss at the impacts, which fixes `s`, and with `ω` constant
+
+$$-\frac{d\sqrt{E}}{dt}=\frac{\omega^2}{2}\left[\frac{0.263\,(1-r^2)\,\beta\,\varepsilon}{\sqrt{2\pi}}\right]^{1/2}.\tag{24}$$
+
+The right side does not depend on the amplitude: the amplitude falls along a **straight line and reaches zero in finite time**, like friction, not
+exponentially like a dashpot. A linear decay is known for a single oscillator with an impact damper.
+
+**Test** (`N = 50`, start `s₀ = 1.2` or `0.5`, `ε = 0.3` or `1`, up to `t = 850`):
+
+| `r` | Speed `s`, simulation / (23) | Speed `s`, simulation / (15) |
+|---|---|---|
+| 0.98 | 0.96 to 1.05 | 0.93 to 1.22 |
+| 0.9 | 0.91 to 1.01 | 0.90 to 1.84 |
+| 0.7 | 0.69 to 1.00 | 0.87 to 2.48 |
+| 0.5 | 0.60 to 1.00 | 0.85 to 2.35 |
+
+- For `r = 0.7`, `ε = 0.3`, `s₀ = 1.2` the five longest waves hold up to 37 times the energy of the short ones. (23) follows both groups over almost three decades.
+- (23) keeps the masses too fast at late times, most for `r = 0.5` and `ε = 1`. There the energy of the short waves is more than 3 times too high.
+- (24): the simulated amplitude stays within 1 % of a straight line. Its slope is 0.95 to 1.64 times (24) in seven cases. It is also 1.4 times larger for a
+  four times larger start speed, which (24) does not contain.
+- Both branches survive for all `r`. With the simulated `s`, the spring model gives the upper branch within 4 %. The lower branch is within 0.03 `ω0` from
+  `t = 80` on. In the first window, where `s` drops within the window itself, it is up to 0.15 `ω0` too high.
+- Half the time step changes the ratios by at most 0.04.

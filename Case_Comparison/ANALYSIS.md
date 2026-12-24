@@ -844,3 +844,9 @@ Random starts change the fitted `k_c` of the impact at `s = 0.52` between 0.30 (
 
 `impact_laws.py` tests the laws derived in part 2 of `THEORY.md` (sections 15 to 20): the bouncing mass as a one-particle gas, the negative stiffness of a
 single speed, the waves sent out by impacts, trapped masses with a least energy, and the limits of the exchange law.
+
+## 25. Strong loss at the impacts
+
+`strong_loss.py`, `r = 0.98` to `0.5`; derivation and tables in `THEORY.md`, section 21. Equal sharing breaks down: long waves keep their energy while short
+waves and internal masses cool. A balance for each wave follows the simulation without fitted constants. One long wave alone loses amplitude along a straight
+line. Both dispersion branches survive.
