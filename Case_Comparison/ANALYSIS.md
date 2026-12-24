@@ -850,3 +850,8 @@ single speed, the waves sent out by impacts, trapped masses with a least energy,
 `strong_loss.py`, `r = 0.98` to `0.5`; derivation and tables in `THEORY.md`, section 21. Equal sharing breaks down: long waves keep their energy while short
 waves and internal masses cool. A balance for each wave follows the simulation without fitted constants. One long wave alone loses amplitude along a straight
 line. Both dispersion branches survive.
+
+## 26. Proof of the law and parametric study
+
+`law_study.py`; proof in `THEORY.md`, section 22, tables in section 23. The branch equation is the exact dispersion relation of the average stiffness. Only the
+memory of the impacts is left out. The sharp line follows it within about 6 % for `ε` = 0.1 to 3 and `s` = 0.1 to 3; the broad band only within 3 to 39 %.

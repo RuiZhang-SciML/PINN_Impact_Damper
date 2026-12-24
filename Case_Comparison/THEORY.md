@@ -396,3 +396,76 @@ exponentially like a dashpot. A linear decay is known for a single oscillator wi
 - Both branches survive for all `r`. With the simulated `s`, the spring model gives the upper branch within 4 %. The lower branch is within 0.03 `ω0` from
   `t = 80` on. In the first window, where `s` drops within the window itself, it is up to 0.15 `ω0` too high.
 - Half the time step changes the ratios by at most 0.04.
+
+# Part 3: proof of the law
+
+## 22. Statement and proof
+
+Units `k = m = D = 1`, impacts without loss, `s² = ⟨ż²⟩`, `Ω = 2 sin(κ/2)`. The law is
+
+$$\omega^4-\omega^2(\Omega^2+3s^2)+\frac{3s^2\Omega^2}{1+\varepsilon}=0.\tag{25}$$
+
+**Assumption.** The motion is irregular: over a long time every state of the given energy is visited equally often (equal sharing of energy, long chain).
+This is checked by simulation, not proved. Everything in steps 1 to 4 follows from it without further approximation.
+
+**Step 1, averages.** Without loss, the motion between impacts and the impacts themselves preserve volume in phase space and energy. The equilibrium
+probability is therefore `exp(-E/T)` with the walls `|z| ≤ 1`. The walls store no energy, so `x` and `z` are independent, `z` is uniform, and
+all velocities are Gaussian. For the wave `κ` with container part `X` and relative part `Z`:
+
+$$\langle uu^T\rangle=\begin{pmatrix}T/\Omega^2&0\\0&1/3\end{pmatrix},\qquad
+\langle vv^T\rangle=\begin{pmatrix}T&T\\T&s^2\end{pmatrix},\qquad T=\frac{\varepsilon s^2}{1+\varepsilon},\qquad u=(X,Z),\ v=\dot u.\tag{26}$$
+
+**Step 2, equation of motion.** For any stationary motion, splitting off the part of the force that follows `u` and `v` (Mori projection) is an identity:
+
+$$\ddot u=-Ku-\int_0^t M(t-t')\,\dot u(t')\,dt'+F(t),\qquad K=\langle vv^T\rangle\langle uu^T\rangle^{-1},\tag{27}$$
+
+with a remaining force `F` that is uncorrelated with the starting `u` and `v`. `K` is the exact average stiffness. `M` is the memory of the impacts.
+
+**Step 3, stiffness.** From (26),
+
+$$K=\begin{pmatrix}\Omega^2&3T\\\Omega^2&3s^2\end{pmatrix},\qquad
+\det(K-\omega^2)=\omega^4-\omega^2(\Omega^2+3s^2)+3\Omega^2(s^2-T).$$
+
+With `s² - T = s²/(1+ε)` this is (25). **The law is the exact dispersion relation of the average stiffness.** The only thing left out is `M`.
+
+**Step 4, consequences of (25).**
+- Two branches, always: at `ω² = Ω²/(1+ε)` the left side of (25) is `-εΩ⁴/(1+ε)² < 0`, so one root lies below this line and one above.
+- One variable: `ω/Ω` depends only on `ε` and `s/Ω`.
+- `ω₊ω₋ = √3 sΩ/√(1+ε)`. As `s² ∝ E`, `n₊ + n₋ = 1/2`.
+- `s ≪ Ω`: `ω₊ → Ω`, `ω₋ → √3 s/√(1+ε)`. `s ≫ Ω`: `ω₋ → Ω/√(1+ε)`, `ω₊ → √3 s`.
+
+**Step 5, what the memory does (approximate).** `M` starts at the impact rate `√(8/π) s` (3).
+- The container line is sharp in both limits. For `s ≪ Ω` the contact force is small against the spring force; for `s ≫ Ω` the relative motion vanishes by (1).
+  There the memory drops out and (25) becomes exact.
+- The other branch has a frequency of about `√3 s` and a damping of about `1.6 s`. Both grow with `s`, so it is a **broad band at every energy**.
+  (25) gives its scale, not an exact peak.
+
+So the law is proved for the average stiffness, and for the sharp line in both limits. For the peak of the broad band it is an approximation.
+
+## 23. Parametric study
+
+`law_study.py`, nothing fitted: `ε` = 0.1, 0.3, 1, 3 and `s` = 0.1 to 3 (24 cases, 49 waves each). The container spectrum gives the sharp line. The other
+branch is the hump of the relative motion on the other side of the exact line `Ω/√(1+ε)`.
+
+| Quantity | Median error of (25) |
+|---|---|
+| Frequencies from the averages, eigenvalues of `K` | 0.1 to 3.0 % |
+| Sharp line, `s ≤ 0.4` or `s = 3` | 0.1 to 1.9 % |
+| Sharp line, `s = 0.8` and `1.5`, where many waves have `√3 s ≈ Ω` | 1.1 to 6.2 % |
+| Broad band, `ε = 0.3` to `3`, `s ≤ 1.5` | 3 to 14 % |
+| Broad band, `ε = 0.1` or `s = 3` | 14 to 39 %, always above (25) |
+
+- Starts with the energy only in the containers or only in the masses reach the same speed and the same errors as the equilibrium start.
+- Chain length 2 to 100: averages within 0.6 %, sharp line within 4.3 % (2 and 5 containers) and 1.4 % (10 and more). The broad band is 20 to 23 % off here
+  (`ε = 0.3`, `s = 0.5`) for every length, so this error is not an effect of size. Time steps 0.005 to 0.02 give the same.
+- Sensitivity near `κ = 0.5π`, `ε = 0.5`, `s = 0.5` (percent change of `ω` per percent, two standard errors in the figure):
+
+| | `k` | `m` | `μ` | `D` | Energy |
+|---|---|---|---|---|---|
+| Lower, law | +0.09 | -0.02 | -0.48 | -0.82 | +0.41 |
+| Lower, simulation | -0.02 | +0.14 | -0.64 | -1.04 | +0.52 |
+| Upper, law | +0.41 | -0.48 | -0.02 | -0.18 | +0.09 |
+| Upper, simulation | +0.32 | -0.37 | -0.13 | -0.35 | +0.18 |
+
+The law gives the right order of importance: gap, mass `μ` and energy control the lower branch, `k` and `m` the upper one. The size is off by up to 0.22, and the
+energy exponents add up to 0.70 instead of 0.5: at this medium speed the memory matters.
