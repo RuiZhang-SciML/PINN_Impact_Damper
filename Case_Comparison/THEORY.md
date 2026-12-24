@@ -469,3 +469,73 @@ branch is the hump of the relative motion on the other side of the exact line `�
 
 The law gives the right order of importance: gap, mass `μ` and energy control the lower branch, `k` and `m` the upper one. The size is off by up to 0.22, and the
 energy exponents add up to 0.70 instead of 0.5: at this medium speed the memory matters.
+
+# Part 4: the law of the nonlinearity
+
+Tested by `nonlinearity_law.py`, nothing fitted. `T = m_r σ²`, `σ² = ⟨ż²⟩`, `m_r = μm/(μ+m)`, `z = x - y`.
+
+## 24. Equation of motion
+
+$$m\ddot x_n=k(x_{n+1}-2x_n+x_{n-1})-F_n,\qquad \mu\ddot y_n=F_n,\qquad
+\boxed{F=(1+r)\,m_r\,\dot z\,|\dot z|\;\delta(|z|-D)}\tag{28}$$
+
+`ż` is the relative speed just before the impact, moving towards the wall. **Exact.** An impact with the impulse `(1+r) m_r ż` happens when `|z| = D`, and
+`δ(t - t_i) = |ż| δ(|z| - D)` turns the time of the impact into the state of the system. The springs are linear. `F` is the only nonlinear term.
+
+**Source.** The impulse is linear in the speed. The nonlinearity is that the *time* of the impact depends on the motion: a faster mass hits harder **and** more
+often. Speed times speed gives the square. Without springs, `F` has no time scale of its own: twice the speed is the same motion in half the time, with four
+times the force. A linear force would only double.
+
+**One parameter.** With lengths in `D` and times in `1/ω0`, only `s = σ/(Dω0)`, `ε` and `r` remain. More energy or a smaller gap is the same change.
+
+## 25. Size: mean force and stiffness
+
+For equal sharing of energy and `r = 1` (**exact** averages):
+
+$$\langle F_{\rm wall}\rangle=\frac{m_r\sigma^2}{2D},\qquad k_c=\frac{T}{\langle z^2\rangle}=\frac{3m_r\sigma^2}{D^2}\propto E^1 .\tag{29}$$
+
+For a contact with the energy `A|z|^{n+1}` the same average is
+
+$$k_c=\frac{T}{\langle z^2\rangle}=T\left(\frac AT\right)^{\frac{2}{n+1}}\frac{\Gamma\!\left(\frac1{n+1}\right)}{\Gamma\!\left(\frac3{n+1}\right)}
+\propto E^{\,p},\qquad p=\frac{n-1}{n+1}.\tag{30}$$
+
+`p` is 0 for a linear spring, 1/2 for `z³`, and 1 for the impact, the limit `n → ∞`. **The impact is the strongest hardening among these contacts.** The branches
+share `n₊ + n₋ = p/2` within the average-stiffness model.
+
+## 26. Expression: the impact as a nonlinear spring
+
+For slow motion with the energy `T`, (17) inverted and expanded with `q = ⟨z⟩/D` gives
+
+$$\boxed{\bar F(q)=\frac{m_r\sigma^2}{D}\left[3q+\frac95q^3+\frac{297}{175}q^5+\dots\right]},\qquad
+\bar F\to\frac{m_r\sigma^2}{D}\,\frac{1}{1-q}\ \ (q\to1).\tag{31}$$
+
+It differs from a Duffing spring in two ways:
+- Every coefficient, **the linear one included**, is proportional to the energy. Nothing is left at small energy, so an expansion around a linear system fails.
+- The force has no upper limit at the wall. The polynomial up to `q⁵` is useful up to about `q = 0.6`.
+
+With the impact rate (3) as damping, a reduced equation for slow motion is (**approximate**: no memory, small `q̇`, random part left out)
+
+$$m\ddot x_n\simeq k(x_{n+1}-2x_n+x_{n-1})-\bar F(q_n)-\sqrt{\tfrac8\pi}\,\frac{m_r\sigma}{D}\,\dot z_n .\tag{32}$$
+
+(31) was tested, (32) as a time simulation was not.
+
+## 27. Why the motion becomes irregular
+
+Take two nearly equal motions with the difference `δz, δż` just before an impact, and let `g` be the relative acceleration from the springs. For `r = 1`
+
+$$\delta z^+=-\delta z,\qquad \delta\dot z^+=-\delta\dot z+\frac{2g}{\dot z}\,\delta z .\tag{33}$$
+
+**Exact** for small differences. The impact and the springs are both needed: without springs `g = 0` and differences grow only in proportion to time. Slow impacts
+(`ż → 0`) separate the motions most.
+
+## 28. Tests
+
+| Law | Result |
+|---|---|
+| Wall force (29), `ε` = 0.1 to 3, `s` = 0.05 to 3 | 0.99 to 1.02 times the law; exponent of the speed 1.995 to 2.001 (law 2) |
+| Stiffness (30), energy varied 256 times | exponent 0.503 (`z³`), 0.902 (`z¹⁹`), 1.000 (impact); law 0.5, 0.9, 1 |
+| Spring law (31), `q` up to 0.63 | mean position within 2.5 % |
+| One impact (33) | equal to 6 decimals |
+| Growth rate of small differences, `s` = 0.05 to 3.2 | impact 0.10 to 0.55 `ω0`, `z³` 0.03 to 0.17 `ω0`, linear 0.002 `ω0` (slow drift, not exponential) |
+
+The runs for (30) start with equal sharing and test that it lasts. The growth rate is measured; there is no formula for it here.

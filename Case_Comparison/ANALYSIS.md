@@ -855,3 +855,8 @@ line. Both dispersion branches survive.
 
 `law_study.py`; proof in `THEORY.md`, section 22, tables in section 23. The branch equation is the exact dispersion relation of the average stiffness. Only the
 memory of the impacts is left out. The sharp line follows it within about 6 % for `ε` = 0.1 to 3 and `s` = 0.1 to 3; the broad band only within 3 to 39 %.
+
+## 27. The law of the nonlinearity
+
+`nonlinearity_law.py`; derivation in `THEORY.md`, part 4. The impact enters the equation of motion as a force proportional to the square of the relative speed.
+On average it is a hardening spring whose coefficients are all proportional to the energy. Small differences between two motions grow exponentially.
