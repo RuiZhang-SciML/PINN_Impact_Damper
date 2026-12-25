@@ -422,7 +422,7 @@ search summaries.
 |---|---|---|
 | Exact periodic wave in this chain | Word note and `metaimpactor_02.pdf` in `References/` | Same as section 2; earlier than this repository's version |
 | Exact breathers with rigid impacts | Gendelman and Manevitch 2008*; Grinberg and Gendelman, arXiv 1705.06248 | Same idea: periodic impacts as a series of pulses. On-site walls, not internal masses |
-| One container with a bouncing mass | Youssef and Leine 2021*; arXiv 2110.05833 | Slow invariant manifold, two impacts per period, with loss |
+| One container with a bouncing mass | Youssef and Leine, J. Sound Vib. 501, 116043 (2021)*; Theurich, Vakakis and Krack, arXiv 2110.05833 (2021) | Slow invariant manifold, two impacts per period, with loss |
 | Impacting mass-in-mass chains | Banerjee, Calius and Das 2018* | Wider attenuation bands, effective mass of impacting units. Internal spring, forced |
 | Chain of containers with light particles | Pilipchuk, arXiv 2008.06114 | Closest physics: waves lose energy to irregular particles, with a "temperature". Soft 3D wells, simulation |
 | Felt mass above `m+μ` and below `m` | Sánchez and Pugnaloni, arXiv 1105.0304 | Seen for a granular damper; the law above shows the same two effects |
