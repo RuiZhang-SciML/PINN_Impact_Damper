@@ -133,7 +133,19 @@ python Case_Comparison/impact_distribution.py   # impacts per container, 100 con
 Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
 `Results_Case_Comparison/`. The formulas are in sections 7 and 8 (one container), 9 (two containers), 10 (longer chains), 11 (dispersion with impacts), 12 (the nonlinear law), 13 (literature), 14 (the practical system), 15 (number of branches), 16 (branch width), 17 (spring z^19) 18 (branches after a strike), 19 (choice of quantity, nonlinear springs) 20 (energy and other measures) 21 (stiffness and energy) 22 (picked curve), 23 (picked curves for springs), 24 (laws of the impact), 25 (strong loss), 26 (proof and parametric study), 27 (law of the nonlinearity) and 28 (one relation for all three) of `ANALYSIS.md`. The analytical derivation in one piece is in `THEORY.md`.
 
-## 6. PINN versions (need TensorFlow)
+## 6. Paper: all figures and numbers
+
+```bash
+python Paper/simulate.py       # simulations, about 9 minutes on 4 cores
+python Paper/peak_counts.py    # number of branches and visible peaks (Table 4), 1 minute
+python Paper/figures.py        # figures 3 to 13 and B1
+python Paper/drawings.py       # figures 1 and 2
+```
+
+Which script gives which figure or table: [`Paper/README.md`](Paper/README.md).
+Results go to `Results_Case_Comparison/paper/`.
+
+## 7. PINN versions (need TensorFlow)
 
 | Case | Response | Dispersion |
 |---|---|---|
@@ -159,7 +171,7 @@ python PINN/pinn_impact_chain_simulation_cli_revised.py --case low
 python PINN/dispersion_pinn_impact_fields_transmission.py --case low
 ```
 
-## 7. Run the impact PINN on ETH Euler
+## 8. Run the impact PINN on ETH Euler
 
 ### 1) Upload the project to Euler
 

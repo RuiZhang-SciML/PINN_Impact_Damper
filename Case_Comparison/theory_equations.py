@@ -171,7 +171,8 @@ def measured_wavenumber(C, w):
     return wave(w, EPS, G)
 
 
-def main():
+def main(form='rational'):
+    """form: response drawn next to the kinetic one, 'rational' or 'dashpot' (used in the paper)."""
     out = sc.result_dir('theory_equations')
     os.makedirs(out, exist_ok=True)
     speeds = [s for s, _ in SPEEDS]
@@ -216,12 +217,12 @@ def main():
         color = (GREEN, INK, BLUE)[i]
         ax.semilogy(w[ok], k.imag[ok], 'o', ms=4, mfc='none', color=color, label=f'Simulation s = {s:g}')
         ax.semilogy(w, wavenumber(w, EPS, s, 'kinetic').imag, color=color, lw=1.8)
-        ax.semilogy(w, wavenumber(w, EPS, s, 'rational').imag, color=color, lw=1.2, ls='--')
+        ax.semilogy(w, wavenumber(w, EPS, s, form).imag, color=color, lw=1.2, ls='--')
         for lo, hi in ((0.3, 0.7), (0.7, 1.1), (1.1, 1.5), (1.5, 1.91)):
             part = ok & (w >= lo) & (w < hi)
             if part.any():
                 print(f'     w {lo}-{hi}: theory/simulation of Im', *(f"{m} {np.median(wavenumber(w, EPS, s, m).imag[part] / k.imag[part]):.2f}" for m in MODELS))
-    ax.set(title='B. Decay per container (solid: kinetic, dashed: rational)', xlabel='ω / ω0', ylabel='Im κ', ylim=(3e-4, 3))
+    ax.set(title='B. Decay per container (solid: kinetic, dashed: ' + form + ')', xlabel='ω / ω0', ylabel='Im κ', ylim=(3e-4, 3))
     ax.legend()
     g = lambda s, w: wavenumber(np.array([w]), EPS, s, 'rational').imag[0]
     be = EPS / (1 + EPS)
@@ -272,7 +273,7 @@ def main():
     for j, color in ((12, GREEN), (18, BLUE), (30, INK)):
         O = bare[j - 1]
         got = np.array([peak(P[f, :, j]) for f in range(FRAMES)])
-        th = np.array([peak(spectra(w, O, eps, s, 'rational')[0]) for s in s_th])
+        th = np.array([peak(spectra(w, O, eps, s, form)[0]) for s in s_th])
         star = tau * (np.sqrt(3) * s0 / O - 1)
         at = t[np.argmax(got > O * (1 + 1 / np.sqrt(1 + eps)) / 2)]
         print(f'   sqrt(3) s / W when the simulation switches (theory 1): {np.sqrt(3) * np.interp(at - HOP * DT / 2, t, s_sim) / O:.2f}; time at which sqrt(3) s_sim = W: {np.interp(-O, -np.sqrt(3) * s_sim, t):.0f}')
