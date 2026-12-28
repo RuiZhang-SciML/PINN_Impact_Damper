@@ -58,7 +58,8 @@ plt.rcParams.update(
 )
 KX, WY = r'Wavenumber $\kappa/\pi$', r'Frequency $\omega/\omega_0$'
 O, B, G = '#f47230', '#257de0', '#00b894'
-TH, BL, OR = '#dc143c', '#1f77b4', '#ff7f0e'  # theory; lower branch; upper branch
+TH, BL, OR = '#dc143c', '#1f77b4', '#ff7f0e'  # average spring; lower branch; upper branch
+FF = '#7b4fb0'  # free flights, no spring (kinetic form)
 MAP = {O: OR, B: BL, G: '#2ca02c', '#191919': 'black', '#0e3d7e': '#9467bd', '#6aabf1': '#17becf', '#b23a8f': '#8c564b'}
 
 

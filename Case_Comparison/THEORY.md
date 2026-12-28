@@ -11,8 +11,11 @@ Checks: `theory.py` (`N = 50`). Longer background: `ANALYSIS.md`.
 | `Ω(κ) = 2ω0 sin(κ/2)` | chain without internal masses |
 | `σ, s = σ/(Dω0)` | rms relative speed, and in dimensionless form |
 
+The paper presents the kinetic formula (section 5), which contains no spring, as its main theory. The average spring of
+section 2 is a shortcut to the explicit equation (5). Tests of both against 36 cases: `Paper/free_flights.py`.
+
 "Equal sharing" means that every quadratic part of the energy has the mean `T/2`, with `T = m_rσ²`. After a strike
-`α = v0/(Dω0)` on container 1, `s ≃ (α/√N)√((1+ε)/(3ε))` for `α/√N ≤ 1`.
+`α = v0/(Dω0)` on container 1, `s ≃ (α/√N)√((1+ε)/(3ε))`, within 3 % for `ε` = 0.3 and 1 and `α ≤ 2`. Stronger strikes can trap internal mass 1 (section 8).
 
 ## 1. An exact relation (any contact, any motion)
 
@@ -130,7 +133,10 @@ $$\frac\omega{\omega_0}=\frac1{\sqrt{1+\varepsilon}}\left[1+\frac{\varepsilon}{6
 
 ## 8. Limits of the theory
 
-- Energy shared equally between all parts. A strong strike (`α/√N > 1`) leaves extra energy in internal mass 1.
+- Energy shared equally between all parts. A strong strike traps internal mass 1: it keeps about the speed `v0` for a long time and bounces above the
+  band. This depends on `α` itself, not on `α/√N`, and starts between `α` = 1 and 2 for `ε = 0.1`, near 2 for `ε = 0.3` and between 2 and 3 for `ε = 1`
+  (`Paper/struck_chain.py`). The other masses are then slower than the formula, 14 % for `ε = 0.3`, `α = 3.5`, `N = 50`. The trapped mass adds a third
+  peak to the relative motion, which is not a branch.
 - Gaussian speeds; too few fast masses are seen in the simulation at `s ≳ 1`.
 - No loss at impact. With loss `s` falls slowly, and the formulas can be used only with the current `s(t)`; this was not tested for the curves.
 - Two containers at medium speed do not follow it (peak 8 to 10 % off).
@@ -175,9 +181,10 @@ This is one explicit equation. `κ` is complex: `Re κ` is the dispersion curve,
 Equivalently the container has the effective mass `m(1+ε)/(1 − εω²G)`. Limits:
 
 $$\mathrm{Im}\,\kappa\simeq\frac{\varepsilon}{1+\varepsilon}\sqrt{\frac2\pi}\,\frac{s}{\cos(\kappa/2)}\ \ (\omega\gg s),\qquad
-\mathrm{Im}\,\kappa\simeq0.132\,\varepsilon\sqrt{1+\varepsilon}\;\frac{\omega^4}{s^3}\ \ (\omega\ll s).\tag{11}$$
+\mathrm{Im}\,\kappa\simeq0.132\,\varepsilon\sqrt{1+\varepsilon}\;\frac{\omega^4}{s^3\cos(\kappa/2)}\ \ (\omega\ll s).\tag{11}$$
 
-So with fast masses long waves travel almost freely (`ω⁴`), and the decay is strongest between the two limits. No energy is lost here: the
+So with fast masses long waves travel almost freely (`ω⁴`), and the decay is strongest between the two limits:
+at `s/ω` = 0.365 for light masses, 0.44 for `ε = 0.3` and 0.6 to 0.67 for `ε = 1`, or about one to two impacts per period (`Paper/scattering.py`). No energy is lost here: the
 wave turns into irregular motion. (The second factor is for (7); the dashpot gives 0.089.)
 
 Test: the response to a small harmonic force on container 1, obtained from the undisturbed irregular motion (standard for equal sharing).
@@ -436,11 +443,30 @@ With `s² - T = s²/(1+ε)` this is (25). **The law is the exact dispersion rela
 
 **Step 5, what the memory does (approximate).** `M` starts at the impact rate `√(8/π) s` (3).
 - The container line is sharp in both limits. For `s ≪ Ω` the contact force is small against the spring force; for `s ≫ Ω` the relative motion vanishes by (1).
-  There the memory drops out and (25) becomes exact.
+  The second limit is exact for the impacts themselves: `⟨Z²⟩/⟨X²⟩ = Ω²/(3T) → 0`, so by (1) `X` concentrates on the line `Ω/√(1+ε)`. The first is not proved.
 - The other branch has a frequency of about `√3 s` and a damping of about `1.6 s`. Both grow with `s`, so it is a **broad band at every energy**.
   (25) gives its scale, not an exact peak.
 
-So the law is proved for the average stiffness, and for the sharp line in both limits. For the peak of the broad band it is an approximation.
+So the law is proved for the average stiffness, and for the sharp line in the limit `s ≫ Ω`. For the peak of the broad band it is an approximation.
+
+**At least two peaks, for the impacts themselves.** The energy does not change if `z → -z` at fixed `x`, so `⟨XZ⟩ = 0`. With `R(ω)`, the right side of (1), and
+the spectrum `S(ω) ≥ 0` of `X`, this means `∫ R S dω = 0`. `R` is negative below the line `Ω/√(1+ε)` and positive above it, and `⟨Z²⟩ = 1/3` is not zero. So `X` and
+`Z` move on both sides of the line. The spectrum of `Z` is `R²S`, which vanishes on the line if `S` is finite and continuous. The relative motion has at least one peak on
+each side. That there are never more is computed and simulated, not proved.
+
+**Two modes with the dashpot.** For motion as `e^{pt}`, (4) gives `p²(p²+Γp+3s²) + Ω²[p² + (Γp+3s²)/(1+ε)] = 0` with `Γ = √(8/π) s`. Both brackets are positive for
+real `p` as `Γ² < 12s²`, so there are two complex pairs. The Routh-Hurwitz condition is `εΓ²Ω⁴/(1+ε)² > 0`, so both decay.
+
+**The impacts are not springs.** `K` is a long-time average. During `10/ω0` the stiffness `m_r⟨ż²⟩/⟨z²⟩` of single containers spreads from 0.29 to 1.94 times (2) at `s = 0.52`,
+and during `10⁴/ω0` from 0.95 to 1.05 (middle two thirds). A container with a trapped mass keeps a much stiffer value. Linear springs in place of the impacts give the position of the
+branches but only thin lines: they share 8 to 64 % of the spectrum of the relative motion with the simulation. The kinetic form (7), which uses free flights and no spring, shares 90 to 96 %
+(`Paper/container_springs.py`).
+
+**What (25) says about the real spectrum.** By (1), `X/ω² = (X+εY)/Ω²`. With (26) this fixes four integrals of the container velocity spectrum `P`:
+`∫P = T`, `∫P/ω² = T/Ω²`, `∫P/ω⁴ = (1+ε)T/Ω⁴`, `∫P/ω⁶ = [(1+ε)²T/Ω² + ε²/3]/Ω⁴`. The roots of (25) are the only pair of lines with the same four integrals (a two-point
+Gauss quadrature). The energy of `P` below `ω₋` is therefore at most the strength of the lower line, and the energy below `ω₊` is at least this strength.
+
+`Paper/exact_checks.py` tests these statements: they hold for all 270 waves tested and for 20000 random cases of the dashpot.
 
 ## 23. Parametric study
 

@@ -1,9 +1,9 @@
 """
 peak_counts.py
 --------------
-How many peaks do the container motion and the relative motion show? (Sections 3.6 and 4.1, Table 4, Fig. 4.)
+How many peaks do the container motion and the relative motion show? (Sections 3.5 and 4.1, Table 4, Fig. 4.)
 
-  A. theory      equation (12) for 3125 cases: five mass ratios, 25 speeds, 25 waves
+  A. theory      equation (10) with the kinetic form (8) for 3125 cases: five mass ratios, 25 speeds, 25 waves
   B. chain       theory against simulation for 49 waves, counted in the same way (Table 4); test of equation (4)
   C. starts      number of peaks with 48 to 192 random starts: are third maxima real?
   D. light mass  masses with one common speed against Gaussian speeds, eps = 0.001 and 0.3
@@ -77,13 +77,13 @@ ODD = np.arange(1, 120, 2)[:, None]
 
 
 def kinetic(w, s):
-    """G of equation (12)."""
+    """G of equation (8)."""
     z = np.sqrt(2) * w / (ODD * np.pi * s)
     return (32 / np.pi**4 / ODD**4 * (1 + 1j * np.sqrt(np.pi) * z * wofz(z))).sum(0) / s**2
 
 
 def container_spectrum(w, bare, eps, s):
-    """Linear response with equal energy sharing (Section 3.6)."""
+    """Linear response with equal energy sharing (Section 3.4)."""
     return w * (1 / (bare**2 - (1 + eps) * w**2 / (1 - eps * w**2 * kinetic(w, s)))).imag
 
 

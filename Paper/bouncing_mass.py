@@ -46,8 +46,8 @@ def main():
     ax = axes.ravel()
 
     u = np.linspace(0.01, 5, 300)
-    ax[0].plot(u, 1 / np.tanh(u) - 1 / u, color=ORANGE, lw=2.2, label='Equation (22)')
-    ax[0].plot(u, u / 3, color=INK, ls=':', label='Linear spring (5)')
+    ax[0].plot(u, 1 / np.tanh(u) - 1 / u, color=ORANGE, lw=2.2, label='Equation (24)')
+    ax[0].plot(u, u / 3, color=INK, ls=':', label='Linear spring (11)')
     for s, color, marker in ((0.3, BLUE, 'o'), (0.8, GREEN, 's')):
         points = [(q * br.energy_scale(0.3, s) / r[1], r[0]) for (_, ss, q), r in zip(PRESSED, a) if ss == s]
         ax[0].plot(*zip(*points), marker, ms=7, mfc='none', color=color, label=f'Simulation, s = {s}')
