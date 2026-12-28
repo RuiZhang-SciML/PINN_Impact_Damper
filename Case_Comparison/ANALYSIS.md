@@ -359,7 +359,8 @@ and the peak is broad there. For `s > 2/c` (0.8 for `ε = 0.3`) the change lies 
 waves see locked masses. `c` is read off the computed spectra, not derived in closed form.
 
 **Value of `s`.** Equal sharing (section 10) gives, for a long chain with little energy left in mass 1,
-`s ≃ (α/√N) √((1+ε)/(3ε))`, or `1.2 α/√N` for `ε = 0.3`. It fits for `α/√N ≤ 1`; above that the masses
+`s ≃ (α/√N) √((1+ε)/(3ε))`, or `1.2 α/√N` for `ε = 0.3`. It fits if mass 1 is not trapped, for `ε = 0.3` up to about `α = 2`
+(`Paper/struck_chain.py`). At large `α/√N` the masses
 have not reached equal sharing in these runs and `s` is smaller (1.33 instead of 1.58, 1.80 instead of 2.63).
 
 **Accuracy** (`κ > 0.1π`, `s` measured in the simulation, nothing fitted): median error of the peak

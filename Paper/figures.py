@@ -1,7 +1,7 @@
 """
 figures.py
 ----------
-Draws figures 3 to 13 and B1 of the paper from the results of simulate.py and peak_counts.py.
+Draws figures 3 to 13 and B1 of the paper from the results of simulate.py, peak_counts.py and scattering.py.
 Figures 1 and 2 are in drawings.py.
 
     python Paper/figures.py          # all
@@ -16,6 +16,7 @@ from matplotlib.patches import Rectangle
 from matplotlib.ticker import FixedFormatter, FixedLocator, NullFormatter
 
 import peak_counts as pk
+import scattering
 from style import *
 
 
@@ -375,18 +376,33 @@ def fig8():
 
 
 def fig9():
-    """Time between impacts, decay along the chain, spectrum of one mass."""
+    """Time between impacts, decay along the chain, decay against impact speed."""
     f, a = panels('equations', 0)
-    a[2].lines[2].remove()  # rational form, not in the paper
+    a[2].remove()
+    a[2] = f.add_subplot()
+    d = np.load(os.path.join(DATA, 'scattering.npz'))
+    cases = ((0.3, 0.6, '#a37fc9'), (0.3, 1.2, '#4b2a7b'), (1.0, 1.2, '#b8860b'))
+    for eps, w, color in cases:
+        j = int(np.argmin(abs(d['w'] - w)))
+        s = np.geomspace(0.08, 2.6, 400)
+        y = np.array([scattering.decay(w, eps, q)[0] for q in s])
+        a[2].plot(s / w, y, color=color, lw=2.2)
+        a[2].plot(d['s'] / w, d[f'sim{eps}'][:, j], 'o', color=color, mfc='none', ms=5.5, mew=1.2)
+        a[2].plot(s[y.argmax()] / w, y.max(), 'v', color='black', ms=6)
+    a[2].set(xscale='log', yscale='log', xlim=(0.13, 2.2), ylim=(0.006, 1.6))
+    a[2].set_xticks([0.2, 0.5, 1, 2], ['0.2', '0.5', '1', '2'])
+    a[2].xaxis.set_minor_formatter(NullFormatter())
+    a[2].grid(True, color='#e4e4e4')
+    a[2].set_axisbelow(True)
     recol(a[0], {O: TH})
     q = quad(f, a)
     tag(a[0], 'A', 'Time between impacts')
     tag(a[1], 'B', 'Decay per container')
-    tag(a[2], 'C', 'Spectrum of one bouncing mass')
+    tag(a[2], 'C', 'Decay against impact speed')
     lab(a[0], r'Time $\sigma t/D$', 'Probability density')
     lab(a[1], WY, r'Decay $\mathrm{Im}\,\kappa$')
-    lab(a[2], r'Frequency $\omega D/\sigma$', r'$\omega\,\mathrm{Im}\,G$')
-    for x in a:
+    lab(a[2], r'Impact speed $\sigma/(\omega D)$', r'Decay $\mathrm{Im}\,\kappa$')
+    for x in a[:2]:
         x.get_legend().remove()
     hh = lambda t: Line2D([], [], ls='', label=t)
     leg(
@@ -401,12 +417,12 @@ def fig9():
             hh(r'(b)  Theory, colours as above'),
             lin('#666666', 'Kinetic form (12)'),
             lin('#666666', 'Dashpot form (11)', '--', 0.9),
-            hh(r'(c)  Theory'),
-            lin(INK, 'Kinetic form (12)'),
-            lin(G, 'Dashpot form (11)'),
+            hh(r'(c)  Kinetic form (12), circles: simulation'),
+            *(lin(color, rf'$\varepsilon = {eps:g}$, $\omega = {w}\,\omega_0$') for eps, w, color in cases[::-1]),
+            sym('v', 'black', 'Maximum of the theory', True, ms=3.6),
         ],
         loc='center left',
-        fontsize=8.5,
+        fontsize=8,
     )
     finish(f, 9, 4.3)
 

@@ -6,6 +6,9 @@ Run these commands from the repository root, in this order. They need Python 3.1
 pip install numpy scipy matplotlib numba sympy
 python Paper/simulate.py
 python Paper/peak_counts.py | tee Results_Case_Comparison/paper/data/peak_counts.log
+python Paper/struck_chain.py | tee Results_Case_Comparison/paper/data/struck_chain.log
+python Paper/scattering.py | tee Results_Case_Comparison/paper/data/scattering.log
+python Paper/exact_checks.py | tee Results_Case_Comparison/paper/data/exact_checks.log
 python Paper/figures.py
 python Paper/drawings.py
 ```
@@ -18,7 +21,7 @@ Output in `Results_Case_Comparison/paper/`:
 |---|---|
 | `figures/` | `Fig1` to `Fig13` and `FigB1` as PDF and PNG |
 | `raw/` | One log per analysis with the printed numbers, and the figures before restyling |
-| `data/` | Averaged spectra and log of the peak counts |
+| `data/` | Averaged spectra, and the logs of the scripts in this folder that are run directly |
 
 ## Where each result comes from
 
@@ -33,7 +36,10 @@ The analyses are in `Case_Comparison/`, except those marked with *, which are in
 | Fig. 5, Fig. 7, Table 5 (theory against simulation, index) | `theory.py` | `raw/theory.log` |
 | Fig. 6, Table 6 (parametric study, 36 cases) | `law_study.py`, `more_cases.py`* | `raw/law_study.log`, `raw/more_cases.log` |
 | Fig. 8, Table 7 (impact, nonlinearity, dispersion curve) | `three_links.py` | `raw/three_links.log` |
-| Fig. 9, Table 8 (impact times, decay) | `theory_equations.py` | `raw/theory_equations.log` |
+| Fig. 9(a), (b), Table 8 (impact times, decay) | `theory_equations.py` | `raw/theory_equations.log` |
+| Fig. 9(c), Sections 3.7 and 4.4 (strongest decay) | `scattering.py`* | `data/scattering.log` |
+| Sections 2.2 and 4.1 (strong strike, trapped mass) | `struck_chain.py`* | `data/struck_chain.log` |
+| Sections 3.4 to 3.6 and 4.1, Appendix A (tests of the exact statements) | `exact_checks.py`* | `data/exact_checks.log` |
 | Fig. 10, Table 9 (internal springs) | `picked_springs.py` | `raw/picked_springs.log` |
 | Fig. 11, Section 4.6 (weak energy loss) | `theory_equations.py` | `raw/theory_equations.log` |
 | Fig. 12, Table C2 (impact as a spring, trapped masses) | `bouncing_mass.py`* | `raw/bouncing_mass.log` |
