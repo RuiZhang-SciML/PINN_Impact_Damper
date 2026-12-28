@@ -1,11 +1,10 @@
 """
-pinn_ndof_chain_tf2_free_free_no_force.py
--------------------------------------
+pinn_impact_chain_solver.py
+---------------------------
 Standalone TensorFlow 2 PINN for an n-DOF impact-damper chain.
 
-This file is self-contained (does not import pinn_ndof_chain_tf2.py) and keeps
-the same training/prediction utilities, while using a no-external-force ODE
-residual for the free-free initial-velocity scenario:
+Uses a no-external-force ODE residual for the free-free initial-velocity
+scenario:
 
     M x_tt + C x_t + K x = 0
 
@@ -412,43 +411,6 @@ def impact_velocity_update(mx, my, r, xt_minus, yt_minus):
     xt_p  = ((mx - r * my) * xt_m + my * (1.0 + r) * yt_m) / total
     yt_p  = (mx * (1.0 + r) * xt_m + (my - r * mx) * yt_m) / total
     return xt_p, yt_p
-
-
-# ---------------------------------------------------------------------------
-# IC propagation helper
-# ---------------------------------------------------------------------------
-
-def propagate_ics(
-    model,
-    t_impact,
-    x0_post, xt0_post,
-    y0, yt0,
-    hit_dof,
-    mx_list, my_list, r,
-    A_inv_B,
-):
-    """
-    Compute initial conditions for the next segment after an impact event.
-    (Identical to TF1 version.)
-    """
-    t = float(t_impact)
-
-    x0_next  = x0_post.copy()
-    xt0_next = xt0_post.copy()
-
-    y0_next  = y0  + yt0  * t
-    yt0_next = yt0.copy()
-
-    j = hit_dof
-    xt_m = float(xt0_post[0, j])
-    yt_m = float(yt0[j])
-
-    V0 = np.array([[xt_m], [yt_m]])
-    V1 = A_inv_B @ V0
-    xt0_next[0, j] = float(V1[0])
-    yt0_next[j]    = float(V1[1])
-
-    return x0_next, xt0_next, y0_next, yt0_next
 
 
 # ---------------------------------------------------------------------------
