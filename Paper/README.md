@@ -9,6 +9,7 @@ python Paper/peak_counts.py | tee Results_Case_Comparison/paper/data/peak_counts
 python Paper/struck_chain.py | tee Results_Case_Comparison/paper/data/struck_chain.log
 python Paper/scattering.py | tee Results_Case_Comparison/paper/data/scattering.log
 python Paper/exact_checks.py | tee Results_Case_Comparison/paper/data/exact_checks.log
+python Paper/container_springs.py | tee Results_Case_Comparison/paper/data/container_springs.log
 python Paper/figures.py
 python Paper/drawings.py
 ```
@@ -19,7 +20,7 @@ Output in `Results_Case_Comparison/paper/`:
 
 | Folder | Content |
 |---|---|
-| `figures/` | `Fig1` to `Fig13` and `FigB1` as PDF and PNG |
+| `figures/` | `Fig1` to `Fig14` and `FigB1` as PDF and PNG |
 | `raw/` | One log per analysis with the printed numbers, and the figures before restyling |
 | `data/` | Averaged spectra, and the logs of the scripts in this folder that are run directly |
 
@@ -44,6 +45,7 @@ The analyses are in `Case_Comparison/`, except those marked with *, which are in
 | Fig. 11, Section 4.6 (weak energy loss) | `theory_equations.py` | `raw/theory_equations.log` |
 | Fig. 12, Table C2 (impact as a spring, trapped masses) | `bouncing_mass.py`* | `raw/bouncing_mass.log` |
 | Fig. 13 (origin of the nonlinearity) | `nonlinearity_law.py` | `raw/nonlinearity_law.log` |
+| Fig. 14, Section 5.2 (what the average spring means) | `container_springs.py`* | `data/container_springs.log` |
 | Fig. B1, Table B1 (strong energy loss) | `strong_loss.py` | `raw/strong_loss.log` |
 | Appendix C (single internal mass) | `impact_laws.py` | `raw/impact_laws.log` |
 

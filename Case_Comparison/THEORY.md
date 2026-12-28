@@ -454,6 +454,11 @@ each side. That there are never more is computed and simulated, not proved.
 **Two modes with the dashpot.** For motion as `e^{pt}`, (4) gives `p²(p²+Γp+3s²) + Ω²[p² + (Γp+3s²)/(1+ε)] = 0` with `Γ = √(8/π) s`. Both brackets are positive for
 real `p` as `Γ² < 12s²`, so there are two complex pairs. The Routh-Hurwitz condition is `εΓ²Ω⁴/(1+ε)² > 0`, so both decay.
 
+**The impacts are not springs.** `K` is a long-time average. During `10/ω0` the stiffness `m_r⟨ż²⟩/⟨z²⟩` of single containers spreads from 0.29 to 1.94 times (2) at `s = 0.52`,
+and during `10⁴/ω0` from 0.95 to 1.05 (middle two thirds). A container with a trapped mass keeps a much stiffer value. Linear springs in place of the impacts give the position of the
+branches but only thin lines: they share 8 to 64 % of the spectrum of the relative motion with the simulation. The kinetic form (7), which uses free flights and no spring, shares 90 to 96 %
+(`Paper/container_springs.py`).
+
 **What (25) says about the real spectrum.** By (1), `X/ω² = (X+εY)/Ω²`. With (26) this fixes four integrals of the container velocity spectrum `P`:
 `∫P = T`, `∫P/ω² = T/Ω²`, `∫P/ω⁴ = (1+ε)T/Ω⁴`, `∫P/ω⁶ = [(1+ε)²T/Ω² + ε²/3]/Ω⁴`. The roots of (25) are the only pair of lines with the same four integrals (a two-point
 Gauss quadrature). The energy of `P` below `ω₋` is therefore at most the strength of the lower line, and the energy below `ω₊` is at least this strength.

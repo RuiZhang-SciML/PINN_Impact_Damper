@@ -1,7 +1,8 @@
 """
 figures.py
 ----------
-Draws figures 3 to 13 and B1 of the paper from the results of simulate.py, peak_counts.py and scattering.py.
+Draws figures 3 to 14 and B1 of the paper from the results of simulate.py, peak_counts.py, scattering.py and
+container_springs.py.
 Figures 1 and 2 are in drawings.py.
 
     python Paper/figures.py          # all
@@ -580,6 +581,70 @@ def fig13():
     finish(f, 13, 4.8)
 
 
+def fig14():
+    """The spring of a single container, and the spectrum with and without a spring."""
+    d = pk.load('container_springs')
+    f, ax = plt.subplots(2, 2, layout='constrained')
+    a, n = ax[0, 0], np.arange(1, 51)
+    a.axhline(1, color=TH, lw=1.2, zorder=1)
+    a.plot(n, d['short0.52'], 'o', mfc='none', color='grey', ms=2.8, mew=0.7)
+    a.plot(n, d['long0.52'], 'o', color='black', ms=2.4)
+    a.set(yscale='log', ylim=(0.08, 90), xlim=(0, 51))
+    h = [sym('o', 'grey', r'during $10/\omega_0$'), sym('o', 'black', r'during $10^4/\omega_0$', True), lin(TH, 'average spring (5)')]
+    tag(a, 'A')
+    lab(a, 'Container number $n$', 'Stiffness / average')
+    leg(a, h=h, loc='upper right', fontsize=7.5)
+    a = ax[0, 1]
+    a.axhline(1, color=TH, lw=1.2, zorder=1)
+    for s, c in ((0.15, G), (0.52, 'black'), (1.5, B)):
+        for i in (0, 2):
+            a.plot(d['windows'], d[f'band{s}'][:, i], '-', color=c, lw=1.2)
+        a.plot([], [], color=c, lw=1.2, label=f'$s = {s}$')
+    a.set(xscale='log', yscale='log', ylim=(0.2, 3), xlim=(10, 1e4))
+    a.set_yticks([0.25, 0.5, 1, 2], ['0.25', '0.5', '1', '2'])
+    a.yaxis.set_minor_formatter(NullFormatter())
+    tag(a, 'B')
+    lab(a, r'Averaging time $\omega_0 t$', 'Stiffness / average')
+    leg(a, loc='lower right', fontsize=7.5)
+    a = ax[1, 0]
+    a.axhline(1, color=TH, lw=1.2, zorder=1)
+    for v, ls in ((1.5, '--'), (3.5, '-')):
+        for i, c, m in ((0, OR, 'o'), (1, BL, 's')):
+            a.plot(d['time'], d[f'strike{v}'][i], ls=ls, marker=m, ms=2.2, color=c, lw=1.1)
+    a.set(xscale='log', yscale='log', ylim=(0.07, 6e3), xlim=(12, 3000))
+    a.set_yticks([0.1, 1, 10, 100])
+    h = [
+        lin(OR, 'container 1'),
+        lin(BL, 'containers 11 to 50'),
+        lin('#666666', r'strike $\alpha = 1.5$', '--', 1.1),
+        lin('#666666', r'strike $\alpha = 3.5$', '-', 1.1),
+    ]
+    tag(a, 'C')
+    lab(a, r'Time after the strike $\omega_0 t$', 'Stiffness / average')
+    leg(a, h=h, loc='upper right', fontsize=7.5)
+    a, w, j = ax[1, 1], d['w'], 30
+    density = lambda S, k: pk.smooth(S[:, j], k) / S[:, j].sum() / w[1]
+    a.plot(w, density(d['same'], 3), color=TH, lw=0.9)
+    a.plot(w, density(d['own'], 9), color='#b8860b', lw=1.1)
+    a.plot(w[::5], density(d['real'], 9)[::5], 'o', mfc='none', color='black', ms=2.4, mew=0.6)
+    a.plot(w, density(d['flights'], 9), color='#7b4fb0', lw=1.3)
+    a.set(yscale='log', ylim=(3e-3, 4e3), xlim=(0, 3))
+    a.set_yticks([0.01, 0.1, 1, 10])
+    h = [
+        sym('o', 'black', 'real impacts'),
+        lin('#7b4fb0', 'free flights (12), no spring'),
+        lin(TH, 'one spring for all'),
+        lin('#b8860b', 'own spring in each container'),
+    ]
+    tag(a, 'D')
+    lab(a, WY, 'Spectrum of relative motion')
+    leg(a, h=h, loc='upper right', fontsize=7.5)
+    for a in ax.flat:
+        a.grid(True, color='#e4e4e4')
+        a.set_axisbelow(True)
+    finish(f, 14, 4.6)
+
+
 def figB1():
     """Strong energy loss."""
     f = load('strong_loss')
@@ -612,5 +677,5 @@ def figB1():
 
 
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', 'B1']:
+    for name in sys.argv[1:] or ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'B1']:
         globals()['fig' + name]()
