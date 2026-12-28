@@ -142,6 +142,7 @@ python Paper/struck_chain.py   # strong strikes and the trapped mass, 1 minute
 python Paper/scattering.py     # impact speed of the strongest decay, 1 minute
 python Paper/exact_checks.py   # tests of the exact statements, 1 minute
 python Paper/container_springs.py  # the average spring in each container (Fig. 14), 1 minute
+python Paper/free_flights.py   # main theory without a spring in 36 cases (Table 6), 1 minute
 python Paper/figures.py        # figures 3 to 14 and B1
 python Paper/drawings.py       # figures 1 and 2
 ```

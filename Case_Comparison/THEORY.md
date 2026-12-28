@@ -11,6 +11,9 @@ Checks: `theory.py` (`N = 50`). Longer background: `ANALYSIS.md`.
 | `Ω(κ) = 2ω0 sin(κ/2)` | chain without internal masses |
 | `σ, s = σ/(Dω0)` | rms relative speed, and in dimensionless form |
 
+The paper presents the kinetic formula (section 5), which contains no spring, as its main theory. The average spring of
+section 2 is a shortcut to the explicit equation (5). Tests of both against 36 cases: `Paper/free_flights.py`.
+
 "Equal sharing" means that every quadratic part of the energy has the mean `T/2`, with `T = m_rσ²`. After a strike
 `α = v0/(Dω0)` on container 1, `s ≃ (α/√N)√((1+ε)/(3ε))`, within 3 % for `ε` = 0.3 and 1 and `α ≤ 2`. Stronger strikes can trap internal mass 1 (section 8).
 

@@ -1,8 +1,8 @@
 """
 figures.py
 ----------
-Draws figures 3 to 14 and B1 of the paper from the results of simulate.py, peak_counts.py, scattering.py and
-container_springs.py.
+Draws figures 3 to 14 and B1 of the paper from the results of simulate.py, peak_counts.py, scattering.py,
+container_springs.py and free_flights.py.
 Figures 1 and 2 are in drawings.py.
 
     python Paper/figures.py          # all
@@ -94,7 +94,7 @@ def fig3():
             sym('o', G, 'Container', True, 2.8),
             sym('s', OR, 'Upper branch'),
             sym('^', BL, 'Lower branch'),
-            lin(TH, 'Equation (10)'),
+            lin(TH, 'Equation (13)'),
             lin(INK, 'No internal mass', '--', 0.9),
             lin(INK, 'Locked mass', ':', 1),
         ],
@@ -127,7 +127,7 @@ def fig4():
         mfc='none',
         mew=0.6,
     )
-    a.plot(w, level(p, p.max()), color=TH, lw=1.2)
+    a.plot(w, level(p, p.max()), color=FF, lw=1.2)
     a.axvline(locked, color='grey', ls=':', lw=0.8)
     a.set_yticks([0, -20, -40, -60])
     tag(a, 'A', 'Container motion')
@@ -147,7 +147,7 @@ def fig4():
         mew=0.7,
         color='#2ca02c',
     )
-    a.plot(w, level(r, r.max()), color=TH, lw=1.2)
+    a.plot(w, level(r, r.max()), color=FF, lw=1.2)
     a.axvline(locked, color='grey', ls=':', lw=0.8)
     tag(a, 'B', 'Relative motion')
     lab(a, WY)
@@ -185,7 +185,7 @@ def fig4():
         [
             sym('o', INK, 'simulation'),
             sym('x', '#2ca02c', 'from container motion by (4)'),
-            lin(TH, 'theory (12)'),
+            lin(FF, 'kinetic form (8)'),
             lin('grey', 'locked-mass line (a, b); $q\\pi w/(2D)$ (c)', ':', 0.9),
         ],
         2,
@@ -199,7 +199,7 @@ def fig5():
     a = np.array(f.axes[:6]).reshape(2, 3)
     strip(a[0])
     for x in a.flat:
-        recol(x, {O: TH})
+        recol(x, {O: TH, B: FF})
     for x in a[1]:
         x.set_title('')
         lab(x, r'Frequency $\omega/\omega_0$')
@@ -213,9 +213,9 @@ def fig5():
             sym('s', INK, 'Simulation, upper'),
             sym('^', INK, 'Simulation, lower'),
             Line2D([], [], color=INK, lw=2, alpha=0.5, label='Simulated spectrum'),
-            lin(TH, 'Branch equation (10)'),
-            lin(G, 'Spring and dashpot (11)'),
-            lin(B, 'Kinetic form (12)'),
+            lin(FF, 'Kinetic form (8)'),
+            lin(G, 'Spring and dashpot (14)'),
+            lin(TH, 'Branch equation (13)'),
         ],
         3,
     )
@@ -223,32 +223,45 @@ def fig5():
 
 
 def fig6():
-    """Parametric study of the branch equation."""
+    """Parametric study: free flights without a spring and the branch equation."""
     f = load('law')
     a = f.axes
-    keep = [a[0], a[2], a[3], a[5]]
-    cb = [x for x in a if x not in a[:6]][0]
-    im = a[3].images[0]
-    cb.remove()
-    f.delaxes(a[1])
-    f.delaxes(a[4])
+    keep = [a[0], a[2], None, a[5]]
+    for x in f.axes:
+        if x not in keep:
+            f.delaxes(x)
     gs = f.add_gridspec(2, 2)
     for x, g in zip(keep, gs):
-        x.set_subplotspec(g)
-    im.set_cmap('inferno_r')
-    c = f.colorbar(im, ax=keep[2], fraction=0.07, pad=0.02)
-    c.set_label('Larger error (%)')
+        if x is not None:
+            x.set_subplotspec(g)
+    d = np.load(os.path.join(DATA, 'free_flights.npz'))
+    maps = gs[2].subgridspec(2, 1)
+    keep[2] = f.add_subplot(maps[0])
+    second = f.add_subplot(maps[1])
+    for x, form, name in ((keep[2], 0, 'kinetic form (8)'), (second, 2, 'branch equation (13)')):
+        v = d['result'][:, :, form, 1]
+        im = x.imshow(v, origin='lower', aspect='auto', cmap='inferno_r', vmin=0, vmax=40)
+        for i in range(v.shape[0]):
+            for j in range(v.shape[1]):
+                x.text(j, i, f'{v[i, j]:.0f}', ha='center', va='center', color='white' if v[i, j] > 20 else 'black', fontsize=7.5)
+        x.set_yticks(range(4), [f'{e:g}' for e in d['eps']])
+        x.set_xticks(range(9), [f'{s:g}' for s in d['s']] if form else [])
+        x.text(0.5, 1.03, name, transform=x.transAxes, ha='center', va='bottom', fontsize=8)
+        x.grid(False)
+    lab(second, 'Speed $s$', r'Mass ratio $\varepsilon$')
+    second.yaxis.set_label_coords(-0.12, 1.1)
+    c = f.colorbar(im, ax=[keep[2], second], fraction=0.05, pad=0.02)
+    c.set_label('Error of the broad branch (%)')
     c.outline.set_linewidth(0.5)
     tag(keep[0], 'A', r'Both branches, $\varepsilon = 0.3$')
     tag(keep[1], 'B', 'Product of the two branches')
-    tag(keep[2], 'C', 'Median error (%), sharp / broad')
+    tag(keep[2], 'C')
     tag(keep[3], 'D', r'Sensitivity, $\varepsilon = s = 0.5$')
     lab(keep[0], r'$\sqrt{3}\,s/\Omega$', r'Frequency $\omega/\Omega$')
     lab(keep[1], r'$\sqrt{3}\,s\,\Omega/\sqrt{1+\varepsilon}$', r'$\omega_+\,\omega_-$')
-    lab(keep[2], 'Speed $s$', r'Mass ratio $\varepsilon$')
     lab(keep[3], 'Parameter', r'% change of $\omega$ per 1 %')
     n = {
-        'Law': 'Equation (10)',
+        'Law': 'Equation (13)',
         'Exact separating line': 'Locked mass',
         **{f's = {q}': f'$s = {q}$' for q in ('0.1', '0.2', '0.4', '0.8', '1.5', '3')},
         **{f'ε = {q}': rf'$\varepsilon = {q}$' for q in ('0.1', '0.3', '1', '3')},
@@ -256,9 +269,6 @@ def fig6():
     keep[0].set_ylim(0.007, 60)
     leg(keep[0], n, loc='lower right', ncols=2, labelspacing=0.2, columnspacing=0.7, handlelength=1.2)
     leg(keep[1], n, loc='upper left')
-    for t in keep[2].texts:
-        t.set_fontsize(8)
-        t.set_text(t.get_text().replace(' / ', '/'))
     keep[3].set_xticks(range(5), ['$k$', '$m$', r'$\mu$', '$D$', 'Energy'])
     keep[3].set_ylim(-2.05, 0.75)
     recol(keep[3], {O: BL, B: OR})
@@ -272,8 +282,8 @@ def fig6():
     leg(
         keep[3],
         h=[
-            Rectangle((0, 0), 1, 1, fc=C[0], label='(10), lower'),
-            Rectangle((0, 0), 1, 1, fc=C[5], label='(10), upper'),
+            Rectangle((0, 0), 1, 1, fc=C[0], label='(13), lower'),
+            Rectangle((0, 0), 1, 1, fc=C[5], label='(13), upper'),
             sym('o', mk[0], 'Simulation, lower'),
             sym('o', mk[1], 'Simulation, upper'),
         ],
@@ -295,17 +305,25 @@ def fig7():
         lab(x, KX)
         x.get_legend() and x.get_legend().remove()
     lab(a[0], None, r'Nonlinearity index $n$')
+    d = np.load(os.path.join(DATA, 'free_flights_index.npz'))
+    for x, s in zip(a, (0.15, 0.52, 1.5)):
+        for i, color in enumerate((BL, OR)):
+            x.lines[i].set(ls='--', lw=1.4)
+            x.plot(d['kappa'], d[f'n{s}'][:, i], color=color, lw=2.2)
+        x.set_ylim(-0.06, 0.7)
     figleg(
         f,
         [
-            lin(BL, 'Lower branch, (15)'),
-            lin(OR, 'Upper branch, (15)'),
+            lin(BL, 'Lower, kinetic form (8)'),
+            lin(OR, 'Upper, kinetic form (8)'),
+            lin(BL, 'Lower, average spring (19)', '--', 1),
+            lin(OR, 'Upper, average spring (19)', '--', 1),
             sym('^', BL, 'Lower, simulation'),
             sym('s', OR, 'Upper, simulation'),
         ],
-        4,
+        3,
     )
-    finish(f, 7, 2.35)
+    finish(f, 7, 2.55)
 
 
 def fig8():
@@ -340,8 +358,8 @@ def fig8():
     leg(
         a[1],
         {
-            'Law, lower branch': '(15), lower',
-            'Law, upper branch': '(15), upper',
+            'Law, lower branch': '(19), lower',
+            'Law, upper branch': '(19), upper',
             **{
                 t: re.sub(r'.*s = ([\d.]+)', r'$s = \1$', t)
                 for t in a[1].get_legend_handles_labels()[1]
@@ -355,9 +373,9 @@ def fig8():
         a[2],
         h=[
             lin(INK, 'Exact reading'),
-            sym('o', INK, r'(10), $\varepsilon = 0.3$'),
-            sym('s', INK, r'(10), $\varepsilon = 1$'),
-            sym('o', INK, r'Kinetic form (12)', True),
+            sym('o', INK, r'(13), $\varepsilon = 0.3$'),
+            sym('s', INK, r'(13), $\varepsilon = 1$'),
+            sym('o', INK, r'Kinetic form (8)', True),
         ],
         loc='lower right',
     )
@@ -395,7 +413,7 @@ def fig9():
     a[2].xaxis.set_minor_formatter(NullFormatter())
     a[2].grid(True, color='#e4e4e4')
     a[2].set_axisbelow(True)
-    recol(a[0], {O: TH})
+    recol(a[0], {O: FF})
     q = quad(f, a)
     tag(a[0], 'A', 'Time between impacts')
     tag(a[1], 'B', 'Decay per container')
@@ -414,11 +432,11 @@ def fig9():
             lin(INK, '$s = 0.52$'),
             lin(B, '$s = 1.5$'),
             hh(r'(a)  Theory'),
-            lin(TH, 'Equation (8)'),
+            lin(FF, 'Equation (6)'),
             hh(r'(b)  Theory, colours as above'),
-            lin('#666666', 'Kinetic form (12)'),
-            lin('#666666', 'Dashpot form (11)', '--', 0.9),
-            hh(r'(c)  Kinetic form (12), circles: simulation'),
+            lin('#666666', 'Kinetic form (8)'),
+            lin('#666666', 'Dashpot form (14)', '--', 0.9),
+            hh(r'(c)  Kinetic form (8), circles: simulation'),
             *(lin(color, rf'$\varepsilon = {eps:g}$, $\omega = {w}\,\omega_0$') for eps, w, color in cases[::-1]),
             sym('v', 'black', 'Maximum of the theory', True, ms=3.6),
         ],
@@ -471,11 +489,11 @@ def fig11():
         h=[
             hh(r'(a)'),
             sym('o', INK, 'Simulation'),
-            lin(TH, 'Equation (20)'),
-            hh(r'(b)  Symbols: simulation, dotted: (21)'),
+            lin(TH, 'Equation (22)'),
+            hh(r'(b)  Symbols: simulation, dotted: (23)'),
         ]
         + [lin(x, rf'$\kappa = {k}\,\pi$') for x, k in zip(c, kp)]
-        + [hh(r'(c)  Symbols: simulation, lines: (10)')]
+        + [hh(r'(c)  Symbols: simulation, lines: (13)')]
         + [lin(x, rf'$\omega_0 t = {t}$, $s = {s}$') for x, (t, s) in zip(d, tm)],
         loc='center left',
         fontsize=8.5,
@@ -502,7 +520,6 @@ def fig12():
         {
             'Simulation, s = 0.3': 'Simulation, $s = 0.3$',
             'Simulation, s = 0.8': 'Simulation, $s = 0.8$',
-            'Linear spring (5)': 'Linear spring (5)',
         },
         loc='lower right',
     )
@@ -510,8 +527,8 @@ def fig12():
     leg(
         a[1],
         {
-            'All masses with one speed, w = 1': 'One common speed, (24)',
-            'Gaussian speeds, s = 1': 'Gaussian speeds, (12)',
+            'All masses with one speed, w = 1': 'One common speed, (7)',
+            'Gaussian speeds, s = 1': 'Gaussian speeds, (8)',
         },
         loc='upper right',
     )
@@ -561,9 +578,9 @@ def fig13():
     leg(
         a[2],
         {
-            'Exact mean law': 'Equation (22)',
-            'Linear term 3q': 'Linear term of (23)',
-            'Up to q⁵': r'(23) up to $\rho^5$',
+            'Exact mean law': 'Equation (24)',
+            'Linear term 3q': 'Linear term of (25)',
+            'Up to q⁵': r'(25) up to $\rho^5$',
             'Simulation, s = 0.3': 'Simulation, $s = 0.3$',
             'Simulation, s = 0.8': 'Simulation, $s = 0.8$',
         },
@@ -590,7 +607,7 @@ def fig14():
     a.plot(n, d['short0.52'], 'o', mfc='none', color='grey', ms=2.8, mew=0.7)
     a.plot(n, d['long0.52'], 'o', color='black', ms=2.4)
     a.set(yscale='log', ylim=(0.08, 90), xlim=(0, 51))
-    h = [sym('o', 'grey', r'during $10/\omega_0$'), sym('o', 'black', r'during $10^4/\omega_0$', True), lin(TH, 'average spring (5)')]
+    h = [sym('o', 'grey', r'during $10/\omega_0$'), sym('o', 'black', r'during $10^4/\omega_0$', True), lin(TH, 'average spring (11)')]
     tag(a, 'A')
     lab(a, 'Container number $n$', 'Stiffness / average')
     leg(a, h=h, loc='upper right', fontsize=7.5)
@@ -627,12 +644,12 @@ def fig14():
     a.plot(w, density(d['same'], 3), color=TH, lw=0.9)
     a.plot(w, density(d['own'], 9), color='#b8860b', lw=1.1)
     a.plot(w[::5], density(d['real'], 9)[::5], 'o', mfc='none', color='black', ms=2.4, mew=0.6)
-    a.plot(w, density(d['flights'], 9), color='#7b4fb0', lw=1.3)
+    a.plot(w, density(d['flights'], 9), color=FF, lw=1.3)
     a.set(yscale='log', ylim=(3e-3, 4e3), xlim=(0, 3))
     a.set_yticks([0.01, 0.1, 1, 10])
     h = [
         sym('o', 'black', 'real impacts'),
-        lin('#7b4fb0', 'free flights (12), no spring'),
+        lin(FF, 'free flights (8), no spring'),
         lin(TH, 'one spring for all'),
         lin('#b8860b', 'own spring in each container'),
     ]
@@ -665,7 +682,7 @@ def figB1():
         h, l = x.get_legend_handles_labels()
         h = [lin(q.get_color(), M(t)) for q, t in zip(h, l)]
         if i == 0:
-            h += [lin('#666666', '(B4)'), lin('#666666', '(20)', ':')]
+            h += [lin('#666666', '(B4)'), lin('#666666', '(22)', ':')]
         leg(
             x,
             h=h,

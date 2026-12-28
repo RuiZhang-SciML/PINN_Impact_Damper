@@ -10,6 +10,7 @@ python Paper/struck_chain.py | tee Results_Case_Comparison/paper/data/struck_cha
 python Paper/scattering.py | tee Results_Case_Comparison/paper/data/scattering.log
 python Paper/exact_checks.py | tee Results_Case_Comparison/paper/data/exact_checks.log
 python Paper/container_springs.py | tee Results_Case_Comparison/paper/data/container_springs.log
+python Paper/free_flights.py | tee Results_Case_Comparison/paper/data/free_flights.log
 python Paper/figures.py
 python Paper/drawings.py
 ```
@@ -24,6 +25,12 @@ Output in `Results_Case_Comparison/paper/`:
 | `raw/` | One log per analysis with the printed numbers, and the figures before restyling |
 | `data/` | Averaged spectra, and the logs of the scripts in this folder that are run directly |
 
+## The theory in one paragraph
+
+The main theory uses no spring. The internal masses fly freely between the walls with many different speeds, equation (8)
+of the paper. Together with the exact relation (4) this gives the spectrum (10), whose peaks are the branches. The average
+spring (11) is a shortcut that gives the explicit branch equation (13).
+
 ## Where each result comes from
 
 The analyses are in `Case_Comparison/`, except those marked with *, which are in this folder.
@@ -33,9 +40,11 @@ The analyses are in `Case_Comparison/`, except those marked with *, which are in
 | Fig. 1 (model) | `drawings.py`* | |
 | Fig. 2 (approach) | `drawings.py`*, `picked_curve.py` | |
 | Fig. 3 (picked branches) | `picked_curve.py` | `raw/picked_curve.log` |
-| Fig. 4, Table 4, Sections 3.6 and 4.1 (number of peaks) | `peak_counts.py`* | `data/peak_counts.log` |
-| Fig. 5, Fig. 7, Table 5 (theory against simulation, index) | `theory.py` | `raw/theory.log` |
-| Fig. 6, Table 6 (parametric study, 36 cases) | `law_study.py`, `more_cases.py`* | `raw/law_study.log`, `raw/more_cases.log` |
+| Fig. 4, Table 4, Sections 3.5 and 4.1 (number of peaks) | `peak_counts.py`* | `data/peak_counts.log` |
+| Fig. 5, Fig. 7, Table 5 (theory against simulation, index) | `theory.py`; index of the main theory: `free_flights.py`* | `raw/theory.log`, `data/free_flights.log` |
+| Fig. 6(a), (b), (d) (parametric study) | `law_study.py`, `more_cases.py`* | `raw/law_study.log`, `raw/more_cases.log` |
+| Fig. 6(c), Table 6 (main theory in 36 cases) | `free_flights.py`* | `data/free_flights.log` |
+| Section 4.5 (whole spectra with linear and nonlinear springs) | `free_flights.py`* | `data/free_flights.log` |
 | Fig. 8, Table 7 (impact, nonlinearity, dispersion curve) | `three_links.py` | `raw/three_links.log` |
 | Fig. 9(a), (b), Table 8 (impact times, decay) | `theory_equations.py` | `raw/theory_equations.log` |
 | Fig. 9(c), Sections 3.7 and 4.4 (strongest decay) | `scattering.py`* | `data/scattering.log` |

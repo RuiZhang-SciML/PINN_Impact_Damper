@@ -24,7 +24,7 @@ ROWS = 4096
 
 
 def branches(bare, eps, s):
-    """Both roots of the branch equation (10)."""
+    """Both roots of the branch equation (13)."""
     b = bare**2 + 3 * s**2
     root = np.sqrt(b**2 - 12 * s**2 * bare**2 / (1 + eps))
     return np.sqrt((b - root) / 2), np.sqrt((b + root) / 2)

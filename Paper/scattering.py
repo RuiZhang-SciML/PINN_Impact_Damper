@@ -2,7 +2,7 @@
 scattering.py
 -------------
 At which impact speed do elastic impacts take a wave out of its ordered motion most strongly? (Sections 3.7 and 4.4,
-Fig. 9(c).) The decay per container Im(kappa) at fixed frequency is computed from equation (13) with the kinetic form
+Fig. 9(c).) The decay per container Im(kappa) at fixed frequency is computed from equation (15) with the kinetic form
 and measured in simulations of 50 containers.
 
     python Paper/scattering.py      # about 1 minute on 4 cores
@@ -25,7 +25,7 @@ SEEDS, STARTS = 8, 4
 
 
 def decay(w, eps, s):
-    """Im(kappa) from equation (13) with the kinetic form (12)."""
+    """Im(kappa) from equation (15) with the kinetic form (8)."""
     return te.wave(np.atleast_1d(w), eps, te.kinetic(np.atleast_1d(w), s)).imag
 
 

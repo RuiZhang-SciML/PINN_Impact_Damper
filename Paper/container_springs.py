@@ -8,7 +8,7 @@ m_r <zdot^2> / <z^2> over a time window.
   A. equal      chains with equal energy sharing: spread of the 50 stiffnesses against the length of the window
   B. strike     strike on container 1: stiffness of container 1 and of the others against time
   C. replaced   the impacts replaced by linear springs, all equal or as measured in each container during a window
-                and then kept: position and width of the branches against the real impacts. The kinetic form (12),
+                and then kept: position and width of the branches against the real impacts. The kinetic form (8),
                 which uses free flights between the walls and no spring, is compared in the same way.
   D. overlap    common part of the whole spectrum with the real impacts, for the kinetic form and for the equal springs
 
@@ -71,7 +71,7 @@ def strike(job):
 
 
 def ratio(z2, w2, size):
-    """Stiffness of each container over windows of `size` blocks, divided by the average stiffness of equation (5)."""
+    """Stiffness of each container over windows of `size` blocks, divided by the average stiffness of equation (11)."""
     n = z2.shape[1] // size
     z2, w2 = (q[:, : n * size].reshape(len(q), n, size, N).mean(2) for q in (z2, w2))
     return w2 / z2 / (3 * w2.mean((1, 2), keepdims=True))
@@ -111,7 +111,7 @@ def branches(R, w, line):
 
 
 def flights(w, s, eps=EPS):
-    """Relative motion from the kinetic form (12)."""
+    """Relative motion from the kinetic form (8)."""
     return np.array([pk.blurred(w, max(q, 1e-3), eps, s)[1] for q in O]).T
 
 
@@ -135,7 +135,7 @@ def main():
         h = list(pool.map(strike, [(v, q) for v in STRIKES for q in range(RUNS)]))
         chain = dict(pk.load('chain'))
         w = chain['w']
-        print(f'A. Stiffness of single containers / equation (5), eps={EPS}, {RUNS} runs: range of the middle two thirds')
+        print(f'A. Stiffness of single containers / equation (11), eps={EPS}, {RUNS} runs: range of the middle two thirds')
         for i, s in enumerate(SPEEDS):
             z2, w2 = (np.array([q[j] for q in r[RUNS * i : RUNS * (i + 1)]]) for j in (0, 1))
             band = np.array([np.percentile(ratio(z2, w2, size), (16, 50, 84)) for size in WINDOWS])
@@ -145,7 +145,7 @@ def main():
                 print(f'   s={s}, window {10 * size:5d} ({hits:6.1f} impacts): {q[0]:.2f} to {q[2]:.2f}, median {q[1]:.2f}')
             k = w2.mean((0, 1)) / z2.mean((0, 1)) / (3 * w2.mean())
             print(f'   s={s}, all runs together: ends {k[0]:.2f} and {k[-1]:.2f}, middle {k[5:45].mean():.2f}, spread {k.std():.3f}')
-        print('B. After a strike on container 1: stiffness / equation (5) with the speed of equation (3)')
+        print('B. After a strike on container 1: stiffness / equation (11) with the speed of equation (3)')
         edges = np.array([0, 3, 5, 10, 20, 30, 60, 100, 200, 300])
         keep['time'] = 5 * (edges[1:] + edges[:-1])
         for i, v in enumerate(STRIKES):

@@ -1,7 +1,7 @@
 """
 more_cases.py
 -------------
-Twelve further cases of the parametric study in law_study.py (s = 0.5, 0.6 and 1.1), for Table 6 of the paper.
+Twelve further cases of the parametric study in law_study.py (s = 0.5, 0.6 and 1.1).
 Prints median errors in percent.
 """
 
