@@ -358,3 +358,8 @@ Example download to your Windows Downloads folder:
 ```powershell
 scp -r zharui@euler.ethz.ch:~/PINN_Impact_Damper/Results_free_free_100s C:/Users/zharui/Downloads/
 ```
+
+## Licence
+
+The code is available under the MIT licence, see [`LICENSE`](LICENSE). The licence does not cover the documents in `References/`, which
+belong to their authors.
