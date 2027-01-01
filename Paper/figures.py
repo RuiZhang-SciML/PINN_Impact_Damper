@@ -104,8 +104,9 @@ def fig3():
 
 
 def fig4():
-    """Number of branches: container motion, relative motion, very light internal masses."""
+    """Number of branches: one wave, very light internal masses, and the conditions for one, two and more peaks."""
     d, light = pk.load('chain'), pk.load('light')
+    chart, seen, spread = (pk.load('branch_' + n) for n in ('map', 'window', 'spread'))
     w, eps, s, j = d['w'], 0.3, 0.15, 17
     Om = d['O'][j]
     locked = Om / np.sqrt(1 + eps)
@@ -114,7 +115,8 @@ def fig4():
     H = pk.exact_ratio(w, Om, eps)
     smooth = lambda S: pk.smooth(S, 3)
     level = lambda S, top: 10 * np.log10(np.maximum(S / top, 1e-9))
-    f, ax = plt.subplots(1, 3, layout='constrained')
+    f, grid = plt.subplots(2, 3, layout='constrained')
+    ax = grid[0]
     k = (w > 0.05) & (w < 1.75)
     a = ax[0]
     a.plot(
@@ -180,17 +182,58 @@ def fig4():
         edgecolor='#cccccc',
         fancybox=True,
     ).set_zorder(9)
+    a = grid[1, 0]
+    a.contourf(chart['r'], chart['eps'], chart['depth'], [2, 1e3], colors=['#e3d9f0'])
+    a.contour(chart['r'], chart['eps'], chart['depth'], [2], colors=FF, linewidths=1.2)
+    q = chart['sim'][chart['sim'][:, 1] > 0.1]
+    for two, face in ((False, 'white'), (True, INK)):
+        z = q[(q[:, 2] >= 2) == two]
+        z = z if two else np.concatenate([z[z[:, 0] == e][::3] for e in np.unique(z[:, 0])])
+        a.plot(z[:, 1], z[:, 0], ls='', marker='o', ms=2.6, color=INK, mfc=face, mew=0.5)
+    a.set_xscale('log')
+    a.set_yscale('log')
+    a.set_xlim(0.1, 12)
+    a.set_ylim(0.06, 9)
+    a.set_xticks([0.1, 1, 10], ['0.1', '1', '10'])
+    a.set_yticks([0.1, 1], ['0.1', '1'])
+    a.text(0.13, 2.9, 'two peaks', fontsize=7.5, color=FF)
+    a.text(2.6, 0.155, 'one peak', fontsize=7.5)
+    tag(a, 'D', '')
+    lab(a, r'$\Omega/s$', r'Mass ratio $\varepsilon$')
+    a = grid[1, 1]
+    z, kappa = seen['rows'], np.linspace(0.02, 0.4, 100)
+    for (e, s), c, m in zip(((0.3, 0.3), (0.3, 0.6), (1, 0.3), (1, 0.6)), (BL, 'black', '#2ca02c', OR), 'os^D'):
+        x = z[(z[:, 0] == e) & (z[:, 1] == s)]
+        line = 2 * np.sin(np.pi * kappa / 2) / np.sqrt(1 + e)
+        a.plot(0.5 * 2 * np.pi * 6 * s**2 / (e * line**3), kappa, color=c, lw=1)
+        a.plot(x[:, 2], x[:, 3] / 50, ls='', marker=m, ms=3, color=c, mfc='none', mew=0.8, label=f'{e:g}, {s:g}')
+    a.set_xscale('log')
+    a.set_xlim(60, 3000)
+    a.set_ylim(0, 0.34)
+    a.legend(title=r'$\varepsilon,\,s$', title_fontsize=7.5, fontsize=7, loc='upper right', ncols=2, handlelength=0.8,
+             labelspacing=0.2, borderpad=0.25, handletextpad=0.3, columnspacing=0.6, frameon=True, framealpha=1, edgecolor='#cccccc')
+    tag(a, 'E', '')
+    lab(a, r'Record length $\omega_0T_w$', r'Wave $\kappa/\pi$')
+    a = grid[1, 2]
+    z = spread['rows']
+    a.plot(spread['kurt'], spread['dips'], color=FF, lw=1.2)
+    a.plot(3 - 2 / (1 + z[:, 0] ** 2) ** 2, z[:, 2], ls='', marker='o', ms=3, color=INK, mfc='none', mew=0.7)
+    a.axhline(2, color='grey', ls='--', lw=0.8)
+    a.set_xlim(1, 3.05)
+    a.set_ylim(0, 20)
+    tag(a, 'F', '')
+    lab(a, 'Kurtosis of the speed', 'Dip (dB)')
     figleg(
         f,
         [
             sym('o', INK, 'simulation'),
             sym('x', '#2ca02c', 'from container motion by (4)'),
-            lin(FF, 'kinetic form (8)'),
+            lin(FF, 'theory'),
             lin('grey', 'locked-mass line (a, b); $q\\pi w/(2D)$ (c)', ':', 0.9),
         ],
         2,
     )
-    finish(f, 4, 2.5, thinning=False)
+    finish(f, 4, 4.4, thinning=False)
 
 
 def fig5():

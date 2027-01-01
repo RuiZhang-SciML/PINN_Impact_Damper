@@ -137,7 +137,7 @@ Results go to `linear_check/`, `single_container/` and `distribution_N100/` in
 
 ```bash
 python Paper/simulate.py       # simulations, about 9 minutes on 4 cores
-python Paper/peak_counts.py    # number of branches and visible peaks (Table 4), 1 minute
+python Paper/peak_counts.py    # number of branches and visible peaks, 1 minute
 python Paper/struck_chain.py   # strong strikes and the trapped mass, 1 minute
 python Paper/scattering.py     # impact speed of the strongest decay, 1 minute
 python Paper/exact_checks.py   # tests of the exact statements, 1 minute
@@ -146,6 +146,7 @@ python Paper/free_flights.py   # main theory without a spring in 36 cases (Table
 python Paper/short_chains.py   # chains of 2, 4, 10 and 50 containers (Section 6), 15 seconds
 python Paper/chain_ends.py     # other chain ends and strike positions (Table 7), 3 minutes
 python Paper/more_peaks.py     # when a third peak appears (Appendix A), 1 minute
+python Paper/branch_conditions.py  # conditions for one, two and more branches (Table 4), 4 minutes
 python Paper/energy_sharing.py # why the energy is shared equally (Appendix D), 1 minute
 python Paper/figures.py        # figures 3 to 14, B1 and D2
 python Paper/drawings.py       # figures 1 and 2
