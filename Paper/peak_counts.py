@@ -1,10 +1,10 @@
 """
 peak_counts.py
 --------------
-How many peaks do the container motion and the relative motion show? (Sections 3.5 and 4.1, Table 4, Fig. 4.)
+How many peaks do the container motion and the relative motion show? (Sections 3.5 and 4.1, Fig. 4(a)-(c))
 
   A. theory      equation (10) with the kinetic form (8) for 3125 cases: five mass ratios, 25 speeds, 25 waves
-  B. chain       theory against simulation for 49 waves, counted in the same way (Table 4); test of equation (4)
+  B. chain       theory against simulation for 49 waves, counted in the same way; test of equation (4)
   C. starts      number of peaks with 48 to 192 random starts: are third maxima real?
   D. light mass  masses with one common speed against Gaussian speeds, eps = 0.001 and 0.3
 

@@ -14,6 +14,7 @@ python Paper/free_flights.py | tee Results_Case_Comparison/paper/data/free_fligh
 python Paper/short_chains.py | tee Results_Case_Comparison/paper/data/short_chains.log
 python Paper/chain_ends.py | tee Results_Case_Comparison/paper/data/chain_ends.log
 python Paper/more_peaks.py | tee Results_Case_Comparison/paper/data/more_peaks.log
+python Paper/branch_conditions.py | tee Results_Case_Comparison/paper/data/branch_conditions.log
 python Paper/energy_sharing.py | tee Results_Case_Comparison/paper/data/energy_sharing.log
 python Paper/figures.py
 python Paper/drawings.py
@@ -44,7 +45,8 @@ The analyses are in `Case_Comparison/`, except those marked with *, which are in
 | Fig. 1 (model) | `drawings.py`* | |
 | Fig. 2 (approach) | `drawings.py`*, `picked_curve.py` | |
 | Fig. 3 (picked branches) | `picked_curve.py` | `raw/picked_curve.log` |
-| Fig. 4, Table 4, Sections 3.5 and 4.1 (number of peaks) | `peak_counts.py`* | `data/peak_counts.log` |
+| Fig. 4(a)-(c), Sections 3.5 and 4.1 (number of peaks) | `peak_counts.py`* | `data/peak_counts.log` |
+| Fig. 4(d)-(f), Table 4, Sections 3.5 and 4.1 (conditions for one, two and more peaks) | `branch_conditions.py`* | `data/branch_conditions.log` |
 | Fig. 5, Fig. 7, Table 5 (theory against simulation, index) | `theory.py`; index of the main theory: `free_flights.py`* | `raw/theory.log`, `data/free_flights.log` |
 | Fig. 6(a), (b), (d) (parametric study) | `law_study.py`, `more_cases.py`* | `raw/law_study.log`, `raw/more_cases.log` |
 | Fig. 6(c), Table 6 (main theory in 36 cases) | `free_flights.py`* | `data/free_flights.log` |
