@@ -13,6 +13,8 @@ python Paper/container_springs.py | tee Results_Case_Comparison/paper/data/conta
 python Paper/free_flights.py | tee Results_Case_Comparison/paper/data/free_flights.log
 python Paper/short_chains.py | tee Results_Case_Comparison/paper/data/short_chains.log
 python Paper/chain_ends.py | tee Results_Case_Comparison/paper/data/chain_ends.log
+python Paper/more_peaks.py | tee Results_Case_Comparison/paper/data/more_peaks.log
+python Paper/energy_sharing.py | tee Results_Case_Comparison/paper/data/energy_sharing.log
 python Paper/figures.py
 python Paper/drawings.py
 ```
@@ -23,7 +25,7 @@ Output in `Results_Case_Comparison/paper/`:
 
 | Folder | Content |
 |---|---|
-| `figures/` | `Fig1` to `Fig14` and `FigB1` as PDF and PNG |
+| `figures/` | `Fig1` to `Fig14`, `FigB1` and `FigD2` as PDF and PNG |
 | `raw/` | One log per analysis with the printed numbers, and the figures before restyling |
 | `data/` | Averaged spectra, and the logs of the scripts in this folder that are run directly |
 
@@ -48,10 +50,13 @@ The analyses are in `Case_Comparison/`, except those marked with *, which are in
 | Fig. 6(c), Table 6 (main theory in 36 cases) | `free_flights.py`* | `data/free_flights.log` |
 | Section 4.5 (whole spectra with linear and nonlinear springs) | `free_flights.py`* | `data/free_flights.log` |
 | Fig. 8, Table 8 (impact, nonlinearity, dispersion curve) | `three_links.py` | `raw/three_links.log` |
-| Fig. 9(a), (b), Table 9 (impact times, decay) | `theory_equations.py` | `raw/theory_equations.log` |
+| Fig. 9(a), Section 4.4 (impact rate and times) | `energy_sharing.py`* | `data/energy_sharing.log` |
+| Fig. 9(b), Table 9 (decay) | `theory_equations.py` | `raw/theory_equations.log` |
 | Fig. 9(c), Sections 3.7 and 4.4 (strongest decay) | `scattering.py`* | `data/scattering.log` |
 | Sections 2.2 and 4.1 (strong strike, trapped mass) | `struck_chain.py`* | `data/struck_chain.log` |
 | Sections 3.4 to 3.6 and 4.1, Appendix A (tests of the exact statements) | `exact_checks.py`* | `data/exact_checks.log` |
+| Section 3.5, Appendix A (when a third peak appears) | `more_peaks.py`* | `data/more_peaks.log` |
+| Fig. D2, Appendix D (why the energy is shared equally) | `energy_sharing.py`* | `data/energy_sharing.log` |
 | Section 4.2, Table 7 (ends of the chain, place of the strike) | `chain_ends.py`* | `data/chain_ends.log` |
 | Section 6 (very short chains) | `short_chains.py`* | `data/short_chains.log` |
 | Fig. 10, Table 10 (internal springs) | `picked_springs.py` | `raw/picked_springs.log` |

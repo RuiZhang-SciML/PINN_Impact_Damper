@@ -145,7 +145,9 @@ python Paper/container_springs.py  # the average spring in each container (Fig. 
 python Paper/free_flights.py   # main theory without a spring in 36 cases (Table 6), 1 minute
 python Paper/short_chains.py   # chains of 2, 4, 10 and 50 containers (Section 6), 15 seconds
 python Paper/chain_ends.py     # other chain ends and strike positions (Table 7), 3 minutes
-python Paper/figures.py        # figures 3 to 14 and B1
+python Paper/more_peaks.py     # when a third peak appears (Appendix A), 1 minute
+python Paper/energy_sharing.py # why the energy is shared equally (Appendix D), 1 minute
+python Paper/figures.py        # figures 3 to 14, B1 and D2
 python Paper/drawings.py       # figures 1 and 2
 ```
 
