@@ -1,8 +1,8 @@
 """
 figures.py
 ----------
-Draws figures 3 to 14 and B1 of the paper from the results of simulate.py, peak_counts.py, scattering.py,
-container_springs.py and free_flights.py.
+Draws figures 3 to 14, B1 and D2 of the paper from the results of simulate.py, peak_counts.py, scattering.py,
+container_springs.py, free_flights.py and energy_sharing.py.
 Figures 1 and 2 are in drawings.py.
 
     python Paper/figures.py          # all
@@ -413,7 +413,14 @@ def fig9():
     a[2].xaxis.set_minor_formatter(NullFormatter())
     a[2].grid(True, color='#e4e4e4')
     a[2].set_axisbelow(True)
-    recol(a[0], {O: FF})
+    a[0].clear()
+    e, u = np.load(os.path.join(DATA, 'energy_sharing.npz')), np.linspace(0.3, 8, 400)
+    a[0].plot(u, 4 / u**3 * np.exp(-2 / u**2), color=FF, lw=2.2)
+    for s, color in ((0.15, '#2ca02c'), (0.52, 'black'), (1.5, BL)):
+        a[0].stairs(e[f'hist{s}'], np.linspace(0, 8, 81), color=color, lw=1)
+    a[0].set(xlim=(0, 8), ylim=(0, None))
+    a[0].grid(True, color='#e4e4e4')
+    a[0].set_axisbelow(True)
     q = quad(f, a)
     tag(a[0], 'A', 'Time between impacts')
     tag(a[1], 'B', 'Decay per container')
@@ -421,8 +428,7 @@ def fig9():
     lab(a[0], r'Time $\sigma t/D$', 'Probability density')
     lab(a[1], WY, r'Decay $\mathrm{Im}\,\kappa$')
     lab(a[2], r'Impact speed $\sigma/(\omega D)$', r'Decay $\mathrm{Im}\,\kappa$')
-    for x in a[:2]:
-        x.get_legend().remove()
+    a[1].get_legend().remove()
     hh = lambda t: Line2D([], [], ls='', label=t)
     leg(
         q,
@@ -433,7 +439,7 @@ def fig9():
             lin(B, '$s = 1.5$'),
             hh(r'(a)  Theory'),
             lin(FF, 'Equation (6)'),
-            hh(r'(b)  Theory, colours as above'),
+            hh(r'(b)  Theory, colors as above'),
             lin('#666666', 'Kinetic form (8)'),
             lin('#666666', 'Dashpot form (14)', '--', 0.9),
             hh(r'(c)  Kinetic form (8), circles: simulation'),
@@ -693,6 +699,35 @@ def figB1():
     finish(f, 'B1', 4.7)
 
 
+def figD2():
+    """Equal energy sharing as the result of the exchange between waves and internal masses."""
+    d = np.load(os.path.join(DATA, 'energy_sharing.npz'))
+    f, a = plt.subplots(1, 2, layout='constrained')
+    h = []
+    for k, c, n in ((1, B, '7 to 12'), (2, '#8c564b', '13 to 18'), (4, INK, '25 to 32')):
+        a[0].plot(d['t'], d[f'th1{k}'], color=c, lw=1.5)
+        a[0].plot(d['t'], d[f'y1{k}'], 'o', mfc='none', color=c, ms=3.2, mew=0.8)
+        h.append(lin(c, 'waves ' + n))
+    a[0].set(xlim=(0, 240), ylim=(-0.06, 1.05))
+    tag(a[0], 'A')
+    lab(a[0], r'Time $\omega_0 t$', 'Energy difference / start value')
+    leg(a[0], h=h, loc='upper right')
+    line, h = np.array([3e-4, 0.6]), []
+    a[1].plot(line, line, color='grey', lw=1)
+    for i, (c, m, n) in enumerate(((G, 'o', '0.05, 0.15'), (INK, 's', '0.05, 0.52'), (B, '^', '0.05, 1.2'), (OR, 'D', '0.3, 0.52'))):
+        r = np.array([d[f'r{i}{k}'] for k in range(7)])
+        a[1].plot(r[:, 1], r[:, 0], m, mfc='none', color=c, ms=4, mew=1)
+        h.append(sym(m, c, rf'$\varepsilon, s = {n}$'))
+    a[1].set(xscale='log', yscale='log', xlim=line, ylim=line)
+    tag(a[1], 'B')
+    lab(a[1], r'Predicted rate $\Lambda_\kappa/\omega_0$', r'Simulated rate $/\,\omega_0$')
+    leg(a[1], h=h, loc='lower right')
+    for x in a:
+        x.grid(True, color='#e4e4e4')
+        x.set_axisbelow(True)
+    finish(f, 'D2', 2.5)
+
+
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'B1']:
+    for name in sys.argv[1:] or ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'B1', 'D2']:
         globals()['fig' + name]()
